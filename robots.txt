@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /previa.html
+
+Sitemap: https://edsonmota.com/sitemap.xml

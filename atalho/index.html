@@ -13,230 +13,305 @@
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
 <style>
-:root{--preto:#0A0A0A;--grafite:#161616;--cinza:#F2F2F2;--branco:#FFF;--laranja:#F43217;--creme:#FEF7EA;--dim:#7A7A7A;--txt:#555;--txt-e:#A6A6A6;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--g:clamp(18px,4.5vw,56px);--max:1180px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{--preto:#0A0A0A;--grafite:#141414;--grafite2:#1C1C1C;--cinza:#F2F2F2;--branco:#FFF;--laranja:#F43217;--creme:#FEF7EA;--dim:#7A7A7A;--txt:#555;--txt-e:#A6A6A6;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--g:clamp(20px,5vw,56px);--max:1200px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cinza);color:var(--preto);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{letter-spacing:-.045em;line-height:1.02;margin:0;font-weight:700;text-wrap:balance}
-p{margin:0;text-wrap:pretty}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.02;margin:0;font-weight:700}
+p{margin:0}
 a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 .w{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
 .dim{color:var(--dim)}
-.bt{display:inline-flex;align-items:center;gap:12px;background:var(--laranja);color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.02em;padding:18px 26px;border-radius:16px;border:0;cursor:pointer;transition:transform .15s, box-shadow .15s;box-shadow:0 10px 30px -10px rgba(244,50,23,.7)}
-.bt:hover{transform:translateY(-2px)}
-.bt small{font-weight:500;opacity:.8;font-size:14px}
-.bt svg{width:18px;height:18px}
-
-/* topo */
-.topo{background:var(--preto);color:#fff;padding:22px 0 0;overflow:hidden}
-.nav{display:flex;justify-content:space-between;align-items:center}
-.nav b{font-size:15px;letter-spacing:-.02em}.nav a{font-size:14px;color:var(--txt-e);text-decoration:none}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:clamp(48px,8vw,96px) 0 clamp(56px,8vw,110px)}
-.hero h1{font-size:clamp(44px,6.6vw,84px)}
+.bt{position:relative;display:inline-flex;align-items:center;gap:14px;background:var(--laranja);color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.02em;padding:19px 26px;border-radius:16px;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease);box-shadow:0 14px 34px -14px rgba(244,50,23,.85)}
+.bt:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px rgba(244,50,23,.95)}
+.bt:active{transform:translateY(0) scale(.98)}
+.bt small{font-weight:500;opacity:.85;font-size:15px}
+.bt .seta{width:18px;height:18px;transition:transform .25s var(--ease)}
+.bt:hover .seta{transform:translateX(4px)}
+.bt::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);animation:brilho 4.5s var(--ease) infinite}
+@keyframes brilho{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.topo{background:var(--preto);color:#fff;position:relative;overflow:hidden}
+.topo::before{content:"";position:absolute;width:780px;height:780px;right:-260px;top:-300px;background:radial-gradient(circle,rgba(244,50,23,.22),transparent 62%);pointer-events:none}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:22px;position:relative}
+.marca{font-weight:700;font-size:15px;letter-spacing:-.02em}
+.nav a{font-size:14px;color:#fff;text-decoration:none;border:1px solid #2C2C2C;border-radius:999px;padding:8px 14px;transition:border-color .2s,background .2s}
+.nav a:hover{border-color:var(--laranja);background:rgba(244,50,23,.12)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding:clamp(48px,8vw,100px) 0 clamp(64px,9vw,120px);position:relative}
+.hero h1{font-size:clamp(42px,6.4vw,82px)}
 .hero h1 span{color:var(--dim)}
-.hero p.sub{font-size:clamp(18px,1.8vw,21px);color:var(--txt-e);margin:26px 0 34px;max-width:560px}
-.selo{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--txt-e);font-size:14px}
-.selo span{display:flex;align-items:center;gap:7px}.selo i{width:7px;height:7px;border-radius:50%;background:var(--laranja)}
-
-/* demonstração */
-.demo{background:var(--grafite);border-radius:26px;padding:18px;border:1px solid #262626;position:relative}
-.demo .bar{display:flex;gap:6px;margin:2px 4px 14px}.demo .bar i{width:10px;height:10px;border-radius:50%;background:#333}
-.msg{border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.45;margin-bottom:10px}
-.msg.cli{background:#1F1F1F;color:#D6D6D6;max-width:88%}
-.msg.cli b{display:block;color:#8D8D8D;font-size:12px;font-weight:500;margin-bottom:4px}
-.msg.ia{background:var(--creme);color:var(--preto);margin-left:8%}
-.msg.ia b{display:block;font-size:12px;color:var(--laranja);margin-bottom:6px;letter-spacing:.01em}
-.msg.ia ul{margin:6px 0 0;padding-left:18px}.msg.ia li{margin:2px 0}
-.msg .tag{display:table;background:var(--laranja);color:#fff;border-radius:7px;padding:2px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
-
-/* blocos */
-section{padding:clamp(70px,10vw,130px) 0}
+.sub{font-size:clamp(18px,1.7vw,21px);color:var(--txt-e);margin:26px 0 34px;max-width:540px}
+.selos{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:24px;color:var(--txt-e);font-size:14px}
+.selos span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.selos i{width:7px;height:7px;border-radius:50%;background:var(--laranja)}
+.demo{background:var(--grafite);border:1px solid #262626;border-radius:28px;padding:16px 16px 18px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);min-height:430px;display:flex;flex-direction:column}
+.demo-top{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 14px}
+.bolas{display:flex;gap:6px}.bolas i{width:10px;height:10px;border-radius:50%;background:#2E2E2E}
+.abas{display:flex;gap:6px}
+.abas button{font-size:12px;color:#8D8D8D;padding:5px 10px;border-radius:999px;border:1px solid #2A2A2A;transition:.2s}
+.abas button.on{color:#fff;border-color:var(--laranja);background:rgba(244,50,23,.15)}
+.chat{display:flex;flex-direction:column;gap:10px;flex:1}
+.m{border-radius:18px;padding:14px 16px;font-size:14.5px;line-height:1.45;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.m.on{opacity:1;transform:none}
+.m.cli{background:var(--grafite2);color:#D6D6D6;max-width:90%}
+.m.cli b{display:block;color:#8D8D8D;font-size:12px;font-weight:500;margin-bottom:4px}
+.m.ia{background:var(--creme);color:var(--preto);margin-left:8%}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--laranja);color:#fff;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700;letter-spacing:0;align-self:flex-start}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:pisca 1.2s infinite}
+@keyframes pisca{50%{opacity:.3}}
+.m.ia ul{margin:8px 0 0;padding-left:18px}.m.ia li{margin:3px 0}
+.dig{display:inline-flex;gap:4px;padding:2px 0}.dig i{width:6px;height:6px;border-radius:50%;background:#555;animation:dig 1s infinite}.dig i:nth-child(2){animation-delay:.15s}.dig i:nth-child(3){animation-delay:.3s}
+@keyframes dig{0%,80%,100%{opacity:.3;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+.letreiro{background:var(--laranja);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
+.trilho{display:inline-flex;gap:40px;animation:passa 38s linear infinite;font-weight:700;font-size:clamp(18px,2vw,24px);letter-spacing:-.03em}
+.trilho span{display:inline-flex;align-items:center;gap:40px}
+.trilho span::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
+@keyframes passa{to{transform:translateX(-50%)}}
+section{padding:clamp(76px,10vw,136px) 0}
 .tit{font-size:clamp(34px,4.6vw,58px);max-width:900px}
 .tit span{color:var(--dim)}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--txt);max-width:640px;margin-top:20px}
-.dores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
-.card{background:var(--branco);border-radius:22px;padding:28px}
-.card h3{font-size:23px;margin-bottom:10px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--txt);max-width:640px;margin-top:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:52px}
+.card{background:var(--branco);border-radius:24px;padding:30px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(0,0,0,.35)}
+.card h3{font-size:23px;margin-bottom:10px;letter-spacing:-.035em;line-height:1.1}
 .card p{color:var(--txt);font-size:16px}
-.num{font-size:15px;font-weight:700;color:var(--laranja);display:block;margin-bottom:18px}
-
-.oque{background:var(--branco)}
-.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
-.passos .card{background:var(--cinza)}
-
-.lista{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:48px}
-.sk{background:var(--branco);border-radius:22px;padding:26px 28px;display:grid;grid-template-columns:44px 1fr;gap:4px 16px}
-.sk .ic{grid-row:span 3;width:44px;height:44px;border-radius:13px;background:var(--preto);color:var(--creme);display:grid;place-items:center;font-weight:700;font-size:15px}
-.sk h3{font-size:21px;letter-spacing:-.035em}
-.sk p{color:var(--txt);font-size:15.5px}
-.sk .ex{margin-top:10px;font-size:14px;color:var(--preto);background:var(--cinza);border-radius:12px;padding:10px 12px}
-.sk .ex em{font-style:normal;color:var(--dim)}
-
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--preto);color:var(--creme);font-weight:700;font-size:15px;margin-bottom:22px}
+.como{background:var(--branco)}
+.como .card{background:var(--cinza)}
+.passos{position:relative}
+.passos .grid3{position:relative;z-index:1}
+.linha{position:absolute;z-index:0;left:0;right:0;top:72px;height:2px;background:#E4E4E4;border-radius:2px;overflow:hidden}
+.linha i{display:block;height:100%;width:0;background:var(--laranja);transition:width 1.6s var(--ease)}
+.passos.on .linha i{width:100%}
+.sk-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;margin-top:52px;align-items:start}
+.lista{display:flex;flex-direction:column;gap:8px}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;align-items:center;gap:14px;text-align:left;background:var(--branco);border-radius:18px;padding:14px 16px;transition:background .25s,color .25s,transform .25s var(--ease)}
+.it:hover{transform:translateX(4px)}
+.it .n{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--cinza);font-weight:700;font-size:14px;transition:.25s}
+.it b{font-size:18px;letter-spacing:-.03em;line-height:1.2}
+.it svg{width:20px;height:20px;opacity:0;transition:.25s}
+.it.on{background:var(--preto);color:#fff}
+.it.on .n{background:var(--laranja);color:#fff}
+.it.on svg{opacity:1}
+.painel{position:sticky;top:24px;background:var(--preto);color:#fff;border-radius:28px;padding:30px;min-height:520px}
+.painel h3{font-size:clamp(26px,2.6vw,34px)}
+.painel .desc{color:var(--txt-e);font-size:16px}
+.caixa{border-radius:18px;padding:16px 18px;font-size:15px;line-height:1.5}
+.caixa .r{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:6px;color:#8D8D8D}
+.caixa.entra{background:var(--grafite2);color:#DADADA}
+.caixa.sai{background:var(--creme);color:var(--preto)}
+.caixa.sai .r{color:var(--laranja)}
+.caixa.sai ul{margin:0;padding-left:18px}.caixa.sai li{margin:4px 0}
+.troca{display:flex;flex-direction:column;gap:14px;animation:troca .5s var(--ease)}
+@keyframes troca{from{opacity:0;transform:translateY(10px)}}
+.chips{display:none}
 .antes{background:var(--preto);color:#fff}
-.antes .lead{color:var(--txt-e)}
-.ab{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.chave{display:inline-flex;background:var(--grafite2);border-radius:999px;padding:5px;margin-top:36px;position:relative}
+.chave button{position:relative;z-index:1;padding:11px 20px;border-radius:999px;font-weight:700;font-size:15px;color:#9A9A9A;transition:color .3s;white-space:nowrap}
+.chave button.on{color:#fff}
+.chave .bola{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--laranja);transition:transform .4s var(--ease),width .4s var(--ease)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
 .ab .card{background:var(--grafite);color:#E6E6E6}
-.ab .card h3{color:#fff;margin-bottom:4px}
-.ab .card.dep{background:var(--creme);color:var(--preto)}
-.ab .card.dep h3{color:var(--preto)}
-.ab ol{margin:12px 0 0;padding-left:20px}.ab li{margin:5px 0}
-.ab .q{font-size:22px;letter-spacing:-.03em;line-height:1.25;color:#fff;margin-top:14px}
-
-.onde{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.ab .card:hover{box-shadow:none}
+.ab h3{color:#fff;font-size:20px;margin-bottom:12px}
+.ab .q{font-size:clamp(20px,2vw,24px);letter-spacing:-.03em;line-height:1.3;color:#fff}
+.resp{transition:opacity .35s}
+.resp ol{margin:0;padding-left:20px}.resp li{margin:6px 0}.resp p{margin-bottom:6px}
+.resp.gen{color:#9C9C9C}
+.ab .res-card.ok{background:var(--creme);color:var(--preto)}
+.ab .res-card.ok h3{color:var(--preto)}
+.nota{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;border-radius:8px;padding:4px 9px}
+.nota.ruim{background:#2A2A2A;color:#9C9C9C}.nota.boa{background:var(--laranja);color:#fff}
 .onde .card h3{font-size:26px}
-
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:52px}
+.selo-ia{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.selo-ia span{font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px;background:var(--cinza)}
 .kit{background:var(--branco)}
-.kitbox{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--cinza);border-radius:32px;padding:clamp(26px,4vw,48px);margin-top:48px}
-.kitbox ul{margin:16px 0 0;padding-left:20px;color:var(--txt)}.kitbox li{margin:6px 0}
-.trans{background:var(--preto);border-radius:20px;padding:18px;color:#DDD;font-size:14px}
-.trans div{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:8px 0;border-top:1px solid #222}
-.trans div:first-child{border:0}
-.trans b{color:#fff;font-weight:600}
-
+.kitbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--cinza);border-radius:32px;padding:clamp(24px,4vw,52px);margin-top:52px}
+.kitbox ul{margin:20px 0 0;padding:0;list-style:none}
+.kitbox li{display:flex;gap:12px;align-items:flex-start;margin:10px 0;color:var(--txt)}
+.kitbox li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--laranja);margin-top:9px}
+.meet{background:var(--preto);border-radius:22px;padding:18px;color:#DDD;font-size:14px;min-height:300px}
+.meet-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #232323;margin-bottom:4px}
+.rec{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#fff}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--laranja);animation:rec 1.6s infinite}
+@keyframes rec{0%{box-shadow:0 0 0 0 rgba(244,50,23,.6)}70%{box-shadow:0 0 0 8px rgba(244,50,23,0)}100%{box-shadow:0 0 0 0 rgba(244,50,23,0)}}
+.meet-top span{font-size:12px;color:#777}
+.fala{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid #1E1E1E;opacity:0;transform:translateY(8px);transition:.45s var(--ease)}
+.fala.on{opacity:1;transform:none}
+.fala b{color:#fff;font-weight:600}
 .preco{background:var(--preto);color:#fff}
-.pbox{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:48px}
-.pbox .card{background:var(--grafite);color:#E6E6E6}
-.pbox ul{list-style:none;margin:0;padding:0}
-.pbox li{padding:12px 0;border-top:1px solid #262626;display:flex;gap:12px}
-.pbox li:first-child{border:0}
-.pbox li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--laranja);margin-top:9px}
-.valor{background:var(--creme)!important;color:var(--preto)!important;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
-.valor .rs{font-size:clamp(64px,8vw,96px);font-weight:700;letter-spacing:-.06em;line-height:.9}
-.valor .rs small{font-size:.35em;letter-spacing:-.03em;vertical-align:top;margin-right:6px}
+.pbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;margin-top:52px}
+.lista-p{background:var(--grafite);border-radius:24px;padding:12px 30px}
+.lista-p ul{list-style:none;margin:0;padding:0}
+.lista-p li{padding:16px 0;border-top:1px solid #242424;display:flex;gap:14px;color:#E6E6E6}
+.lista-p li:first-child{border:0}
+.lista-p li svg{flex:none;width:20px;height:20px;margin-top:2px}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.valor{position:relative;border-radius:24px;padding:30px;color:var(--preto);display:flex;flex-direction:column;justify-content:space-between;gap:26px;isolation:isolate}
+.valor::before{content:"";position:absolute;inset:-2px;border-radius:26px;background:conic-gradient(from var(--a),var(--laranja),rgba(244,50,23,0) 30%,rgba(244,50,23,0) 70%,var(--laranja));z-index:-2;animation:gira 6s linear infinite}
+.valor::after{content:"";position:absolute;inset:0;border-radius:24px;background:var(--creme);z-index:-1}
+@keyframes gira{to{--a:360deg}}
+.de{font-size:15px;color:var(--txt)}
+.rs{font-size:clamp(72px,8vw,104px);font-weight:700;letter-spacing:-.06em;line-height:.9;margin-top:8px}
+.rs small{font-size:.32em;letter-spacing:-.02em;vertical-align:top;margin-right:6px;position:relative;top:.35em}
 .valor p{color:var(--txt);font-size:15px}
-.valor .bt{justify-content:center}
-
-.faq details{background:var(--branco);border-radius:18px;padding:22px 26px;margin-bottom:10px}
-.faq summary{cursor:pointer;font-weight:700;font-size:19px;letter-spacing:-.03em;list-style:none;display:flex;justify-content:space-between;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--laranja);font-size:24px;line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq details p{color:var(--txt);margin-top:12px;max-width:760px}
-
-.autor{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:40px}
-.autor img{width:96px;height:96px;border-radius:24px;object-fit:cover}
-.autor p{color:var(--txt);max-width:620px}
-
+.valor .bt{justify-content:center;width:100%}
+.garantia{display:flex;gap:12px;align-items:flex-start}
+.garantia svg{flex:none;width:22px;height:22px}
+.faq-l{margin-top:44px}
+.faq-i{background:var(--branco);border-radius:20px;margin-bottom:10px;overflow:hidden}
+.faq-i button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:22px 26px;font-weight:700;font-size:19px;letter-spacing:-.03em}
+.faq-i button i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--cinza);position:relative;transition:background .25s}
+.faq-i button i::before,.faq-i button i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--preto);border-radius:2px;transform:translate(-50%,-50%)}
+.faq-i button i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s var(--ease)}
+.faq-i.aberto button i{background:var(--laranja)}
+.faq-i.aberto button i::before,.faq-i.aberto button i::after{background:#fff}
+.faq-i.aberto button i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq-c{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.faq-i.aberto .faq-c{grid-template-rows:1fr}
+.faq-c>div{overflow:hidden}
+.faq-c p{padding:0 26px 24px;color:var(--txt);max-width:780px}
+.autor{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:48px;background:var(--branco);border-radius:24px;padding:22px 26px}
+.autor img{width:84px;height:84px;border-radius:20px;object-fit:cover;background:var(--cinza)}
+.autor p{color:var(--txt);max-width:640px}
 footer{background:var(--preto);color:var(--txt-e);font-size:14px;padding:34px 0}
 footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a{color:var(--txt-e)}
-
-.fixo{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;transition:opacity .25s}
-.fixo .bt{width:100%;justify-content:center;font-size:17px;padding:16px}
-
-.rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+.fixo{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:none;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s var(--ease);pointer-events:none}
+.fixo.on{opacity:1;transform:none;pointer-events:auto}
+.fixo .bt{width:100%;justify-content:center;font-size:17px;padding:17px}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rev.on{opacity:1;transform:none}
-
-@media (max-width:900px){
-  .hero,.ab,.onde,.kitbox,.pbox{grid-template-columns:1fr}
-  .dores,.passos{grid-template-columns:1fr}
-  .lista{grid-template-columns:1fr}
-  .hero{gap:40px}
+@media (max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:44px}
+  .demo{min-height:400px}
+  .sk-wrap{grid-template-columns:minmax(0,1fr)}
+  .lista{display:none}
+  .chips{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--g) * -1);padding:2px var(--g) 12px;scrollbar-width:none;scroll-snap-type:x mandatory}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none;scroll-snap-align:start;background:var(--branco);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;white-space:nowrap;transition:.25s}
+  .chips button.on{background:var(--preto);color:#fff}
+  .painel{position:static;min-height:0}
+  .kitbox,.pbox,.g2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .como .linha{display:none}
   .fixo{display:block}
-  footer{padding-bottom:96px}
+  footer{padding-bottom:110px}
 }
-@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){
+  .grid3,.ab{grid-template-columns:minmax(0,1fr)}
+  .linha{display:none}
+  .card,.painel{padding:24px}
+  .faq-i button{padding:20px;font-size:17px}
+  .faq-c p{padding:0 20px 22px}
+  .autor{grid-template-columns:minmax(0,1fr)}
+  .lista-p{padding:8px 22px}
+  .valor{padding:24px}
+}
+@media (max-width:400px){
+  .bt{font-size:16px;padding:17px 18px;gap:10px;white-space:nowrap}
+  .kitbox{padding:18px;border-radius:24px}
+  .fala{grid-template-columns:minmax(0,1fr);gap:2px}
+  .abas button{padding:5px 8px}
+  .chave button{padding:10px 14px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev,.m,.fala{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <header class="topo">
   <div class="w">
-    <nav class="nav"><b>Edson Mota</b><a href="#preco" data-cta="nav">R$ 27</a></nav>
+    <nav class="nav"><span class="marca">Edson Mota</span><a href="#preco" class="cta" data-cta="nav">R$ 27</a></nav>
     <div class="hero">
       <div>
         <h1>A IA fazendo o trabalho chato de quem cria. <span>Do seu jeito, sem prompt.</span></h1>
         <p class="sub">10 skills prontas para briefing, proposta, preço, feedback de cliente, cobrança, anúncio, roteiro, carrossel, prompt de imagem e revisão de texto. Você instala uma vez e só pede.</p>
-        <a class="bt cta" href="#preco" data-cta="topo">Quero o ATALHO <small>R$ 27</small><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="selo"><span><i></i>Acesso na hora</span><span><i></i>Funciona até no Claude grátis</span><span><i></i>Garantia de 7 dias</span></div>
+        <a class="bt cta" href="#preco" data-cta="topo">Quero o ATALHO <small>R$ 27</small><svg class="seta" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="selos"><span><i></i>Acesso na hora</span><span><i></i>Funciona até no Claude grátis</span><span><i></i>Garantia de 7 dias</span></div>
       </div>
-      <div class="demo" aria-label="Exemplo de uso">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <div class="msg cli"><b>Cliente, no WhatsApp</b>oi!! quero uma logo pra minha confeitaria, algo moderno mas aconchegante sabe? tipo aquelas marcas de café. preciso pra ontem rs, quanto fica?</div>
-        <div class="msg ia"><span class="tag">briefing-de-cliente</span><b>O pedido em uma frase</b>Identidade visual para uma confeitaria, com urgência.
-          <ul><li><b style="display:inline;color:inherit;font-size:inherit">Vago:</b> "moderno mas aconchegante" e "pra ontem"</li><li><b style="display:inline;color:inherit;font-size:inherit">Pergunte antes de orçar:</b> já tem nome? Vende onde? Qual a data real?</li></ul></div>
-        <div class="msg ia" style="margin-bottom:0"><span class="tag">proposta-que-fecha</span>Proposta pronta, com escopo, etapas, prazo, 3 opções de preço e o que não está incluído.</div>
+      <div class="demo" aria-label="Demonstração das skills">
+        <div class="demo-top"><div class="bolas"><i></i><i></i><i></i></div><div class="abas" id="abas"></div></div>
+        <div class="chat" id="chat"></div>
       </div>
     </div>
   </div>
 </header>
+
+<div class="letreiro" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
 
 <main>
 <section data-secao="dor">
   <div class="w">
     <h2 class="tit rev">Você paga IA todo mês <span>e ainda escreve prompt do zero toda vez.</span></h2>
     <p class="lead rev">O problema não é a IA. É começar sempre do nada, explicar tudo de novo e receber uma resposta genérica que você ainda tem que consertar.</p>
-    <div class="dores">
-      <div class="card rev"><span class="num">01</span><h3>O cliente manda um áudio de 4 minutos</h3><p>E você fica uma hora tentando entender o que ele quer, antes mesmo de saber quanto cobrar.</p></div>
-      <div class="card rev"><span class="num">02</span><h3>A parte chata come a parte boa</h3><p>Proposta, cobrança, mensagem de follow-up, legenda. Tudo isso rouba o tempo que era para criar.</p></div>
-      <div class="card rev"><span class="num">03</span><h3>A resposta sai com cara de robô</h3><p>Travessão, "mergulhe", "potencialize". Você desiste e escreve na mão de novo.</p></div>
+    <div class="grid3">
+      <div class="card rev"><span class="num">01</span><h3>O cliente manda um áudio de 4 minutos</h3><p>E você passa uma hora tentando entender o que ele quer, antes mesmo de saber quanto cobrar.</p></div>
+      <div class="card rev"><span class="num">02</span><h3>A parte chata come a parte boa</h3><p>Proposta, cobrança, mensagem de follow-up e legenda roubam o tempo que era para criar.</p></div>
+      <div class="card rev"><span class="num">03</span><h3>A resposta sai com cara de robô</h3><p>Travessão, "mergulhe", "potencialize". Você desiste e escreve tudo na mão de novo.</p></div>
     </div>
   </div>
 </section>
 
-<section class="oque" data-secao="como-funciona">
+<section class="como" data-secao="como-funciona">
   <div class="w">
     <h2 class="tit rev">Skill é um manual que a IA lê sozinha. <span>Você instala uma vez e esquece.</span></h2>
-    <p class="lead rev">Cada skill ensina a IA a fazer uma tarefa do jeito que um profissional experiente faria: o que perguntar, o que entregar, em que ordem e o que nunca fazer. Depois, é só pedir em português normal.</p>
-    <div class="passos">
-      <div class="card rev"><span class="num">01</span><h3>Baixe os arquivos</h3><p>Chegam no seu e-mail logo depois da compra.</p></div>
-      <div class="card rev"><span class="num">02</span><h3>Suba no Claude</h3><p>Em Personalizar, Skills, Enviar skill. Leva uns 5 minutos para as 10. Usa ChatGPT ou Gemini? Tem versão em texto para colar.</p></div>
-      <div class="card rev"><span class="num">03</span><h3>Peça normalmente</h3><p>"Organiza esse pedido do cliente." A IA reconhece a tarefa e usa a skill certa, sem você lembrar o nome.</p></div>
+    <p class="lead rev">Cada skill ensina a IA a fazer uma tarefa como um profissional experiente faria: o que perguntar, o que entregar, em que ordem e o que nunca fazer. Depois é só pedir em português normal.</p>
+    <div class="passos" id="passos">
+      <div class="linha"><i></i></div>
+      <div class="grid3">
+        <div class="card rev"><span class="num">01</span><h3>Baixe os arquivos</h3><p>Ficam na sua área de membros logo depois da compra, com o guia passo a passo.</p></div>
+        <div class="card rev"><span class="num">02</span><h3>Suba no Claude</h3><p>Em Personalizar, Skills, Enviar skill. Usa ChatGPT ou Gemini? Cada skill vem também em texto para colar.</p></div>
+        <div class="card rev"><span class="num">03</span><h3>Peça normalmente</h3><p>"Organiza esse pedido do cliente." A IA reconhece a tarefa e usa a skill certa sozinha.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section data-secao="skills">
   <div class="w">
-    <h2 class="tit rev">As 10 skills <span>que vêm no ATALHO.</span></h2>
-    <div class="lista">
-      <div class="sk rev"><div class="ic">01</div><h3>Briefing de cliente</h3><p>Transforma áudio, print ou mensagem solta em briefing organizado, com as perguntas que faltam.</p><div class="ex"><em>Você cola:</em> a conversa bagunçada do WhatsApp.</div></div>
-      <div class="sk rev"><div class="ic">02</div><h3>Proposta que fecha</h3><p>Escopo, etapas, prazo, investimento e o que não está incluído, no seu tom e pronta para mandar.</p><div class="ex"><em>Você pede:</em> "monta a proposta desse briefing por R$&nbsp;2.400".</div></div>
-      <div class="sk rev"><div class="ic">03</div><h3>Preço de projeto</h3><p>Faz a conta do seu valor-hora real e monta três pacotes, com a mensagem pronta se o cliente achar caro.</p><div class="ex"><em>Você pergunta:</em> "quanto eu cobro por uma identidade?"</div></div>
-      <div class="sk rev"><div class="ic">04</div><h3>Tradutor de feedback</h3><p>"Deixa mais clean" vira uma lista de ajustes concretos e uma resposta firme para o cliente.</p><div class="ex"><em>Você cola:</em> o comentário vago do cliente.</div></div>
-      <div class="sk rev"><div class="ic">05</div><h3>Mensagens de cliente</h3><p>Cobrança atrasada, proposta sem resposta, pedido fora do escopo, reajuste. Sem pedir desculpa por cobrar.</p><div class="ex"><em>Você pede:</em> "ele não pagou e sumiu, o que eu mando?"</div></div>
-      <div class="sk rev"><div class="ic">06</div><h3>Ganchos de anúncio</h3><p>Cinco ângulos de venda, cada um com gancho, texto e título para testar no Meta Ads.</p><div class="ex"><em>Você conta:</em> o produto, o preço e para quem é.</div></div>
-      <div class="sk rev"><div class="ic">07</div><h3>Roteiro de Reels</h3><p>Três ganchos, roteiro com tempo, fala e texto na tela, e a legenda. Tem versão para quem não gosta de aparecer.</p><div class="ex"><em>Você manda:</em> a ideia solta.</div></div>
-      <div class="sk rev"><div class="ic">08</div><h3>Carrossel que prende</h3><p>Capa, telas que puxam a próxima e uma chamada só no fim. Com sugestão visual para cada tela.</p><div class="ex"><em>Você manda:</em> o assunto ou suas anotações.</div></div>
-      <div class="sk rev"><div class="ic">09</div><h3>Prompt de imagem</h3><p>Foto de produto, cena ou mockup, com o prompt ajustado para Midjourney, GPT Image, Nano Banana, Flux ou Firefly.</p><div class="ex"><em>Você manda:</em> a foto do produto e o clima que quer.</div></div>
-      <div class="sk rev"><div class="ic">10</div><h3>Texto sem cara de IA</h3><p>Corta travessão, "não é X, é Y", palavra de robô e frase de efeito. Devolve o texto com cara de gente.</p><div class="ex"><em>Você cola:</em> a legenda, o e-mail ou o anúncio.</div></div>
+    <h2 class="tit rev">As 10 skills do ATALHO. <span>Toque em cada uma para ver funcionando.</span></h2>
+    <div class="sk-wrap rev">
+      <div class="lista" id="lista" role="tablist"></div>
+      <div>
+        <div class="chips" id="chips" role="tablist"></div>
+        <div class="painel" id="painel" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="antes" data-secao="antes-depois">
   <div class="w">
-    <h2 class="tit rev">O cliente escreveu "falta alguma coisa". <span>Veja o que a skill devolve.</span></h2>
+    <h2 class="tit rev">O cliente escreveu "falta alguma coisa". <span>Compare as duas respostas.</span></h2>
+    <div class="chave rev" id="chave"><span class="bola" id="bola"></span><button data-m="gen">IA sem skill</button><button data-m="ok" class="on">Com o ATALHO</button></div>
     <div class="ab">
-      <div class="card rev"><h3>O que chegou</h3><p class="q">"Gostei, mas não sei, tá faltando algo. Deixa com mais impacto e mais clean ao mesmo tempo?"</p></div>
-      <div class="card dep rev"><h3>O que a skill devolve</h3>
-        <ol><li>Provável causa: título e texto quase do mesmo tamanho. Falta um ponto focal.</li><li>Ajustes: título maior, menos elementos no fundo, uma cor de destaque só.</li><li>Pergunta de escolha para o cliente: "mais impacto é título maior (A) ou mais contraste de cor (B)?"</li><li>Resposta pronta, confirmando a rodada de ajuste e o prazo.</li></ol>
-      </div>
+      <div class="card rev"><h3>O que chegou do cliente</h3><p class="q">"Gostei, mas não sei, tá faltando algo. Deixa com mais impacto e mais clean ao mesmo tempo?"</p></div>
+      <div class="card rev res-card ok" id="resCard"><h3 id="resTit">O que a skill devolve</h3><div class="resp" id="resp"></div></div>
     </div>
   </div>
 </section>
 
-<section data-secao="onde">
+<section class="onde" data-secao="onde">
   <div class="w">
     <h2 class="tit rev">Funciona na IA <span>que você já usa.</span></h2>
-    <div class="onde">
-      <div class="card rev"><h3>Claude</h3><p style="margin-top:10px">Skills de verdade: a IA escolhe sozinha a skill certa pelo seu pedido. Funciona em todos os planos, até no gratuito.</p></div>
-      <div class="card rev"><h3>ChatGPT e Gemini</h3><p style="margin-top:10px">Cada skill vem também em texto, pronta para colar num GPT personalizado, num Gem ou num projeto. Mesma lógica, sem instalar nada.</p></div>
+    <div class="g2">
+      <div class="card rev"><h3>Claude</h3><p style="margin-top:12px">Skills de verdade: a IA escolhe sozinha a skill certa pelo seu pedido. Funciona em todos os planos, até no gratuito.</p><div class="selo-ia"><span>Grátis</span><span>Pro</span><span>Max</span></div></div>
+      <div class="card rev"><h3>ChatGPT e Gemini</h3><p style="margin-top:12px">Cada skill vem também em texto, pronta para colar num GPT personalizado, num Gem ou num projeto. Mesma lógica, sem instalar nada.</p><div class="selo-ia"><span>GPTs</span><span>Gems</span><span>Projetos</span></div></div>
     </div>
   </div>
 </section>
 
 <section class="kit" data-secao="kit-reuniao">
   <div class="w">
-    <h2 class="tit rev">No checkout: <span>o Kit Reunião.</span></h2>
+    <h2 class="tit rev">No checkout, leve também <span>o Kit Reunião.</span></h2>
     <div class="kitbox rev">
       <div>
-        <p class="lead" style="margin-top:0">Uma extensão do Chrome que guarda a transcrição das suas reuniões do Google Meet, de graça, sem robô entrando na chamada e sem gravar áudio. Mais uma skill que transforma a transcrição em resumo, tarefas e a mensagem de follow-up para o cliente.</p>
+        <p class="lead" style="margin-top:0">Uma extensão do Chrome que guarda a transcrição das suas reuniões do Google Meet, de graça, sem robô entrando na chamada e sem gravar áudio. E uma skill que transforma a conversa em resumo, tarefas e mensagem de follow-up.</p>
         <ul><li>Liga sozinha quando você entra na chamada</li><li>Guarda quem falou, o que falou e o chat</li><li>Tudo fica no seu computador</li></ul>
       </div>
-      <div class="trans" aria-hidden="true">
-        <div><b>Ana</b><span>Gostei muito da segunda opção, mas acho que a cor pode ser mais quente.</span></div>
-        <div><b>Você</b><span>Fechado. Te mando a versão ajustada até quinta.</span></div>
-        <div><b>Ana</b><span>Perfeito, e já vê o orçamento das embalagens também?</span></div>
+      <div class="meet" id="meet" aria-hidden="true">
+        <div class="meet-top"><span class="rec"><i></i>Guardando a reunião</span><span id="tempo">00:00</span></div>
       </div>
     </div>
   </div>
@@ -246,65 +321,176 @@ footer a{color:var(--txt-e)}
   <div class="w">
     <h2 class="tit rev">Tudo isso <span>por menos que um almoço.</span></h2>
     <div class="pbox">
-      <div class="card rev"><ul>
-        <li>10 skills prontas para subir no Claude</li>
-        <li>As mesmas 10 em texto, para ChatGPT e Gemini</li>
-        <li>Guia de instalação passo a passo</li>
-        <li>Versões novas das skills sem pagar de novo</li>
-        <li>Pagamento único. Sem mensalidade.</li>
-      </ul></div>
-      <div class="card valor rev">
-        <div><div class="rs"><small>R$</small>27</div><p style="margin-top:10px">Pagamento único no Pix ou no cartão. Acesso na hora, pelo e-mail.</p></div>
-        <a class="bt cta" href="#preco" data-cta="preco">Quero o ATALHO agora</a>
-        <p>Garantia de 7 dias: se não fizer sentido para você, devolvemos 100% do valor.</p>
+      <div class="lista-p rev"><ul id="inclui"></ul></div>
+      <div class="valor rev">
+        <div><p class="de">Pagamento único no Pix ou no cartão</p><div class="rs"><small>R$</small>27</div></div>
+        <a class="bt cta" href="#preco" data-cta="preco">Quero o ATALHO agora<svg class="seta" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="garantia"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z" stroke="#F43217" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="#F43217" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Garantia de 7 dias. Se não fizer sentido para você, o dinheiro volta inteiro.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="faq" data-secao="duvidas">
+<section data-secao="duvidas">
   <div class="w">
-    <h2 class="tit rev" style="margin-bottom:40px">Dúvidas</h2>
-    <details><summary>Preciso pagar o Claude?</summary><p>Não. Skills funcionam em todos os planos do Claude, inclusive o gratuito. Só precisa deixar ligada a opção de criar arquivos nas configurações, e o guia mostra onde fica.</p></details>
-    <details><summary>Uso ChatGPT. Serve para mim?</summary><p>Serve. Cada skill vem também em texto, para colar nas instruções de um GPT personalizado, de um Gem do Gemini ou de um projeto. No Claude é mais automático, nos outros você escolhe qual usar.</p></details>
-    <details><summary>Eu não entendo nada de programação.</summary><p>Não precisa. Instalar é subir um arquivo, como anexar uma foto. Usar é pedir em português normal.</p></details>
-    <details><summary>É para designer?</summary><p>É para quem cria e atende cliente: designer, social media, diretor de arte, editor de vídeo, copywriter, fotógrafo, estrategista.</p></details>
-    <details><summary>Como recebo?</summary><p>Logo depois do pagamento chega um e-mail com o acesso aos arquivos e ao guia.</p></details>
-    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso, sem precisar explicar. O dinheiro volta inteiro.</p></details>
+    <h2 class="tit rev">Dúvidas</h2>
+    <div class="faq-l" id="faq"></div>
     <div class="autor rev">
-      <img src="/img/edson-oculos.webp" alt="Edson Mota" width="96" height="96" loading="lazy">
-      <p><b style="color:var(--preto)">Feito por Edson Mota.</b> Diretor de arte e criador de marcas. Escrevi essas skills a partir das tarefas que mais tomavam meu tempo com cliente e uso todas no dia a dia.</p>
+      <img src="/img/edson-oculos.webp" alt="Edson Mota" width="84" height="84">
+      <p><b style="color:var(--preto)">Feito por Edson Mota.</b> Diretor de arte e criador de marcas. Escrevi essas skills a partir das tarefas que mais tomavam meu tempo com cliente, e uso todas no dia a dia.</p>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="w"><span>© 2027 Edson Mota</span><span><a href="/privacidade.html">Privacidade</a></span></div></footer>
-<div class="fixo"><a class="bt cta" href="#preco" data-cta="fixo">Quero o ATALHO <small>R$ 27</small></a></div>
+<footer><div class="w"><span>© 2026 Edson Mota</span><a href="/privacidade.html">Privacidade</a></div></footer>
+<div class="fixo" id="fixo"><a class="bt cta" href="#preco" data-cta="fixo">Quero o ATALHO <small>R$ 27</small></a></div>
 
 <script>
-/* Link do checkout da Kiwify. Enquanto estiver vazio, os botões descem até o preço. */
 var CHECKOUT = 'https://pay.kiwify.com.br/SciqOF1';
 (function(){
-  function utm(u){
-    try { var q = location.search; if (!q || !u) return u; var url = new URL(u); new URLSearchParams(q).forEach(function(v,k){ if (!url.searchParams.has(k)) url.searchParams.set(k,v); }); return url.toString(); } catch(e){ return u; }
-  }
-  document.querySelectorAll('.cta').forEach(function(a){
-    if (CHECKOUT) a.href = utm(CHECKOUT);
-    a.addEventListener('click', function(){
-      if (window.emEvento) window.emEvento('InitiateCheckout', { content_name: 'ATALHO', value: 27, currency: 'BRL', lugar: a.getAttribute('data-cta') });
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); };
+
+  /* nenhuma palavra sozinha na última linha: junta as duas últimas palavras de cada bloco */
+  function semViuva(raiz){
+    (raiz||document).querySelectorAll('h1,h2,h3,p,li,.m,.caixa,.q,.faq-i button span,.fala span').forEach(function(el){
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nos = [], n;
+      while ((n = w.nextNode())) if (n.nodeValue.trim()) nos.push(n);
+      var ult = nos[nos.length-1]; if (!ult) return;
+      var fim = (ult.nodeValue.match(/\s+$/)||[''])[0], t = ult.nodeValue.replace(/\s+$/,''), i = t.lastIndexOf(' ');
+      if (i > 0) ult.nodeValue = t.slice(0,i) + ' ' + t.slice(i+1) + fim;
+      else if (nos.length > 1) { var ant = nos[nos.length-2]; ant.nodeValue = ant.nodeValue.replace(/ (\S*)$/, ' $1'); }
     });
+  }
+
+  /* demonstração do topo */
+  var CENAS = [
+    { aba:'Briefing', cli:'oi!! quero uma logo pra minha confeitaria, algo moderno mas aconchegante sabe? preciso pra ontem rs, quanto fica?',
+      skill:'briefing-de-cliente', out:'<b>O pedido:</b> identidade visual para uma confeitaria, com urgência.<ul><li><b>Vago:</b> "moderno mas aconchegante" e "pra ontem".</li><li><b>Pergunte antes de orçar:</b> já tem nome? Vende onde? Qual é a data real?</li></ul>' },
+    { aba:'Feedback', cli:'gostei mas tá faltando algo, deixa mais clean e com mais impacto?',
+      skill:'tradutor-de-feedback', out:'<b>Provável causa:</b> título e texto quase do mesmo tamanho.<ul><li>Título maior e um ponto focal só.</li><li>Menos elementos no fundo.</li><li>Resposta pronta confirmando a rodada de ajuste.</li></ul>' },
+    { aba:'Cobrança', cli:'(o cliente sumiu há 12 dias e a segunda parcela venceu)',
+      skill:'mensagens-de-cliente', out:'"Oi, Ana! Passando para lembrar da segunda parcela de R$ 900, que venceu dia 10. Segue a chave Pix. Qualquer coisa, me chama."<ul><li>Mais duas versões, para o 3º e o 7º dia.</li></ul>' }
+  ];
+  var cena = 0, timers = [];
+  function limpa(){ timers.forEach(clearTimeout); timers = []; }
+  function depois(ms, fn){ timers.push(setTimeout(fn, ms)); }
+  function abas(){ $('#abas').innerHTML = CENAS.map(function(c,i){ return '<button class="'+(i===cena?'on':'')+'" data-i="'+i+'">'+c.aba+'</button>'; }).join(''); }
+  function toca(i){
+    limpa(); cena = i; abas();
+    var c = CENAS[i], chat = $('#chat');
+    chat.innerHTML = '<div class="m cli"><b>Cliente, no WhatsApp</b>'+esc(c.cli)+'</div><div class="m ia" id="pens"><span class="dig"><i></i><i></i><i></i></span></div>';
+    semViuva(chat);
+    var ms = chat.querySelectorAll('.m');
+    depois(120, function(){ ms[0].classList.add('on'); });
+    depois(900, function(){ ms[1].classList.add('on'); });
+    depois(2300, function(){ var p = $('#pens'); p.classList.remove('on'); depois(260, function(){ p.innerHTML = '<span class="tag">'+c.skill+'</span><div style="margin-top:8px">'+c.out+'</div>'; semViuva(p); p.classList.add('on'); }); });
+    depois(9000, function(){ toca((cena+1) % CENAS.length); });
+  }
+  $('#abas').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) toca(+b.dataset.i); });
+
+  /* letreiro */
+  var NOMES = ['Briefing de cliente','Proposta que fecha','Preço de projeto','Tradutor de feedback','Mensagens de cliente','Ganchos de anúncio','Roteiro de Reels','Carrossel que prende','Prompt de imagem','Texto sem cara de IA'];
+  var faixa = NOMES.map(function(n){ return '<span>'+n+'</span>'; }).join('');
+  $('#trilho').innerHTML = faixa + faixa;
+
+  /* skills interativas */
+  var SK = [
+    ['Briefing de cliente','Transforma áudio, print ou mensagem solta em briefing organizado, com as perguntas que faltam.','Áudio transcrito: "então, a gente quer mudar tudo, logo, Instagram, embalagem, mas sem perder a cara que o pessoal já conhece, sabe?"','<ul><li><b>Pedido:</b> reposicionar a marca sem perder o reconhecimento atual.</li><li><b>Vago:</b> "mudar tudo" e "a cara que o pessoal conhece".</li><li><b>Pergunte:</b> o que os clientes elogiam hoje? Qual é o prazo? Qual é a verba?</li></ul>'],
+    ['Proposta que fecha','Escopo, etapas, prazo, investimento e o que não está incluído, no seu tom e pronta para mandar.','"Monta a proposta desse briefing por R$ 2.400, em 15 dias úteis."','<ul><li><b>O que entendi:</b> o problema do cliente com as palavras dele.</li><li><b>Entregas e etapas</b>, com as rodadas de ajuste.</li><li><b>Três opções</b>, com a do meio recomendada.</li><li><b>Fora do escopo:</b> impressão, fotos e tráfego.</li></ul>'],
+    ['Preço de projeto','Faz a conta do seu valor-hora real e monta três pacotes, com a mensagem pronta se o cliente achar caro.','"Quanto eu cobro por uma identidade visual? Quero ganhar R$ 6 mil por mês."','<ul><li><b>Valor-hora base:</b> R$ 74, com seus custos incluídos.</li><li><b>Projeto de 32 horas</b> com 20% de folga: R$ 2.900.</li><li><b>Pacotes:</b> R$ 1.900, R$ 2.900 e R$ 3.800.</li></ul>'],
+    ['Tradutor de feedback','"Deixa mais clean" vira uma lista de ajustes concretos e uma resposta firme para o cliente.','"Tá bonito, mas tá muito sério, sabe? Queria algo mais vivo."','<ul><li><b>Provável:</b> cor fria demais e fonte rígida.</li><li><b>Ajustes:</b> uma cor quente de destaque e foto com gente.</li><li><b>Pergunta de escolha:</b> "mais vivo é cor (A) ou foto (B)?"</li></ul>'],
+    ['Mensagens de cliente','Cobrança atrasada, proposta sem resposta, pedido fora do escopo e reajuste. Sem pedir desculpa por cobrar.','"Ele pediu mais 3 posts de graça porque já pagou a marca."','"Que bom que você gostou! Os posts não estavam no combinado da marca, mas faço com prazer: são R$ 450 os três, e entrego até sexta. Te mando o Pix?"'],
+    ['Ganchos de anúncio','Cinco ângulos de venda, cada um com gancho, texto e título para testar no Meta Ads.','"Curso de bolo no pote, R$ 97, para quem quer renda extra em casa."','<ul><li><b>Dor:</b> "Seu salário acaba no dia 20?"</li><li><b>Prova:</b> "Minha primeira fornada pagou o curso."</li><li><b>Objeção:</b> "Não precisa de forno profissional."</li></ul>'],
+    ['Roteiro de Reels','Três ganchos, roteiro com tempo, fala e texto na tela, e a legenda. Tem versão para quem não gosta de aparecer.','"Quero um reels sobre por que logo barata sai cara. Não quero aparecer."','<ul><li><b>Gancho:</b> "Essa logo custou R$ 50. E depois, R$ 8 mil."</li><li><b>0 a 3s:</b> antes e depois na tela.</li><li><b>Texto na tela</b> curto, sem repetir a fala.</li></ul>'],
+    ['Carrossel que prende','Capa, telas que puxam a próxima e uma chamada só no fim, com sugestão visual para cada tela.','"Transforma minhas anotações sobre precificação num carrossel de 8 telas."','<ul><li><b>Capa:</b> "Você cobra por hora. Seu cliente paga por resultado."</li><li><b>Tela 2:</b> confirma a promessa da capa.</li><li><b>Última:</b> uma chamada só, sem seta.</li></ul>'],
+    ['Prompt de imagem','Foto de produto, cena ou mockup, com o prompt ajustado para Midjourney, GPT Image, Nano Banana, Flux ou Firefly.','"Esse pote de vela numa cena de manhã, luz suave, 4:5, para o Nano Banana."','<ul><li><b>Assunto:</b> pote âmbar fosco, tampa de madeira clara.</li><li><b>Luz:</b> janela lateral às 8h, sombra suave.</li><li><b>Câmera:</b> 50mm, altura da mesa, fundo desfocado.</li></ul>'],
+    ['Texto sem cara de IA','Corta travessão, "não é X, é Y", palavra de robô e frase de efeito. Devolve o texto com cara de gente.','"Mergulhe nessa jornada transformadora: não é só design, é sobre elevar sua marca."','"Design que faz sua marca ser lembrada."<ul><li><b>Cortei:</b> "mergulhe", "jornada" e "não é X, é Y".</li><li><b>Nota de cara de gente:</b> de 2 para 9.</li></ul>']
+  ];
+  var seta = '<svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-5 5 5-5 5" stroke="#F43217" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var dois = function(i){ return (i < 9 ? '0' : '') + (i+1); };
+  $('#lista').innerHTML = SK.map(function(s,i){ return '<button class="it" role="tab" data-i="'+i+'"><span class="n">'+dois(i)+'</span><b>'+s[0]+'</b>'+seta+'</button>'; }).join('');
+  $('#chips').innerHTML = SK.map(function(s,i){ return '<button role="tab" data-i="'+i+'">'+s[0]+'</button>'; }).join('');
+  function mostra(i){
+    document.querySelectorAll('#lista .it,#chips button').forEach(function(b){ var on = +b.dataset.i === i; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    var s = SK[i], p = $('#painel');
+    p.innerHTML = '<div class="troca"><span class="tag">skill '+dois(i)+'</span><h3>'+s[0]+'</h3><p class="desc">'+s[1]+'</p><div class="caixa entra"><span class="r">VOCÊ MANDA</span>'+esc(s[2])+'</div><div class="caixa sai"><span class="r">A SKILL DEVOLVE</span>'+s[3]+'</div></div>';
+    semViuva(p);
+  }
+  function clique(e){ var b = e.target.closest('[data-i]'); if (!b) return; mostra(+b.dataset.i); if (b.parentElement.id === 'chips') b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }
+  $('#lista').addEventListener('click', clique); $('#chips').addEventListener('click', clique);
+  mostra(0);
+
+  /* antes e depois */
+  var RESP = {
+    gen: { tit:'O que a IA sem skill devolve', html:'<p>Claro! Aqui estão algumas dicas para deixar seu design mais clean e impactante:</p><ol><li>Use mais espaço em branco.</li><li>Escolha cores vibrantes.</li><li>Aposte em tipografia moderna.</li></ol><span class="nota ruim">Genérico, serve para qualquer projeto</span>' },
+    ok: { tit:'O que a skill devolve', html:'<ol><li><b>Provável causa:</b> título e texto quase do mesmo tamanho. Falta um ponto focal.</li><li><b>Ajustes:</b> título maior, menos elementos no fundo e uma cor de destaque só.</li><li><b>Pergunta de escolha:</b> "mais impacto é título maior (A) ou mais contraste (B)?"</li><li><b>Resposta pronta</b>, confirmando a rodada de ajuste e o prazo.</li></ol><span class="nota boa">Ajuste concreto, pronto para executar</span>' }
+  };
+  function bolaEm(b){ var bola = $('#bola'); bola.style.width = b.offsetWidth + 'px'; bola.style.transform = 'translateX(' + (b.offsetLeft - 5) + 'px)'; }
+  function modo(m){
+    document.querySelectorAll('#chave button').forEach(function(b){ b.classList.toggle('on', b.dataset.m === m); });
+    bolaEm(document.querySelector('#chave button[data-m="'+m+'"]'));
+    var r = $('#resp'); r.style.opacity = 0;
+    setTimeout(function(){ $('#resTit').textContent = RESP[m].tit; r.innerHTML = RESP[m].html; r.className = 'resp' + (m === 'gen' ? ' gen' : ''); $('#resCard').classList.toggle('ok', m === 'ok'); semViuva($('#resCard')); r.style.opacity = 1; }, 200);
+  }
+  $('#chave').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) modo(b.dataset.m); });
+  addEventListener('resize', function(){ var on = document.querySelector('#chave button.on'); if (on) bolaEm(on); });
+  modo('ok');
+
+  /* transcrição ao vivo */
+  var FALAS = [['Ana','Gostei muito da segunda opção, mas acho que a cor pode ser mais quente.'],['Você','Fechado. Te mando a versão ajustada até quinta.'],['Ana','Perfeito. E já vê o orçamento das embalagens também?'],['Você','Vejo sim. Mando junto com a proposta.']];
+  var meet = $('#meet'), seg = 0, iniciou = false;
+  FALAS.forEach(function(f){ var d = document.createElement('div'); d.className = 'fala'; d.innerHTML = '<b>'+f[0]+'</b><span>'+esc(f[1])+'</span>'; meet.appendChild(d); });
+  function ciclo(){
+    var fs = meet.querySelectorAll('.fala'); fs.forEach(function(f){ f.classList.remove('on'); });
+    fs.forEach(function(f,i){ setTimeout(function(){ f.classList.add('on'); }, 600 + i * 1400); });
+    setTimeout(ciclo, 600 + fs.length * 1400 + 3200);
+  }
+  setInterval(function(){ if (!iniciou) return; seg++; $('#tempo').textContent = String(Math.floor(seg/60)).padStart(2,'0') + ':' + String(seg%60).padStart(2,'0'); }, 1000);
+
+  /* o que vem no ATALHO */
+  var check = '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#F43217"/><path d="m6 10 2.6 2.6L14 7.2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $('#inclui').innerHTML = ['10 skills prontas para subir no Claude','As mesmas 10 em texto, para ChatGPT e Gemini','Guia de instalação passo a passo','Versões novas das skills sem pagar de novo','Pagamento único, sem mensalidade'].map(function(t){ return '<li>'+check+'<span>'+t+'</span></li>'; }).join('');
+
+  /* dúvidas */
+  var FAQ = [
+    ['Preciso pagar o Claude?','Não. Skills funcionam em todos os planos do Claude, inclusive o gratuito. Só precisa deixar ligada a opção de criar arquivos nas configurações, e o guia mostra onde fica.'],
+    ['Uso ChatGPT. Serve para mim?','Serve. Cada skill vem também em texto, para colar nas instruções de um GPT personalizado, de um Gem do Gemini ou de um projeto. No Claude é mais automático, nos outros você escolhe qual usar.'],
+    ['Eu não entendo nada de programação.','Não precisa. Instalar é subir um arquivo, como anexar uma foto. Usar é pedir em português normal.'],
+    ['É só para designer?','É para quem cria e atende cliente: designer, social media, diretor de arte, editor de vídeo, copywriter, fotógrafo e estrategista.'],
+    ['Como recebo?','Logo depois do pagamento chega um e-mail com o acesso à área de membros, onde estão os arquivos e o guia.'],
+    ['E se eu não gostar?','Você tem 7 dias para pedir o reembolso, sem precisar explicar. O dinheiro volta inteiro.']
+  ];
+  $('#faq').innerHTML = FAQ.map(function(f){ return '<div class="faq-i rev"><button aria-expanded="false"><span>'+f[0]+'</span><i></i></button><div class="faq-c"><div><p>'+f[1]+'</p></div></div></div>'; }).join('');
+  $('#faq').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; var it = b.parentElement, on = !it.classList.contains('aberto'); it.classList.toggle('aberto', on); b.setAttribute('aria-expanded', on); });
+
+  semViuva();
+
+  /* checkout com os parâmetros do anúncio */
+  function utm(u){ try { var url = new URL(u); new URLSearchParams(location.search).forEach(function(v,k){ if (!url.searchParams.has(k)) url.searchParams.set(k,v); }); return url.toString(); } catch(e){ return u; } }
+  document.querySelectorAll('.cta').forEach(function(a){
+    a.href = utm(CHECKOUT);
+    a.addEventListener('click', function(){ if (window.emEvento) window.emEvento('InitiateCheckout', { content_name:'ATALHO', value:27, currency:'BRL', lugar:a.getAttribute('data-cta') }); });
   });
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: .12 }) : null;
-  document.querySelectorAll('.rev').forEach(function(el){ io ? io.observe(el) : el.classList.add('on'); });
-  // a faixa fixa do celular some quando o preço está na tela
-  var fixo = document.querySelector('.fixo'), preco = document.getElementById('preco');
-  var noPreco = false;
-  function faixa(){ var mostra = scrollY > innerHeight * 0.9 && !noPreco; fixo.style.opacity = mostra ? 1 : 0; fixo.style.pointerEvents = mostra ? '' : 'none'; }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ noPreco = es[0].isIntersecting; faixa(); }).observe(preco);
-  addEventListener('scroll', faixa, { passive: true }); faixa();
+
+  /* entradas na rolagem */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; e.target.classList.add('on'); io.unobserve(e.target); }); }, { threshold:.12, rootMargin:'0px 0px -6% 0px' });
+    document.querySelectorAll('.rev').forEach(function(el){ io.observe(el); });
+    new IntersectionObserver(function(es){ if (es[0].isIntersecting) $('#passos').classList.add('on'); }, { threshold:.3 }).observe($('#passos'));
+    new IntersectionObserver(function(es){ if (es[0].isIntersecting && !iniciou) { iniciou = true; ciclo(); } }, { threshold:.3 }).observe(meet);
+  } else { document.querySelectorAll('.rev').forEach(function(el){ el.classList.add('on'); }); $('#passos').classList.add('on'); iniciou = true; ciclo(); }
+
+  /* faixa fixa no celular: aparece depois do topo e some no preço */
+  var fixo = $('#fixo'), noPreco = false;
+  function faixaFixa(){ fixo.classList.toggle('on', scrollY > innerHeight * .85 && !noPreco); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ noPreco = es[0].isIntersecting; faixaFixa(); }).observe($('#preco'));
+  addEventListener('scroll', faixaFixa, { passive:true }); faixaFixa();
+
+  toca(0);
   window.__emq = window.__emq || [];
-  window.__emq.push(['ViewContent', { content_name: 'ATALHO', value: 27, currency: 'BRL' }]);
+  window.__emq.push(['ViewContent', { content_name:'ATALHO', value:27, currency:'BRL' }]);
 })();
 </script>
 <script src="/js/rastreio.js" defer></script>

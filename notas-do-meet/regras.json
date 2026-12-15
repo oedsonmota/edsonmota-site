@@ -1,5 +1,5 @@
 {
-  "versao": 1,
+  "versao": 2,
   "atualizado": "2026-12-15",
   "aviso": "",
   "regras": {
@@ -9,6 +9,8 @@
     "regEntrar": "^(participar agora|pedir para participar|join now|ask to join)",
     "seletorRegiao": "[role=\"region\"][aria-label]",
     "seletorChat": "[data-message-id]",
-    "atributoChat": "data-message-id"
+    "atributoChat": "data-message-id",
+    "regBandeja": "legendas e tradu|captions (and|&) transl|legendas e idiomas|captions (and|&) lang",
+    "regLixoChat": "passe o cursor|hover over|fixar mensagem|pin message"
   }
 }

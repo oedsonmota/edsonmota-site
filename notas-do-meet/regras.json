@@ -1,0 +1,14 @@
+{
+  "versao": 1,
+  "atualizado": "2026-12-15",
+  "aviso": "",
+  "regras": {
+    "regLegenda": "legenda|caption|subt[ií]tulo",
+    "regLigar": "(ativar|turn on|mostrar|show).*(legenda|caption)|(legendas|captions) \\((c|shift)",
+    "regSair": "sair da chamada|leave call|sair da reunião|encerrar chamada|deixar a chamada",
+    "regEntrar": "^(participar agora|pedir para participar|join now|ask to join)",
+    "seletorRegiao": "[role=\"region\"][aria-label]",
+    "seletorChat": "[data-message-id]",
+    "atributoChat": "data-message-id"
+  }
+}

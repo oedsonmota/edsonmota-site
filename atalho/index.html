@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ATALHO · 10 skills de IA para profissionais criativos</title>
+<meta name="description" content="Briefing, proposta, preço, feedback de cliente, cobrança, anúncio, roteiro, carrossel, prompt de imagem e revisão de texto. 10 skills prontas para o Claude, com versão para ChatGPT e Gemini. R$ 27.">
+<meta property="og:title" content="ATALHO · 10 skills de IA para profissionais criativos">
+<meta property="og:description" content="Pare de escrever prompt do zero. Instale uma vez e a IA passa a fazer o trabalho chato do seu jeito.">
+<meta property="og:image" content="https://edsonmota.com/atalho/og.jpg">
+<meta property="og:url" content="https://edsonmota.com/atalho/">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+<style>
+:root{--preto:#0A0A0A;--grafite:#161616;--cinza:#F2F2F2;--branco:#FFF;--laranja:#F43217;--creme:#FEF7EA;--dim:#7A7A7A;--txt:#555;--txt-e:#A6A6A6;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--g:clamp(18px,4.5vw,56px);--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cinza);color:var(--preto);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.02;margin:0;font-weight:700;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+.w{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
+.dim{color:var(--dim)}
+.bt{display:inline-flex;align-items:center;gap:12px;background:var(--laranja);color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.02em;padding:18px 26px;border-radius:16px;border:0;cursor:pointer;transition:transform .15s, box-shadow .15s;box-shadow:0 10px 30px -10px rgba(244,50,23,.7)}
+.bt:hover{transform:translateY(-2px)}
+.bt small{font-weight:500;opacity:.8;font-size:14px}
+.bt svg{width:18px;height:18px}
+
+/* topo */
+.topo{background:var(--preto);color:#fff;padding:22px 0 0;overflow:hidden}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.nav b{font-size:15px;letter-spacing:-.02em}.nav a{font-size:14px;color:var(--txt-e);text-decoration:none}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:clamp(48px,8vw,96px) 0 clamp(56px,8vw,110px)}
+.hero h1{font-size:clamp(44px,6.6vw,84px)}
+.hero h1 span{color:var(--dim)}
+.hero p.sub{font-size:clamp(18px,1.8vw,21px);color:var(--txt-e);margin:26px 0 34px;max-width:560px}
+.selo{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--txt-e);font-size:14px}
+.selo span{display:flex;align-items:center;gap:7px}.selo i{width:7px;height:7px;border-radius:50%;background:var(--laranja)}
+
+/* demonstração */
+.demo{background:var(--grafite);border-radius:26px;padding:18px;border:1px solid #262626;position:relative}
+.demo .bar{display:flex;gap:6px;margin:2px 4px 14px}.demo .bar i{width:10px;height:10px;border-radius:50%;background:#333}
+.msg{border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.45;margin-bottom:10px}
+.msg.cli{background:#1F1F1F;color:#D6D6D6;max-width:88%}
+.msg.cli b{display:block;color:#8D8D8D;font-size:12px;font-weight:500;margin-bottom:4px}
+.msg.ia{background:var(--creme);color:var(--preto);margin-left:8%}
+.msg.ia b{display:block;font-size:12px;color:var(--laranja);margin-bottom:6px;letter-spacing:.01em}
+.msg.ia ul{margin:6px 0 0;padding-left:18px}.msg.ia li{margin:2px 0}
+.msg .tag{display:table;background:var(--laranja);color:#fff;border-radius:7px;padding:2px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
+
+/* blocos */
+section{padding:clamp(70px,10vw,130px) 0}
+.tit{font-size:clamp(34px,4.6vw,58px);max-width:900px}
+.tit span{color:var(--dim)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--txt);max-width:640px;margin-top:20px}
+.dores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.card{background:var(--branco);border-radius:22px;padding:28px}
+.card h3{font-size:23px;margin-bottom:10px}
+.card p{color:var(--txt);font-size:16px}
+.num{font-size:15px;font-weight:700;color:var(--laranja);display:block;margin-bottom:18px}
+
+.oque{background:var(--branco)}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.passos .card{background:var(--cinza)}
+
+.lista{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:48px}
+.sk{background:var(--branco);border-radius:22px;padding:26px 28px;display:grid;grid-template-columns:44px 1fr;gap:4px 16px}
+.sk .ic{grid-row:span 3;width:44px;height:44px;border-radius:13px;background:var(--preto);color:var(--creme);display:grid;place-items:center;font-weight:700;font-size:15px}
+.sk h3{font-size:21px;letter-spacing:-.035em}
+.sk p{color:var(--txt);font-size:15.5px}
+.sk .ex{margin-top:10px;font-size:14px;color:var(--preto);background:var(--cinza);border-radius:12px;padding:10px 12px}
+.sk .ex em{font-style:normal;color:var(--dim)}
+
+.antes{background:var(--preto);color:#fff}
+.antes .lead{color:var(--txt-e)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.ab .card{background:var(--grafite);color:#E6E6E6}
+.ab .card h3{color:#fff;margin-bottom:4px}
+.ab .card.dep{background:var(--creme);color:var(--preto)}
+.ab .card.dep h3{color:var(--preto)}
+.ab ol{margin:12px 0 0;padding-left:20px}.ab li{margin:5px 0}
+.ab .q{font-size:22px;letter-spacing:-.03em;line-height:1.25;color:#fff;margin-top:14px}
+
+.onde{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.onde .card h3{font-size:26px}
+
+.kit{background:var(--branco)}
+.kitbox{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--cinza);border-radius:32px;padding:clamp(26px,4vw,48px);margin-top:48px}
+.kitbox ul{margin:16px 0 0;padding-left:20px;color:var(--txt)}.kitbox li{margin:6px 0}
+.trans{background:var(--preto);border-radius:20px;padding:18px;color:#DDD;font-size:14px}
+.trans div{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:8px 0;border-top:1px solid #222}
+.trans div:first-child{border:0}
+.trans b{color:#fff;font-weight:600}
+
+.preco{background:var(--preto);color:#fff}
+.pbox{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:48px}
+.pbox .card{background:var(--grafite);color:#E6E6E6}
+.pbox ul{list-style:none;margin:0;padding:0}
+.pbox li{padding:12px 0;border-top:1px solid #262626;display:flex;gap:12px}
+.pbox li:first-child{border:0}
+.pbox li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--laranja);margin-top:9px}
+.valor{background:var(--creme)!important;color:var(--preto)!important;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.valor .rs{font-size:clamp(64px,8vw,96px);font-weight:700;letter-spacing:-.06em;line-height:.9}
+.valor .rs small{font-size:.35em;letter-spacing:-.03em;vertical-align:top;margin-right:6px}
+.valor p{color:var(--txt);font-size:15px}
+.valor .bt{justify-content:center}
+
+.faq details{background:var(--branco);border-radius:18px;padding:22px 26px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;font-size:19px;letter-spacing:-.03em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--laranja);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--txt);margin-top:12px;max-width:760px}
+
+.autor{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:40px}
+.autor img{width:96px;height:96px;border-radius:24px;object-fit:cover}
+.autor p{color:var(--txt);max-width:620px}
+
+footer{background:var(--preto);color:var(--txt-e);font-size:14px;padding:34px 0}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--txt-e)}
+
+.fixo{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;transition:opacity .25s}
+.fixo .bt{width:100%;justify-content:center;font-size:17px;padding:16px}
+
+.rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+.rev.on{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero,.ab,.onde,.kitbox,.pbox{grid-template-columns:1fr}
+  .dores,.passos{grid-template-columns:1fr}
+  .lista{grid-template-columns:1fr}
+  .hero{gap:40px}
+  .fixo{display:block}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="w">
+    <nav class="nav"><b>Edson Mota</b><a href="#preco" data-cta="nav">R$ 27</a></nav>
+    <div class="hero">
+      <div>
+        <h1>A IA fazendo o trabalho chato de quem cria. <span>Do seu jeito, sem prompt.</span></h1>
+        <p class="sub">10 skills prontas para briefing, proposta, preço, feedback de cliente, cobrança, anúncio, roteiro, carrossel, prompt de imagem e revisão de texto. Você instala uma vez e só pede.</p>
+        <a class="bt cta" href="#preco" data-cta="topo">Quero o ATALHO <small>R$ 27</small><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="selo"><span><i></i>Acesso na hora</span><span><i></i>Funciona até no Claude grátis</span><span><i></i>Garantia de 7 dias</span></div>
+      </div>
+      <div class="demo" aria-label="Exemplo de uso">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="msg cli"><b>Cliente, no WhatsApp</b>oi!! quero uma logo pra minha confeitaria, algo moderno mas aconchegante sabe? tipo aquelas marcas de café. preciso pra ontem rs, quanto fica?</div>
+        <div class="msg ia"><span class="tag">briefing-de-cliente</span><b>O pedido em uma frase</b>Identidade visual para uma confeitaria, com urgência.
+          <ul><li><b style="display:inline;color:inherit;font-size:inherit">Vago:</b> "moderno mas aconchegante" e "pra ontem"</li><li><b style="display:inline;color:inherit;font-size:inherit">Pergunte antes de orçar:</b> já tem nome? Vende onde? Qual a data real?</li></ul></div>
+        <div class="msg ia" style="margin-bottom:0"><span class="tag">proposta-que-fecha</span>Proposta pronta, com escopo, etapas, prazo, 3 opções de preço e o que não está incluído.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section data-secao="dor">
+  <div class="w">
+    <h2 class="tit rev">Você paga IA todo mês <span>e ainda escreve prompt do zero toda vez.</span></h2>
+    <p class="lead rev">O problema não é a IA. É começar sempre do nada, explicar tudo de novo e receber uma resposta genérica que você ainda tem que consertar.</p>
+    <div class="dores">
+      <div class="card rev"><span class="num">01</span><h3>O cliente manda um áudio de 4 minutos</h3><p>E você fica uma hora tentando entender o que ele quer, antes mesmo de saber quanto cobrar.</p></div>
+      <div class="card rev"><span class="num">02</span><h3>A parte chata come a parte boa</h3><p>Proposta, cobrança, mensagem de follow-up, legenda. Tudo isso rouba o tempo que era para criar.</p></div>
+      <div class="card rev"><span class="num">03</span><h3>A resposta sai com cara de robô</h3><p>Travessão, "mergulhe", "potencialize". Você desiste e escreve na mão de novo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="oque" data-secao="como-funciona">
+  <div class="w">
+    <h2 class="tit rev">Skill é um manual que a IA lê sozinha. <span>Você instala uma vez e esquece.</span></h2>
+    <p class="lead rev">Cada skill ensina a IA a fazer uma tarefa do jeito que um profissional experiente faria: o que perguntar, o que entregar, em que ordem e o que nunca fazer. Depois, é só pedir em português normal.</p>
+    <div class="passos">
+      <div class="card rev"><span class="num">01</span><h3>Baixe os arquivos</h3><p>Chegam no seu e-mail logo depois da compra.</p></div>
+      <div class="card rev"><span class="num">02</span><h3>Suba no Claude</h3><p>Em Personalizar, Skills, Enviar skill. Leva uns 5 minutos para as 10. Usa ChatGPT ou Gemini? Tem versão em texto para colar.</p></div>
+      <div class="card rev"><span class="num">03</span><h3>Peça normalmente</h3><p>"Organiza esse pedido do cliente." A IA reconhece a tarefa e usa a skill certa, sem você lembrar o nome.</p></div>
+    </div>
+  </div>
+</section>
+
+<section data-secao="skills">
+  <div class="w">
+    <h2 class="tit rev">As 10 skills <span>que vêm no ATALHO.</span></h2>
+    <div class="lista">
+      <div class="sk rev"><div class="ic">01</div><h3>Briefing de cliente</h3><p>Transforma áudio, print ou mensagem solta em briefing organizado, com as perguntas que faltam.</p><div class="ex"><em>Você cola:</em> a conversa bagunçada do WhatsApp.</div></div>
+      <div class="sk rev"><div class="ic">02</div><h3>Proposta que fecha</h3><p>Escopo, etapas, prazo, investimento e o que não está incluído, no seu tom e pronta para mandar.</p><div class="ex"><em>Você pede:</em> "monta a proposta desse briefing por R$&nbsp;2.400".</div></div>
+      <div class="sk rev"><div class="ic">03</div><h3>Preço de projeto</h3><p>Faz a conta do seu valor-hora real e monta três pacotes, com a mensagem pronta se o cliente achar caro.</p><div class="ex"><em>Você pergunta:</em> "quanto eu cobro por uma identidade?"</div></div>
+      <div class="sk rev"><div class="ic">04</div><h3>Tradutor de feedback</h3><p>"Deixa mais clean" vira uma lista de ajustes concretos e uma resposta firme para o cliente.</p><div class="ex"><em>Você cola:</em> o comentário vago do cliente.</div></div>
+      <div class="sk rev"><div class="ic">05</div><h3>Mensagens de cliente</h3><p>Cobrança atrasada, proposta sem resposta, pedido fora do escopo, reajuste. Sem pedir desculpa por cobrar.</p><div class="ex"><em>Você pede:</em> "ele não pagou e sumiu, o que eu mando?"</div></div>
+      <div class="sk rev"><div class="ic">06</div><h3>Ganchos de anúncio</h3><p>Cinco ângulos de venda, cada um com gancho, texto e título para testar no Meta Ads.</p><div class="ex"><em>Você conta:</em> o produto, o preço e para quem é.</div></div>
+      <div class="sk rev"><div class="ic">07</div><h3>Roteiro de Reels</h3><p>Três ganchos, roteiro com tempo, fala e texto na tela, e a legenda. Tem versão para quem não gosta de aparecer.</p><div class="ex"><em>Você manda:</em> a ideia solta.</div></div>
+      <div class="sk rev"><div class="ic">08</div><h3>Carrossel que prende</h3><p>Capa, telas que puxam a próxima e uma chamada só no fim. Com sugestão visual para cada tela.</p><div class="ex"><em>Você manda:</em> o assunto ou suas anotações.</div></div>
+      <div class="sk rev"><div class="ic">09</div><h3>Prompt de imagem</h3><p>Foto de produto, cena ou mockup, com o prompt ajustado para Midjourney, GPT Image, Nano Banana, Flux ou Firefly.</p><div class="ex"><em>Você manda:</em> a foto do produto e o clima que quer.</div></div>
+      <div class="sk rev"><div class="ic">10</div><h3>Texto sem cara de IA</h3><p>Corta travessão, "não é X, é Y", palavra de robô e frase de efeito. Devolve o texto com cara de gente.</p><div class="ex"><em>Você cola:</em> a legenda, o e-mail ou o anúncio.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="antes" data-secao="antes-depois">
+  <div class="w">
+    <h2 class="tit rev">O cliente escreveu "falta alguma coisa". <span>Veja o que a skill devolve.</span></h2>
+    <div class="ab">
+      <div class="card rev"><h3>O que chegou</h3><p class="q">"Gostei, mas não sei, tá faltando algo. Deixa com mais impacto e mais clean ao mesmo tempo?"</p></div>
+      <div class="card dep rev"><h3>O que a skill devolve</h3>
+        <ol><li>Provável causa: título e texto quase do mesmo tamanho. Falta um ponto focal.</li><li>Ajustes: título maior, menos elementos no fundo, uma cor de destaque só.</li><li>Pergunta de escolha para o cliente: "mais impacto é título maior (A) ou mais contraste de cor (B)?"</li><li>Resposta pronta, confirmando a rodada de ajuste e o prazo.</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-secao="onde">
+  <div class="w">
+    <h2 class="tit rev">Funciona na IA <span>que você já usa.</span></h2>
+    <div class="onde">
+      <div class="card rev"><h3>Claude</h3><p style="margin-top:10px">Skills de verdade: a IA escolhe sozinha a skill certa pelo seu pedido. Funciona em todos os planos, até no gratuito.</p></div>
+      <div class="card rev"><h3>ChatGPT e Gemini</h3><p style="margin-top:10px">Cada skill vem também em texto, pronta para colar num GPT personalizado, num Gem ou num projeto. Mesma lógica, sem instalar nada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="kit" data-secao="kit-reuniao">
+  <div class="w">
+    <h2 class="tit rev">No checkout: <span>o Kit Reunião.</span></h2>
+    <div class="kitbox rev">
+      <div>
+        <p class="lead" style="margin-top:0">Uma extensão do Chrome que guarda a transcrição das suas reuniões do Google Meet, de graça, sem robô entrando na chamada e sem gravar áudio. Mais uma skill que transforma a transcrição em resumo, tarefas e a mensagem de follow-up para o cliente.</p>
+        <ul><li>Liga sozinha quando você entra na chamada</li><li>Guarda quem falou, o que falou e o chat</li><li>Tudo fica no seu computador</li></ul>
+      </div>
+      <div class="trans" aria-hidden="true">
+        <div><b>Ana</b><span>Gostei muito da segunda opção, mas acho que a cor pode ser mais quente.</span></div>
+        <div><b>Você</b><span>Fechado. Te mando a versão ajustada até quinta.</span></div>
+        <div><b>Ana</b><span>Perfeito, e já vê o orçamento das embalagens também?</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="preco" id="preco" data-secao="preco">
+  <div class="w">
+    <h2 class="tit rev">Tudo isso <span>por menos que um almoço.</span></h2>
+    <div class="pbox">
+      <div class="card rev"><ul>
+        <li>10 skills prontas para subir no Claude</li>
+        <li>As mesmas 10 em texto, para ChatGPT e Gemini</li>
+        <li>Guia de instalação passo a passo</li>
+        <li>Versões novas das skills sem pagar de novo</li>
+        <li>Pagamento único. Sem mensalidade.</li>
+      </ul></div>
+      <div class="card valor rev">
+        <div><div class="rs"><small>R$</small>27</div><p style="margin-top:10px">Pagamento único no Pix ou no cartão. Acesso na hora, pelo e-mail.</p></div>
+        <a class="bt cta" href="#preco" data-cta="preco">Quero o ATALHO agora</a>
+        <p>Garantia de 7 dias: se não fizer sentido para você, devolvemos 100% do valor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" data-secao="duvidas">
+  <div class="w">
+    <h2 class="tit rev" style="margin-bottom:40px">Dúvidas</h2>
+    <details><summary>Preciso pagar o Claude?</summary><p>Não. Skills funcionam em todos os planos do Claude, inclusive o gratuito. Só precisa deixar ligada a opção de criar arquivos nas configurações, e o guia mostra onde fica.</p></details>
+    <details><summary>Uso ChatGPT. Serve para mim?</summary><p>Serve. Cada skill vem também em texto, para colar nas instruções de um GPT personalizado, de um Gem do Gemini ou de um projeto. No Claude é mais automático, nos outros você escolhe qual usar.</p></details>
+    <details><summary>Eu não entendo nada de programação.</summary><p>Não precisa. Instalar é subir um arquivo, como anexar uma foto. Usar é pedir em português normal.</p></details>
+    <details><summary>É para designer?</summary><p>É para quem cria e atende cliente: designer, social media, diretor de arte, editor de vídeo, copywriter, fotógrafo, estrategista.</p></details>
+    <details><summary>Como recebo?</summary><p>Logo depois do pagamento chega um e-mail com o acesso aos arquivos e ao guia.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso, sem precisar explicar. O dinheiro volta inteiro.</p></details>
+    <div class="autor rev">
+      <img src="/img/edson-oculos.webp" alt="Edson Mota" width="96" height="96" loading="lazy">
+      <p><b style="color:var(--preto)">Feito por Edson Mota.</b> Diretor de arte e criador de marcas. Escrevi essas skills a partir das tarefas que mais tomavam meu tempo com cliente e uso todas no dia a dia.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="w"><span>© 2027 Edson Mota</span><span><a href="/privacidade.html">Privacidade</a></span></div></footer>
+<div class="fixo"><a class="bt cta" href="#preco" data-cta="fixo">Quero o ATALHO <small>R$ 27</small></a></div>
+
+<script>
+/* Link do checkout da Kiwify. Enquanto estiver vazio, os botões descem até o preço. */
+var CHECKOUT = '';
+(function(){
+  function utm(u){
+    try { var q = location.search; if (!q || !u) return u; var url = new URL(u); new URLSearchParams(q).forEach(function(v,k){ if (!url.searchParams.has(k)) url.searchParams.set(k,v); }); return url.toString(); } catch(e){ return u; }
+  }
+  document.querySelectorAll('.cta').forEach(function(a){
+    if (CHECKOUT) a.href = utm(CHECKOUT);
+    a.addEventListener('click', function(){
+      if (window.emEvento) window.emEvento('InitiateCheckout', { content_name: 'ATALHO', value: 27, currency: 'BRL', lugar: a.getAttribute('data-cta') });
+    });
+  });
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: .12 }) : null;
+  document.querySelectorAll('.rev').forEach(function(el){ io ? io.observe(el) : el.classList.add('on'); });
+  // a faixa fixa do celular some quando o preço está na tela
+  var fixo = document.querySelector('.fixo'), preco = document.getElementById('preco');
+  var noPreco = false;
+  function faixa(){ var mostra = scrollY > innerHeight * 0.9 && !noPreco; fixo.style.opacity = mostra ? 1 : 0; fixo.style.pointerEvents = mostra ? '' : 'none'; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ noPreco = es[0].isIntersecting; faixa(); }).observe(preco);
+  addEventListener('scroll', faixa, { passive: true }); faixa();
+  window.__emq = window.__emq || [];
+  window.__emq.push(['ViewContent', { content_name: 'ATALHO', value: 27, currency: 'BRL' }]);
+})();
+</script>
+<script src="/js/rastreio.js" defer></script>
+</body>
+</html>

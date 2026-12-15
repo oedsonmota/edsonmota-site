@@ -173,7 +173,16 @@ section{padding:clamp(76px,10vw,136px) 0}
 .faq-i.aberto .faq-c{grid-template-rows:1fr}
 .faq-c>div{overflow:hidden}
 .faq-c p{padding:0 26px 24px;color:var(--txt);max-width:780px}
-.autor{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:48px;background:var(--branco);border-radius:24px;padding:22px 26px}
+.autor-bloco{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-top:48px;align-items:stretch}
+.reel{position:relative;border-radius:24px;overflow:hidden;background:var(--preto);aspect-ratio:16/9}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel-tag{position:absolute;left:16px;top:16px;background:rgba(10,10,10,.65);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:6px 12px}
+.som{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--laranja);color:#fff;display:grid;place-items:center;transition:transform .25s var(--ease)}
+.som:hover{transform:scale(1.08)}
+.som svg{width:22px;height:22px}
+.som #ondas{display:none}.som.on #ondas{display:block}.som.on #mudo{display:none}
+.autor{display:flex;flex-direction:column;justify-content:center;gap:18px;background:var(--branco);border-radius:24px;padding:28px}
+.autor h3{font-size:24px;margin-bottom:8px}
 .autor img{width:84px;height:84px;border-radius:20px;object-fit:cover;background:var(--cinza)}
 .autor p{color:var(--txt);max-width:640px}
 footer{background:var(--preto);color:var(--txt-e);font-size:14px;padding:34px 0}
@@ -193,6 +202,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .chips button{flex:none;scroll-snap-align:start;background:var(--branco);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;white-space:nowrap;transition:.25s}
   .chips button.on{background:var(--preto);color:#fff}
   .painel{position:static;min-height:0}
+  .autor-bloco{grid-template-columns:minmax(0,1fr)}
   .kitbox,.pbox,.g2,.grid3{grid-template-columns:minmax(0,1fr)}
   .como .linha{display:none}
   .fixo{display:block}
@@ -204,7 +214,6 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .card,.painel{padding:24px}
   .faq-i button{padding:20px;font-size:17px}
   .faq-c p{padding:0 20px 22px}
-  .autor{grid-template-columns:minmax(0,1fr)}
   .lista-p{padding:8px 22px}
   .valor{padding:24px}
 }
@@ -335,9 +344,19 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="w">
     <h2 class="tit rev">Dúvidas</h2>
     <div class="faq-l" id="faq"></div>
-    <div class="autor rev">
-      <img src="/img/edson-oculos.webp" alt="Edson Mota" width="84" height="84">
-      <p><b style="color:var(--preto)">Feito por Edson Mota.</b> Diretor de arte e criador de marcas. Escrevi essas skills a partir das tarefas que mais tomavam meu tempo com cliente, e uso todas no dia a dia.</p>
+    <div class="autor-bloco rev">
+      <div class="reel">
+        <video id="reel" muted loop playsinline preload="none" poster="/video/reel-poster-960.webp" aria-label="Showreel de Edson Mota"></video>
+        <button class="som" id="som" aria-label="Ligar o som"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path id="ondas" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path id="mudo" d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <span class="reel-tag">Showreel</span>
+      </div>
+      <div class="autor">
+        <img src="/img/edson-oculos.webp" alt="Edson Mota" width="84" height="84">
+        <div>
+          <h3>Feito por Edson Mota</h3>
+          <p>Diretor criativo e especialista em construção de marca. Cria marcas, campanhas e conteúdo para empresas, da identidade visual à mídia paga. Escrevi essas skills a partir das tarefas que mais tomavam meu tempo com cliente, e uso todas no dia a dia.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -487,6 +506,15 @@ var CHECKOUT = 'https://pay.kiwify.com.br/SciqOF1';
   function faixaFixa(){ fixo.classList.toggle('on', scrollY > innerHeight * .85 && !noPreco); }
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ noPreco = es[0].isIntersecting; faixaFixa(); }).observe($('#preco'));
   addEventListener('scroll', faixaFixa, { passive:true }); faixaFixa();
+
+  /* showreel: só carrega quando aparece */
+  var reel = $('#reel'), som = $('#som');
+  function fonteReel(){ return '/video/' + (innerWidth < 700 ? 'reel-960.mp4' : 'reel-1280.mp4'); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){
+    if (es[0].isIntersecting) { if (!reel.src) reel.src = fonteReel(); var pr = reel.play(); if (pr && pr.catch) pr.catch(function(){}); }
+    else reel.pause();
+  }, { threshold:.35 }).observe(reel);
+  som.addEventListener('click', function(){ reel.muted = !reel.muted; som.classList.toggle('on', !reel.muted); som.setAttribute('aria-label', reel.muted ? 'Ligar o som' : 'Desligar o som'); if (!reel.src) reel.src = fonteReel(); reel.play(); });
 
   toca(0);
   window.__emq = window.__emq || [];

@@ -274,7 +274,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="linha"><i></i></div>
       <div class="grid3">
         <div class="card rev"><span class="num">01</span><h3>Baixe os arquivos</h3><p>Ficam na sua área de membros logo depois da compra, com o guia passo a passo.</p></div>
-        <div class="card rev"><span class="num">02</span><h3>Suba no Claude</h3><p>Em Personalizar, Skills, Enviar skill. Usa ChatGPT ou Gemini? Cada skill vem também em texto para colar.</p></div>
+        <div class="card rev"><span class="num">02</span><h3>Suba no Claude</h3><p>Em Personalizar, Skills, Enviar skill. Usa ChatGPT ou Gemini? Tem uma versão pronta para cada um.</p></div>
         <div class="card rev"><span class="num">03</span><h3>Peça normalmente</h3><p>"Organiza esse pedido do cliente." A IA reconhece a tarefa e usa a skill certa sozinha.</p></div>
       </div>
     </div>
@@ -310,7 +310,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2 class="tit rev">Funciona na IA <span>que você já usa.</span></h2>
     <div class="g2">
       <div class="card rev"><h3>Claude</h3><p style="margin-top:12px">Skills de verdade: a IA escolhe sozinha a skill certa pelo seu pedido. Funciona em todos os planos, até no gratuito.</p><div class="selo-ia"><span>Grátis</span><span>Pro</span><span>Max</span></div></div>
-      <div class="card rev"><h3>ChatGPT e Gemini</h3><p style="margin-top:12px">Cada skill vem também em texto, pronta para colar num GPT personalizado, num Gem ou num projeto. Mesma lógica, sem instalar nada.</p><div class="selo-ia"><span>GPTs</span><span>Gems</span><span>Projetos</span></div></div>
+      <div class="card rev"><h3>ChatGPT e Gemini</h3><p style="margin-top:12px">Você monta um GPT ou um Gem chamado ATALHO, com as 10 skills dentro. Ele escolhe a skill certa pelo seu pedido, igual no Claude. Tem versão até para plano gratuito.</p><div class="selo-ia"><span>GPTs</span><span>Gems</span><span>Projetos</span></div></div>
     </div>
   </div>
 </section>
@@ -474,12 +474,12 @@ var CHECKOUT = 'https://pay.kiwify.com.br/SciqOF1';
 
   /* o que vem no ATALHO */
   var check = '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#F43217"/><path d="m6 10 2.6 2.6L14 7.2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  $('#inclui').innerHTML = ['10 skills prontas para subir no Claude','As mesmas 10 em texto, para ChatGPT e Gemini','Guia de instalação passo a passo','Versões novas das skills sem pagar de novo','Pagamento único, sem mensalidade'].map(function(t){ return '<li>'+check+'<span>'+t+'</span></li>'; }).join('');
+  $('#inclui').innerHTML = ['10 skills prontas para subir no Claude','Versão pronta para ChatGPT e Gemini, com passo a passo','Guia de instalação passo a passo','Versões novas das skills sem pagar de novo','Pagamento único, sem mensalidade'].map(function(t){ return '<li>'+check+'<span>'+t+'</span></li>'; }).join('');
 
   /* dúvidas */
   var FAQ = [
     ['Preciso pagar o Claude?','Não. Skills funcionam em todos os planos do Claude, inclusive o gratuito. Só precisa deixar ligada a opção de criar arquivos nas configurações, e o guia mostra onde fica.'],
-    ['Uso ChatGPT. Serve para mim?','Serve. Cada skill vem também em texto, para colar nas instruções de um GPT personalizado, de um Gem do Gemini ou de um projeto. No Claude é mais automático, nos outros você escolhe qual usar.'],
+    ['Uso ChatGPT. Serve para mim?','Serve. Tem uma aula só para o ChatGPT: você cria um GPT chamado ATALHO com as 10 skills dentro e ele escolhe a certa pelo seu pedido. Mesma coisa no Gemini, com um Gem. No plano gratuito, você cola um texto no começo da conversa.'],
     ['Eu não entendo nada de programação.','Não precisa. Instalar é subir um arquivo, como anexar uma foto. Usar é pedir em português normal.'],
     ['É só para designer?','É para quem cria e atende cliente: designer, social media, diretor de arte, editor de vídeo, copywriter, fotógrafo e estrategista.'],
     ['Como recebo?','Logo depois do pagamento chega um e-mail com o acesso à área de membros, onde estão os arquivos e o guia.'],

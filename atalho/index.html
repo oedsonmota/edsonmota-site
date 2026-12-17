@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ATALHO · 10 skills de IA para profissionais criativos</title>
-<meta name="description" content="Briefing, proposta, preço, feedback de cliente, cobrança, anúncio, roteiro, carrossel, prompt de imagem e revisão de texto. 10 skills prontas para o Claude, com versão para ChatGPT e Gemini. R$ 27.">
+<meta name="description" content="Briefing, proposta, preço, feedback de cliente, cobrança, anúncio, roteiro, carrossel, prompt de imagem e revisão de texto. 10 skills prontas para o Claude, com versão para ChatGPT e Gemini. R$ 39,90 no lançamento.">
 <meta property="og:title" content="ATALHO · 10 skills de IA para profissionais criativos">
 <meta property="og:description" content="Pare de escrever prompt do zero. Instale uma vez e a IA passa a fazer o trabalho chato do seu jeito.">
 <meta property="og:image" content="https://edsonmota.com/atalho/og.jpg">
@@ -153,7 +153,11 @@ section{padding:clamp(76px,10vw,136px) 0}
 .valor::before{content:"";position:absolute;inset:-2px;border-radius:26px;background:conic-gradient(from var(--a),var(--laranja),rgba(244,50,23,0) 30%,rgba(244,50,23,0) 70%,var(--laranja));z-index:-2;animation:gira 6s linear infinite}
 .valor::after{content:"";position:absolute;inset:0;border-radius:24px;background:var(--creme);z-index:-1}
 @keyframes gira{to{--a:360deg}}
-.de{font-size:15px;color:var(--txt)}
+.de{font-size:15px;color:var(--txt);margin-top:10px}
+.selo-l{display:inline-block;background:var(--laranja);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:6px 10px;letter-spacing:.01em}
+.valor p.riscado{font-size:16px;color:var(--dim);margin-top:14px}
+.rs em{font-style:normal;font-size:.42em;letter-spacing:-.03em}
+.valor p.contador{font-size:14px;color:var(--laranja);font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums;min-height:2.8em;line-height:1.4}
 .rs{font-size:clamp(72px,8vw,104px);font-weight:700;letter-spacing:-.06em;line-height:.9;margin-top:8px}
 .rs small{font-size:.32em;letter-spacing:-.02em;vertical-align:top;margin-right:6px;position:relative;top:.35em}
 .valor p{color:var(--txt);font-size:15px}
@@ -231,12 +235,12 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header class="topo">
   <div class="w">
-    <nav class="nav"><span class="marca">Edson Mota</span><a href="#preco" class="cta" data-cta="nav">R$ 27</a></nav>
+    <nav class="nav"><span class="marca">Edson Mota</span><a href="#preco" class="cta" data-cta="nav">R$ 39,90</a></nav>
     <div class="hero">
       <div>
         <h1>A IA fazendo o trabalho chato de quem cria. <span>Do seu jeito, sem prompt.</span></h1>
         <p class="sub">10 skills prontas para briefing, proposta, preço, feedback de cliente, cobrança, anúncio, roteiro, carrossel, prompt de imagem e revisão de texto. Você instala uma vez e só pede.</p>
-        <a class="bt cta" href="#preco" data-cta="topo">Quero o ATALHO <small>R$ 27</small><svg class="seta" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="bt cta" href="#preco" data-cta="topo">Quero o ATALHO <small>R$ 39,90</small><svg class="seta" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="selos"><span><i></i>Acesso na hora</span><span><i></i>Funciona até no Claude grátis</span><span><i></i>Garantia de 7 dias</span></div>
       </div>
       <div class="demo" aria-label="Demonstração das skills">
@@ -332,7 +336,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="pbox">
       <div class="lista-p rev"><ul id="inclui"></ul></div>
       <div class="valor rev">
-        <div><p class="de">Pagamento único no Pix ou no cartão</p><div class="rs"><small>R$</small>27</div></div>
+        <div><span class="selo-l">Preço de lançamento até 31/12</span><p class="riscado">de <s>R$ 69,90</s> por</p><div class="rs"><small>R$</small>39<em>,90</em></div><p class="de">Pagamento único no Pix ou no cartão</p><p class="contador" id="cont" aria-live="polite"></p></div>
         <a class="bt cta" href="#preco" data-cta="preco">Quero o ATALHO agora<svg class="seta" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="garantia"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z" stroke="#F43217" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="#F43217" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Garantia de 7 dias. Se não fizer sentido para você, o dinheiro volta inteiro.</p></div>
       </div>
@@ -363,7 +367,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </main>
 
 <footer><div class="w"><span>© 2026 Edson Mota</span><a href="/privacidade.html">Privacidade</a></div></footer>
-<div class="fixo" id="fixo"><a class="bt cta" href="#preco" data-cta="fixo">Quero o ATALHO <small>R$ 27</small></a></div>
+<div class="fixo" id="fixo"><a class="bt cta" href="#preco" data-cta="fixo">Quero o ATALHO <small>R$ 39,90</small></a></div>
 
 <script>
 var CHECKOUT = 'https://pay.kiwify.com.br/SciqOF1';
@@ -490,7 +494,7 @@ var CHECKOUT = 'https://pay.kiwify.com.br/SciqOF1';
   function utm(u){ try { var url = new URL(u); new URLSearchParams(location.search).forEach(function(v,k){ if (!url.searchParams.has(k)) url.searchParams.set(k,v); }); return url.toString(); } catch(e){ return u; } }
   document.querySelectorAll('.cta').forEach(function(a){
     a.href = utm(CHECKOUT);
-    a.addEventListener('click', function(){ if (window.emEvento) window.emEvento('InitiateCheckout', { content_name:'ATALHO', value:27, currency:'BRL', lugar:a.getAttribute('data-cta') }); });
+    a.addEventListener('click', function(){ if (window.emEvento) window.emEvento('InitiateCheckout', { content_name:'ATALHO', value:39.90, currency:'BRL', lugar:a.getAttribute('data-cta') }); });
   });
 
   /* entradas na rolagem */
@@ -518,9 +522,15 @@ var CHECKOUT = 'https://pay.kiwify.com.br/SciqOF1';
 
   toca(0);
   window.__emq = window.__emq || [];
-  window.__emq.push(['ViewContent', { content_name:'ATALHO', value:27, currency:'BRL' }]);
+  window.__emq.push(['ViewContent', { content_name:'ATALHO', value:39.90, currency:'BRL' }]);
 })();
 </script>
 <script src="/js/rastreio.js" defer></script>
+<script>
+(function(){var fim=new Date('2026-12-31T23:59:59-03:00').getTime(),el=document.getElementById('cont');if(!el)return;
+function t(){var d=fim-Date.now();if(d<=0){el.textContent='';return;}var dd=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
+el.innerHTML='Sobe para R$&nbsp;69,90 em<br><span style="white-space:nowrap;font-size:22px">'+(dd>0?dd+'d ':'')+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s</span>';}
+t();setInterval(t,1000);})();
+</script>
 </body>
 </html>

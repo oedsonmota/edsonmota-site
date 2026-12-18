@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .nav a{font-size:14px;color:#fff;text-decoration:none;border:1px solid #2C2C2C;border-radius:999px;padding:8px 14px;transition:border-color .2s,background .2s}
 .nav a:hover{border-color:var(--laranja);background:rgba(244,50,23,.12)}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding:clamp(48px,8vw,100px) 0 clamp(64px,9vw,120px);position:relative}
-.hero h1{font-size:clamp(42px,6.4vw,82px)}
+.hero h1{font-size:clamp(42px,5vw,72px)}
 .hero h1 span{color:var(--dim)}
 .sub{font-size:clamp(18px,1.7vw,21px);color:var(--txt-e);margin:26px 0 34px;max-width:540px}
 .selos{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:24px;color:var(--txt-e);font-size:14px}
@@ -48,6 +48,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .demo-top{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 14px}
 .bolas{display:flex;gap:6px}.bolas i{width:10px;height:10px;border-radius:50%;background:#2E2E2E}
 .abas{display:flex;gap:6px}
+.m .audio{display:flex;align-items:center;gap:8px;margin:6px 0 8px;color:#bdbdbd}
+.m .onda{display:flex;align-items:center;gap:2px;height:18px;flex:1;max-width:150px}
+.m .onda i{display:block;width:3px;border-radius:2px;background:currentColor;opacity:.7;height:30%}
+.m .onda i:nth-child(3n){height:80%}.m .onda i:nth-child(4n){height:55%}.m .onda i:nth-child(5n){height:100%}.m .onda i:nth-child(7n){height:40%}
+.m .dur{font-size:12px;font-variant-numeric:tabular-nums;opacity:.8}
+.m .transc{font-style:normal;font-size:12px;opacity:.6;margin-right:2px}
 .abas button{font-size:12px;color:#8D8D8D;padding:5px 10px;border-radius:999px;border:1px solid #2A2A2A;transition:.2s}
 .abas button.on{color:#fff;border-color:var(--laranja);background:rgba(244,50,23,.15)}
 .chat{display:flex;flex-direction:column;gap:10px;flex:1}
@@ -238,10 +244,10 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <nav class="nav"><span class="marca">Edson Mota</span><a href="#preco" class="cta" data-cta="nav">R$ 39,90</a></nav>
     <div class="hero">
       <div>
-        <h1>A IA fazendo o trabalho chato de quem cria. <span>Do seu jeito, sem prompt.</span></h1>
-        <p class="sub">10 skills prontas para briefing, proposta, preço, feedback de cliente, cobrança, anúncio, roteiro, carrossel, prompt de imagem e revisão de texto. Você instala uma vez e só pede.</p>
+        <h1>Do áudio do cliente ao briefing pronto. <span>Sem escrever prompt.</span></h1>
+        <p class="sub">10 skills de IA para quem cria: briefing, proposta, preço, feedback de cliente, cobrança, anúncio, roteiro, carrossel, prompt de imagem e revisão de texto. Você instala uma vez e só pede em português normal.</p>
         <a class="bt cta" href="#preco" data-cta="topo">Quero o ATALHO <small>R$ 39,90</small><svg class="seta" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="selos"><span><i></i>Acesso na hora</span><span><i></i>Funciona até no Claude grátis</span><span><i></i>Garantia de 7 dias</span></div>
+        <div class="selos"><span><i></i>Claude, ChatGPT e Gemini</span><span><i></i>Funciona até no plano grátis</span><span><i></i>Acesso na hora</span><span><i></i>Garantia de 7 dias</span></div>
       </div>
       <div class="demo" aria-label="Demonstração das skills">
         <div class="demo-top"><div class="bolas"><i></i><i></i><i></i></div><div class="abas" id="abas"></div></div>
@@ -274,7 +280,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="linha"><i></i></div>
       <div class="grid3">
         <div class="card rev"><span class="num">01</span><h3>Baixe os arquivos</h3><p>Ficam na sua área de membros logo depois da compra, com o guia passo a passo.</p></div>
-        <div class="card rev"><span class="num">02</span><h3>Suba no Claude</h3><p>Em Personalizar, Skills, Enviar skill. Usa ChatGPT ou Gemini? Tem uma versão pronta para cada um.</p></div>
+        <div class="card rev"><span class="num">02</span><h3>Coloque na sua IA</h3><p>No Claude são dois cliques, com o guia mostrando onde. Usa ChatGPT ou Gemini? Tem uma versão pronta para cada um, até para o plano grátis.</p></div>
         <div class="card rev"><span class="num">03</span><h3>Peça normalmente</h3><p>"Organiza esse pedido do cliente." A IA reconhece a tarefa e usa a skill certa sozinha.</p></div>
       </div>
     </div>
@@ -389,8 +395,8 @@ var CHECKOUT = 'https://pay.kiwify.com.br/SciqOF1';
 
   /* demonstração do topo */
   var CENAS = [
-    { aba:'Briefing', cli:'oi!! quero uma logo pra minha confeitaria, algo moderno mas aconchegante sabe? preciso pra ontem rs, quanto fica?',
-      skill:'briefing-de-cliente', out:'<b>O pedido:</b> identidade visual para uma confeitaria, com urgência.<ul><li><b>Vago:</b> "moderno mas aconchegante" e "pra ontem".</li><li><b>Pergunte antes de orçar:</b> já tem nome? Vende onde? Qual é a data real?</li></ul>' },
+    { aba:'Briefing', audio:'1:48', cli:'então, a gente vai abrir uma loja maior em março e queria mudar a marca toda. a atual minha sobrinha fez no Canva, tá meio infantil. queria algo mais moderno, mais clean, mas sem perder o aconchego. ah, e tem a fachada, as caixinhas e o Instagram. minha sócia quer manter o rosa, eu não. dá pra ser antes do Natal? quanto fica?',
+      skill:'briefing-de-cliente', out:'<b>O pedido:</b> nova identidade para uma confeitaria que abre loja maior em março, com fachada, embalagens e Instagram.<ul><li><b>Vago:</b> "moderno e clean, mas aconchegante".</li><li><b>Conflito:</b> a sócia quer manter o rosa.</li><li><b>Pergunte antes de orçar:</b> quem decide a cor? O prazo é o Natal ou a inauguração? Quantas embalagens?</li></ul>' },
     { aba:'Feedback', cli:'gostei mas tá faltando algo, deixa mais clean e com mais impacto?',
       skill:'tradutor-de-feedback', out:'<b>Provável causa:</b> título e texto quase do mesmo tamanho.<ul><li>Título maior e um ponto focal só.</li><li>Menos elementos no fundo.</li><li>Resposta pronta confirmando a rodada de ajuste.</li></ul>' },
     { aba:'Cobrança', cli:'(o cliente sumiu há 12 dias e a segunda parcela venceu)',
@@ -403,13 +409,13 @@ var CHECKOUT = 'https://pay.kiwify.com.br/SciqOF1';
   function toca(i){
     limpa(); cena = i; abas();
     var c = CENAS[i], chat = $('#chat');
-    chat.innerHTML = '<div class="m cli"><b>Cliente, no WhatsApp</b>'+esc(c.cli)+'</div><div class="m ia" id="pens"><span class="dig"><i></i><i></i><i></i></span></div>';
+    chat.innerHTML = '<div class="m cli"><b>Cliente, no WhatsApp</b>'+(c.audio?'<span class="audio"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg><span class="onda">'+Array(22).join('<i></i>')+'</span><span class="dur">'+c.audio+'</span></span><em class="transc">transcrito:</em> ':'')+esc(c.cli)+'</div><div class="m ia" id="pens"><span class="dig"><i></i><i></i><i></i></span></div>';
     semViuva(chat);
     var ms = chat.querySelectorAll('.m');
     depois(120, function(){ ms[0].classList.add('on'); });
     depois(900, function(){ ms[1].classList.add('on'); });
     depois(2300, function(){ var p = $('#pens'); p.classList.remove('on'); depois(260, function(){ p.innerHTML = '<span class="tag">'+c.skill+'</span><div style="margin-top:8px">'+c.out+'</div>'; semViuva(p); p.classList.add('on'); }); });
-    depois(9000, function(){ toca((cena+1) % CENAS.length); });
+    depois(c.audio ? 14000 : 9000, function(){ toca((cena+1) % CENAS.length); });
   }
   $('#abas').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) toca(+b.dataset.i); });
 

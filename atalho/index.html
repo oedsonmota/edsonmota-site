@@ -154,8 +154,15 @@ section{padding:clamp(76px,10vw,136px) 0}
 .preco{background:var(--preto);color:#fff}
 .ver{background:var(--branco)}
 .ver-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
-.cel{position:relative;max-width:340px;width:100%;justify-self:center;aspect-ratio:9/16;border-radius:32px;overflow:hidden;background:var(--preto);border:8px solid var(--preto);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
-.cel video{width:100%;height:100%;object-fit:cover;display:block;border-radius:24px}
+.cel{position:relative;width:min(300px,78vw);justify-self:center;aspect-ratio:9/19.5;border-radius:54px;padding:11px;background:linear-gradient(145deg,#3a3a3c,#1c1c1e 40%,#2c2c2e);box-shadow:inset 0 0 0 1.5px #5a5a5e,inset 0 0 0 3px #111,0 40px 80px -40px rgba(0,0,0,.65)}
+.cel::before,.cel::after{content:"";position:absolute;width:4px;border-radius:2px;background:#2a2a2c;box-shadow:inset 0 0 0 1px #4a4a4e}
+.cel::before{left:-3px;top:20%;height:9%;box-shadow:inset 0 0 0 1px #4a4a4e,0 46px 0 #2a2a2c}
+.cel::after{right:-3px;top:27%;height:14%}
+.tela{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#000}
+.tela video{width:100%;height:100%;object-fit:cover;display:block}
+.ilha{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:32%;height:28px;border-radius:20px;background:#000;z-index:2}
+.ilha::after{content:"";position:absolute;right:11px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a55,#0b0f18 60%);box-shadow:0 0 0 1.5px #151515}
+.cel .som{right:20px;bottom:24px}
 .cel .som .o{display:none}.cel .som.on .o{display:block}.cel .som.on .x{display:none}
 .pbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;margin-top:52px}
 .lista-p{background:var(--grafite);border-radius:24px;padding:12px 30px}
@@ -291,8 +298,11 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a class="bt cta rev" href="#preco" data-cta="video" style="margin-top:30px">Quero o ATALHO <small>R$ 39,90</small><svg class="seta" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="cel rev">
-      <video id="demoV" muted loop playsinline preload="none" poster="demo-tela.jpg" aria-label="Vídeo: skill de briefing em uso no Claude"></video>
-      <button class="som" id="somD" aria-label="Ligar o som"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="o" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="tela">
+        <span class="ilha" aria-hidden="true"></span>
+        <video id="demoV" src="demo-tela.mp4" autoplay muted loop playsinline preload="auto" poster="demo-tela.jpg" aria-label="Vídeo: skill de briefing em uso no Claude"></video>
+        <button class="som" id="somD" aria-label="Ligar o som"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="o" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -590,10 +600,11 @@ var CHECKOUT = 'https://pay.kiwify.com.br/SciqOF1';
   /* vídeo da demonstração: toca mudo quando aparece */
   var dv = $('#demoV'), sd = $('#somD');
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){
-    if (es[0].isIntersecting) { if (!dv.src) dv.src = 'demo-tela.mp4'; var pr = dv.play(); if (pr && pr.catch) pr.catch(function(){}); } else dv.pause();
+    if (es[0].isIntersecting) { dv.muted = dv.muted; var pr = dv.play(); if (pr && pr.catch) pr.catch(function(){}); } else dv.pause();
   }, { threshold:.35 }).observe(dv);
   sd.addEventListener('click', function(){ if (!dv.src) dv.src = 'demo-tela.mp4'; dv.muted = !dv.muted; if (!dv.muted) dv.currentTime = 0; sd.classList.toggle('on', !dv.muted); sd.setAttribute('aria-label', dv.muted ? 'Ligar o som' : 'Desligar o som'); dv.play(); });
 
+  dv.muted = true; var p0 = dv.play(); if (p0 && p0.catch) p0.catch(function(){});
   toca(0);
   window.__emq = window.__emq || [];
   window.__emq.push(['ViewContent', { content_name:'ATALHO', value:39.90, currency:'BRL' }]);

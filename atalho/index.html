@@ -624,7 +624,7 @@ var CHECKOUT = 'https://pay.kiwify.com.br/SciqOF1';
 
   /* título que conversa com o anúncio de origem */
   var BRIEF = 'O cliente mandou um áudio de 4 minutos? <span>O ATALHO devolve o briefing pronto.</span>';
-  var TIT = { tela:BRIEF, audio:BRIEF, briefing:BRIEF, feedback:'"Deixa mais clean, mas com mais impacto." <span>O ATALHO traduz em ajustes concretos.</span>', cobranca:'O cliente sumiu e não pagou? <span>O ATALHO escreve a cobrança sem constrangimento.</span>', preco:'Quanto eu cobro nesse projeto? <span>O ATALHO faz a conta pela sua meta.</span>' };
+  var TIT = { tela:BRIEF, audio:BRIEF, briefing:BRIEF, feedback:'"Deixa mais clean, mas com mais impacto." <span>O ATALHO traduz em ajustes concretos.</span>', cobranca:'O cliente sumiu e não pagou? <span>O ATALHO escreve a cobrança sem constrangimento.</span>', escopo:'"Já que você fez a marca, faz o cardápio também?" <span>O ATALHO escreve a resposta educada, e cobrada.</span>', preco:'Quanto cobrar nesse projeto? <span>O ATALHO monta três pacotes que você defende.</span>' };
   var uc = (new URLSearchParams(location.search).get('utm_content') || '').toLowerCase();
   Object.keys(TIT).some(function(k){ if (uc.indexOf(k) > -1) { $('#h1').innerHTML = TIT[k]; return true; } });
 

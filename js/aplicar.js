@@ -53,6 +53,7 @@
       '<button class="btn btn-preto" type="button" data-fechar>Voltar ao site</button>'+
      '</section>'+
 
+     '<p class="apl-falha" role="alert" hidden>Não consegui confirmar o envio. Suas respostas continuam aqui: tenta de novo em instantes ou me chama no <a href="https://www.instagram.com/oedsonmota/" target="_blank" rel="noopener">Instagram</a>.</p>'+
      '<div class="apl-acoes"><button class="apl-voltar" type="button" hidden>Voltar</button><button class="btn btn-laranja apl-seguir" type="submit">Continuar '+SETA+'</button></div>'+
     '</form>'+
    '</div>'+
@@ -66,10 +67,11 @@
   var seguir = box.querySelector('.apl-seguir');
   var acoes = box.querySelector('.apl-acoes');
   var topo = box.querySelector('.apl-topo');
+  var falha = box.querySelector('.apl-falha');
   var atual = 1, ultimoFoco = null;
 
   function mostra(n){
-    atual = n;
+    atual = n; falha.hidden = true;
     etapas.forEach(function(e){ e.classList.toggle('ativa', +e.dataset.etapa === n); });
     box.querySelector('.apl-passo b').textContent = Math.min(n,3);
     box.querySelector('.apl-barra i').style.width = (Math.min(n,3)/3*100)+'%';
@@ -119,6 +121,15 @@
   voltar.addEventListener('click', function(){ mostra(atual - 1); });
   box.addEventListener('change', function(e){ var c = e.target.closest('.apl-campo'); if (c) c.classList.remove('erro'); });
 
+  /* Só conta como enviado quando a planilha responde "ok". Sem resposta em 30 s, vale como falha. */
+  function enviar(dados){
+    var corte = new AbortController();
+    var relogio = setTimeout(function(){ corte.abort(); }, 30000);
+    return fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(dados), signal: corte.signal })
+      .then(function(r){ return r.text().then(function(t){ if (!r.ok || t.trim() !== 'ok') throw new Error('envio não confirmado'); }); })
+      .finally(function(){ clearTimeout(relogio); });
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if (!valida(atual)) return;
@@ -127,9 +138,13 @@
     if (form.site_hp.value) return mostra(4);
     var dados = new FormData(form); dados.delete('site_hp');
     dados.append('origem', location.pathname.indexOf('projetos') > -1 ? 'Página de projetos' : 'Home');
-    seguir.disabled = true; seguir.innerHTML = 'Enviando…';
-    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(dados) })
-      .then(function(){ seguir.disabled = false; mostra(4); if (window.emPessoa) window.emPessoa({nome: form.nome.value, email: form.email.value, whatsapp: form.whatsapp.value}); if (window.emEvento) window.emEvento('Lead', {content_name: 'Aplicação para projeto'}); })
-      .catch(function(){ seguir.disabled = false; seguir.innerHTML = 'Tentar de novo ' + SETA; });
+    seguir.disabled = true; voltar.disabled = true; falha.hidden = true; seguir.innerHTML = 'Enviando…';
+    enviar(dados).then(function(){
+      mostra(4);
+      if (window.emPessoa) window.emPessoa({nome: form.nome.value, email: form.email.value, whatsapp: form.whatsapp.value});
+      if (window.emEvento) window.emEvento('Lead', {content_name: 'Aplicação para projeto'});
+    }, function(){
+      falha.hidden = false; seguir.innerHTML = 'Tentar de novo ' + SETA;
+    }).then(function(){ seguir.disabled = false; voltar.disabled = false; });
   });
 })();

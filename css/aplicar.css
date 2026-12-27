@@ -31,6 +31,8 @@
 .apl-opcoes input:checked+span{color:var(--branco)}
 .apl-opcoes label:has(input:checked){background:var(--preto);border-color:var(--preto);color:var(--branco)}
 .apl-opcoes label:has(input:focus-visible){outline:2px solid var(--laranja);outline-offset:3px}
+.apl-falha{margin:20px 0 0;color:var(--vermelho);font-size:15px;text-wrap:pretty}
+.apl-falha[hidden]{display:none}
 .apl-acoes{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:28px}
 .apl-acoes .apl-voltar[hidden]+.apl-seguir,.apl-acoes>.apl-seguir:only-child{margin-left:0}
 .apl-acoes .btn[disabled]{opacity:.5;pointer-events:none}

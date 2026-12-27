@@ -21,7 +21,7 @@
 
      '<section class="apl-etapa ativa" data-etapa="1">'+
       '<h3 id="apl-titulo">Vamos começar <span class="dim">por você.</span></h3>'+
-      '<p class="apl-sub">Leva uns dois minutos. Eu leio cada aplicação pessoalmente.</p>'+
+      '<p class="apl-sub">Leva uns dois minutos. Eu leio cada resposta pessoalmente.</p>'+
       '<div class="apl-campo"><label for="apl-nome">Seu nome</label><input id="apl-nome" name="nome" autocomplete="name" required><span class="apl-msg">Me diz seu nome.</span></div>'+
       '<div class="apl-campo"><label for="apl-email">E-mail</label><input id="apl-email" name="email" type="email" autocomplete="email" required><span class="apl-msg">Confere o e-mail.</span></div>'+
       '<div class="apl-campo"><label for="apl-whats">WhatsApp</label><input id="apl-whats" name="whatsapp" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required><span class="apl-msg">Deixa um número para eu te chamar.</span></div>'+
@@ -39,17 +39,17 @@
 
      '<section class="apl-etapa" data-etapa="3">'+
       '<h3>E o momento <span class="dim">de agora.</span></h3>'+
-      '<p class="apl-sub">É aqui que eu entendo qual problema a marca precisa resolver.</p>'+
+      '<p class="apl-sub">Aqui eu entendo qual problema a marca precisa resolver.</p>'+
       '<div class="apl-campo"><label for="apl-trava">O que mais está travando o negócio hoje?</label><textarea id="apl-trava" name="desafio" required></textarea><span class="apl-msg">Escreve com as suas palavras, do jeito que vier.</span></div>'+
-      '<div class="apl-campo" data-radio="investimento"><span class="apl-perg">Os projetos começam a partir de R$&nbsp;4.500. O&nbsp;valor do seu é definido com calma, depois que eu entender o escopo na nossa conversa. Esse investimento faz sentido para o momento da&nbsp;empresa?</span>'+opcoes('investimento',['Faz sentido','Quero entender melhor','Ainda não é o momento'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
+      '<div class="apl-campo" data-radio="investimento"><span class="apl-perg">Os projetos começam a partir de R$&nbsp;4.500. O&nbsp;valor do seu eu falo na nossa conversa, depois de entender o que a empresa precisa. Esse investimento faz sentido para você&nbsp;agora?</span>'+opcoes('investimento',['Faz sentido','Quero entender melhor','Ainda não é o momento'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
       '<div class="apl-campo" data-radio="quando"><span class="apl-perg">Quando você quer começar?</span>'+opcoes('quando',['Agora','Nos próximos 3 meses','Ainda estou pesquisando'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
-      '<div class="apl-campo apl-aceite"><label class="apl-check"><input type="checkbox" name="consentimento" value="Sim" required><span>Concordo que o Edson use estes dados para responder à minha aplicação e, de forma criptografada, para medir os anúncios na Meta. Posso pedir para apagar a qualquer&nbsp;momento.</span></label><span class="apl-msg">Preciso do seu ok para usar os dados.</span></div>'+
+      '<div class="apl-campo apl-aceite"><label class="apl-check"><input type="checkbox" name="consentimento" value="Sim" required><span>Concordo que o Edson use estes dados para responder ao meu contato e, de forma criptografada, para medir os anúncios na Meta. Posso pedir para apagar a qualquer&nbsp;momento.</span></label><span class="apl-msg">Preciso do seu ok para usar os dados.</span></div>'+
      '</section>'+
 
      '<section class="apl-etapa apl-fim" data-etapa="4">'+
       '<div class="apl-ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>'+
       '<h3>Recebi. <span class="dim">Obrigado.</span></h3>'+
-      '<p class="apl-sub">Eu leio a sua aplicação e te chamo no WhatsApp em até dois dias úteis.</p>'+
+      '<p class="apl-sub">Eu leio tudo com calma e te chamo no WhatsApp em até dois dias úteis.</p>'+
       '<button class="btn btn-preto" type="button" data-fechar>Voltar ao site</button>'+
      '</section>'+
 
@@ -74,7 +74,7 @@
     box.querySelector('.apl-passo b').textContent = Math.min(n,3);
     box.querySelector('.apl-barra i').style.width = (Math.min(n,3)/3*100)+'%';
     voltar.hidden = n === 1;
-    seguir.innerHTML = (n === 3 ? 'Enviar aplicação ' : 'Continuar ') + SETA;
+    seguir.innerHTML = (n === 3 ? 'Enviar ' : 'Continuar ') + SETA;
     var fim = n === 4; acoes.hidden = fim; topo.hidden = fim;
     var alvo = box.querySelector('.apl-etapa.ativa input:not([type=radio]), .apl-etapa.ativa textarea, .apl-etapa.ativa button');
     if (alvo) setTimeout(function(){ alvo.focus(); }, 60);

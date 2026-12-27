@@ -1,6 +1,6 @@
 // Filme de 8 segundos da arte (vertical ou horizontal) e gravação em MP4 quadro a quadro.
-import{TIPO,contraste,oposta,mix}from"./arte.js?v=89";
-import{mede,fnt,anima}from"./cena.js?v=89";
+import{TIPO,contraste,oposta,mix}from"./arte.js?v=90";
+import{mede,fnt,anima}from"./cena.js?v=90";
 const lim=v=>Math.max(0,Math.min(1,v)),em=(t,a,b)=>lim((t-a)/(b-a)),sai=x=>1-(1-x)**4,pula=x=>x<=0?0:x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2,PI2=Math.PI*2;
 const espaco=(x,f,s)=>{x.font=fnt(f,s);"letterSpacing"in x&&(x.letterSpacing=(TIPO[f].e||0)*s+"px")};
 // letra branca ou preta, a que lê melhor sobre aquele pedaço da imagem, e quanto a imagem precisa escurecer ou clarear

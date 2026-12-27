@@ -1,6 +1,6 @@
 // Arte inteira: a imagem criada ocupa a peça toda, e o logo e o texto exatos entram por cima, em camadas editáveis.
-import{TIPO as L,contraste as K,mix}from"./arte.js?v=89";
-import{palco,mede,linhas,realca,cv}from"./cena.js?v=89";
+import{TIPO as L,contraste as K,mix}from"./arte.js?v=90";
+import{palco,mede,linhas,realca,cv}from"./cena.js?v=90";
 const reto=(x,y,w,h,r)=>g=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
 const so=o=>({k:o.k.filter(k=>k.n=="Fundo criado")});
 const lim=(n,a,b)=>Math.max(a,Math.min(b,n)),hex=/^#[0-9a-f]{6}$/i;
@@ -12,7 +12,7 @@ const mapa=(o,W,H)=>{const w=72,h=Math.max(24,Math.min(160,Math.round(72*H/W))),
  return(x,y,bw,bh)=>{const l=[];for(let j=Math.max(0,Math.floor(y/H*h));j<Math.min(h,Math.ceil((y+bh)/H*h));j++)for(let i=Math.max(0,Math.floor(x/W*w));i<Math.min(w,Math.ceil((x+bw)/W*w));i++){const p=(j*w+i)*4;l.push([.3*d[p]+.59*d[p+1]+.11*d[p+2],"#"+h2(d[p])+h2(d[p+1])+h2(d[p+2])])}
   l.sort((a,b)=>a[0]-b[0]);const n=l.length||1,em=v=>l[Math.min(n-1,Math.floor(n*v))]||[0,"#000000"];return{cor:em(.5)[1],cores:l.map(a=>a[1]),ruim:t=>l.reduce((s,a)=>s+(K(t,a[1])<4.2),0)/n,sobe:(em(.9)[0]-em(.1)[0])/255}}};
 // título, título forte, apoio, apoio forte e chamada; letra de peso único usa o mesmo peso no título todo
-const letra=m=>{const f=L[m.fonte]?m.fonte:"Montserrat",b=f=="Montserrat"?f:"Inter",u=f=="Montserrat"||f=="Inter";return[u?f+" 700":f,b+" 600",u?f+" 500":f,b+" 400",b+" 700"]};
+const letra=m=>{const f=L[m.fonte]?m.fonte:"Montserrat",v=!!L[f+" 700"]&&!!L[f+" 400"],b=v?f:"Inter",u=v;return[u?f+" 700":f,b+" 600",u?f+" 500":f,b+" 400",b+" 700"]};
 const Tt=t=>t.split(/\s+/).sort((a,b)=>b.length-a.length)[0]||"";
 const limpa=v=>String(v).toLowerCase().normalize("NFD").replace(/[^a-z0-9%$€]/g,"");
 // quais palavras das linhas vão em negrito: os termos vêm copiados do próprio texto

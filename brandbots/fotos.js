@@ -1,8 +1,8 @@
 // Montagens com a foto inteira: a mesma cena entra em lugares diferentes da peça, com as formas da marca em volta e o texto na parte livre.
-import{contraste as K,TIPO as L}from"./arte.js?v=84";
-import{palco,mede,linhas}from"./cena.js?v=84";
-import{lista,letra,mista,fortes,chaves}from"./composta.js?v=84";
-import{papeis,rgb,sombreia,novo,a2,lim,gira}from"./planos.js?v=84";
+import{contraste as K,TIPO as L}from"./arte.js?v=85";
+import{palco,mede,linhas}from"./cena.js?v=85";
+import{lista,letra,mista,fortes,chaves}from"./composta.js?v=85";
+import{papeis,rgb,sombreia,novo,a2,lim,gira}from"./planos.js?v=85";
 export const COM_FOTO=["janela","onda","ceu"];
 const bola=(q,x,y,rx,ry,c,o)=>{q.save();q.translate(x,y);q.scale(1,ry/rx);const s=q.createRadialGradient(0,0,0,0,0,rx);s.addColorStop(0,a2(c,o));s.addColorStop(.5,a2(c,o*.45));s.addColorStop(1,a2(c,0));q.fillStyle=s;q.fillRect(-rx,-rx,rx*2,rx*2);q.restore()};
 // separa o título no termo-chave e no que vem antes e depois

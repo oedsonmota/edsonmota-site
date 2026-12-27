@@ -67,8 +67,10 @@
 .gcard:hover .foto img+img{opacity:1}
 .gcard .foto .abrir{position:absolute;right:14px;bottom:14px;background:var(--branco);color:var(--preto);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;transform:translateY(10px);opacity:0;transition:.35s}
 .gcard:hover .foto .abrir{transform:none;opacity:1}
-.gcard .meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.gcard .meta b{font-size:24px;letter-spacing:-0.035em}
+.gcard{container-type:inline-size}
+.gcard .meta{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.gcard .meta b{font-size:min(6.2cqw,36px);letter-spacing:-0.045em;line-height:1.05}
+.gcard .meta b .ln{display:block;white-space:nowrap;font-size:inherit;color:inherit}
 .gcard .meta span{font-size:14px;color:var(--txt-claro)}
 
 /* Seção que cresce ao rolar */
@@ -83,7 +85,7 @@
 .cresce .frase h2 .dim{color:#B8B8B8}
 
 /* Case em tela cheia */
-.case{position:fixed;inset:0;z-index:100;background:var(--cinza);overflow-y:auto;transform:translateY(100%);transition:transform .7s cubic-bezier(.7,0,.2,1),visibility 0s linear .7s;visibility:hidden}
+.case{position:fixed;inset:0;z-index:100;background:var(--pag,var(--cinza));overflow-y:auto;transform:translateY(100%);transition:transform .7s cubic-bezier(.7,0,.2,1),visibility 0s linear .7s;visibility:hidden}
 .case.aberto{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.7,0,.2,1),visibility 0s}
 .case-barra{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px var(--gutter);pointer-events:none}
 .case-barra>*{pointer-events:auto}
@@ -91,13 +93,68 @@
 .case-barra .acoes{display:flex;gap:8px}
 .case-barra button{width:48px;height:48px;border-radius:50%;border:0;background:var(--preto);color:var(--branco);display:grid;place-items:center;transition:background .2s,color .2s}
 .case-barra button:hover{background:var(--laranja);color:var(--preto)}
-.case-capa{margin-top:-76px;padding:clamp(120px,13vw,170px) 0 clamp(50px,6vw,80px);color:var(--cor-txt,#fff);background:var(--cor,#0A0A0A)}
-.case-capa .seg{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-.case-capa h2{font-size:clamp(60px,12vw,200px);letter-spacing:-0.065em;line-height:.82;margin:18px 0 40px}
-.case-hero-img{border-radius:var(--r-bloco);overflow:hidden;margin-top:calc(clamp(40px,5vw,60px) * -1);position:relative;z-index:2}
-.case-hero-img img,.case-hero-img video{width:100%;height:auto;display:block}
+/* Abertura do case: a frase da estratégia ocupa a tela, com a cor e a composição de cada marca */
+.capa{position:relative;margin-top:-76px;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;isolation:isolate;background:var(--fundo);color:var(--texto)}
+.capa .wrap{position:relative;max-width:none;width:auto;margin-inline:0;padding-inline:max(var(--gutter),8.3vw);z-index:2;height:100%;display:flex;flex-direction:column;padding-block:clamp(112px,14vh,150px) clamp(28px,4vw,48px)}
+.capa h2{font-size:clamp(38px,5.9vw,112px);letter-spacing:-0.055em;line-height:.96}
+.capa h2 .ln,.case-prox .ln{display:block}
+@media (min-width:861px){.capa h2 .ln{white-space:nowrap}}
+.capa .quem{margin-top:auto;display:flex;flex-direction:column;gap:2px;font-size:17px;line-height:1.35}
+.capa .quem b{font-size:clamp(20px,1.7vw,26px);letter-spacing:-0.03em}
+.capa figure{position:absolute;margin:0;z-index:0}
+.capa figure img{display:block;width:100%;height:100%;object-fit:cover}
+.case.aberto .capa h2 .ln{animation:sobe 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--i) * .09s)}
+@keyframes sobe{from{opacity:0;transform:translateY(.5em);filter:blur(10px)}}
+/* New Generation: o produto entra pela direita, logo abaixo da frase */
+.capa.new-generation figure{right:-4vw;bottom:-3%;height:72%;aspect-ratio:16/9}
+.capa.new-generation figure img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 17%),linear-gradient(transparent,#000 11%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 17%),linear-gradient(transparent,#000 11%);mask-composite:intersect}
+/* Gabo: produto em cima, frase na base */
+.capa.gabo-films figure{right:-4vw;top:3%;height:66%;aspect-ratio:16/9}
+.capa.gabo-films h2{margin-top:auto}
+.capa.gabo-films .quem{margin-top:26px}
+/* Verdan: mesa posta no canto direito */
+.capa.verdan figure{right:-6vw;bottom:-4%;height:78%;aspect-ratio:16/9}
+.capa.verdan figure img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(transparent,#000 22%);mask-composite:intersect}
+/* Toast Masters: a taça divide a frase */
+.capa.toast-masters figure{left:53%;bottom:0;height:92%;aspect-ratio:16/9;transform:translateX(-50%)}
+.capa.toast-masters figure img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 10%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 10%);mask-composite:intersect}
+.capa.toast-masters h2{flex:1;display:grid;grid-template-rows:auto auto 1fr auto auto;font-size:clamp(38px,5vw,96px)}
+.capa.toast-masters h2 .ln:nth-of-type(3){grid-row:4;justify-self:end;text-align:left;width:6.5em}
+.capa.toast-masters h2 .ln:nth-of-type(4){grid-row:5;justify-self:end;text-align:left;width:6.5em}
+.capa.toast-masters .quem{position:absolute;left:max(var(--gutter),8.3vw);bottom:clamp(28px,4vw,48px)}
+/* Ancoragem: a foto toma a tela inteira */
+.capa.ancoragem figure{inset:0}
+.capa.ancoragem figure::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,10,10,.1),rgba(10,10,10,.12) 35%,rgba(10,10,10,.88))}
+.capa.ancoragem h2{margin-top:auto}
+.capa.ancoragem .quem{margin-top:26px}
+/* Anne: frase empilhada ao lado da caixa */
+.capa.anne-amazing-waist figure{right:-19vw;top:50%;width:84vw;aspect-ratio:16/9;transform:translateY(-50%)}
+.capa.anne-amazing-waist figure img{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
+.capa.anne-amazing-waist h2{margin-block:auto;font-size:clamp(38px,5.4vw,104px)}
+.capa.anne-amazing-waist .quem{margin-top:0}
+@media (max-width:860px){
+  .capa h2,.capa.toast-masters h2,.capa.anne-amazing-waist h2{font-size:clamp(34px,10.4vw,72px);line-height:.98;text-wrap:balance}
+  .capa h2 .ln{display:inline}
+  .capa .wrap{padding-top:108px;padding-inline:var(--gutter)}
+  .capa.toast-masters .quem{left:var(--gutter)}
+  .capa.new-generation figure{left:0;right:0;bottom:0;height:62%;aspect-ratio:auto}
+  .capa.new-generation figure img{object-position:21% 50%;-webkit-mask-image:linear-gradient(transparent,#000 11%);mask-image:linear-gradient(transparent,#000 11%)}
+  .capa.gabo-films h2{font-size:clamp(28px,8.4vw,66px)}
+  .capa.gabo-films h2 .ln{display:block;white-space:nowrap}
+  .capa.gabo-films figure{right:auto;left:50%;top:84px;height:auto;width:124vw;transform:translateX(-52.5%)}
+  .capa.verdan figure{right:auto;left:50%;bottom:10%;height:auto;width:176vw;transform:translateX(-47%)}
+  .capa.toast-masters h2{flex:none;display:block}
+  .capa.toast-masters figure{left:50%;height:68%}
+  .capa.toast-masters figure img{-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+  .capa.ancoragem figure{bottom:auto;height:64%}
+  .capa.ancoragem figure img{object-position:35% 50%}
+  .capa.ancoragem figure::after{background:linear-gradient(rgba(20,20,20,.25),transparent 25%,transparent 60%,#141414)}
+  .capa.anne-amazing-waist h2{margin-block:0 auto}
+  .capa.anne-amazing-waist figure{right:auto;left:50%;top:62%;width:190vw;transform:translate(-50%,-50%)}
+}
+@media (prefers-reduced-motion:reduce){.case.aberto .capa h2 .ln{animation:none}}
 .case-texto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);padding:clamp(56px,7vw,100px) 0}
-.case-texto h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;color:var(--vermelho)}
+.case-texto h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;color:var(--tit,var(--vermelho))}
 .case-texto .txt{display:flex;flex-direction:column;gap:16px}
 .case-texto .txt p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;letter-spacing:-0.01em;color:var(--txt-claro)}
 .case-texto .txt p:first-child{font-size:clamp(21px,1.9vw,28px);line-height:1.3;letter-spacing:-0.02em;font-weight:700;color:var(--preto)}
@@ -106,10 +163,13 @@
 .case-galeria{display:flex;flex-direction:column;gap:clamp(8px,1.2vw,16px)}
 .case-galeria img,.case-galeria video{width:100%;height:auto;display:block;border-radius:clamp(10px,1.4vw,20px);background:#DADADA}
 .case-cred{padding:40px 0 0;color:var(--txt-claro);font-size:15px}
-.case-prox{display:block;width:100%;margin-top:clamp(60px,8vw,110px);border:0;background:var(--preto);color:var(--branco);text-align:left;padding:clamp(40px,5vw,70px) var(--gutter);transition:background .35s}
-.case-prox:hover{background:var(--laranja);color:var(--preto)}
-.case-prox span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;opacity:.7}
-.case-prox b{display:block;font-size:clamp(48px,9vw,150px);letter-spacing:-0.06em;line-height:.85;margin-top:14px}
+.case-prox{display:block;width:100%;margin-top:clamp(60px,8vw,110px);border:0;background:var(--prox,var(--preto));color:var(--prox-txt,var(--branco));text-align:left;padding:clamp(48px,6vw,90px) var(--gutter)}
+.case-prox b .ln{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.case-prox:hover b .ln{transform:translateX(14px)}
+.case-prox>span{display:block;font-size:17px}
+.case-prox i{font-style:normal;font-weight:700}
+.case-prox b{display:block;font-size:clamp(32px,5.4vw,96px);letter-spacing:-0.055em;line-height:.98;margin-top:18px;text-wrap:balance}
+@media (max-width:860px){.case-prox .ln{display:inline}}
 @media (max-width:760px){.case-texto{grid-template-columns:1fr}}
 
 .final{padding:clamp(100px,12vw,170px) 0}
@@ -169,12 +229,12 @@
       <li data-rev style="--d:350ms"><button type="button" class="linha" style="--cor:#7DB9F5;--cor-txt:#0A0A0A" data-slug="anne-amazing-waist"><span class="num">06</span><span class="nm">Anne Amazing Waist</span><span class="seg">Fitness</span></button></li>
     </ol>
     <div class="grade">
-      <button type="button" class="gcard" data-slug="new-generation"><span class="foto"><img src="img/newgen-1.webp" alt="New Generation" loading="lazy"><img src="img/newgen-4.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b>New Generation</b><span>Educação</span></span></button>
-      <button type="button" class="gcard" data-slug="gabo-films"><span class="foto"><img src="img/gabo-1.webp" alt="Gabo Films" loading="lazy"><img src="img/gabo-2.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b>Gabo Films</b><span>Audiovisual</span></span></button>
-      <button type="button" class="gcard" data-slug="verdan"><span class="foto"><img src="img/verdan-1.webp" alt="Verdan Sushi Chef" loading="lazy"><img src="img/verdan-2.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b>Verdan Sushi Chef</b><span>Gastronomia</span></span></button>
-      <button type="button" class="gcard" data-slug="toast-masters"><span class="foto"><img src="img/toast-1.webp" alt="Toast Masters" loading="lazy"><img src="img/toast-2.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b>Toast Masters</b><span>Coquetelaria</span></span></button>
-      <button type="button" class="gcard" data-slug="ancoragem"><span class="foto"><img src="img/ancoragem-1.webp" alt="Ancoragem" loading="lazy"><img src="img/ancoragem-2.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b>Ancoragem</b><span>Moda masculina</span></span></button>
-      <button type="button" class="gcard" data-slug="anne-amazing-waist"><span class="foto"><img src="img/anne-1.webp" alt="Anne Amazing Waist" loading="lazy"><img src="img/anne-2.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b>Anne Amazing Waist</b><span>Fitness</span></span></button>
+      <button type="button" class="gcard" data-slug="new-generation"><span class="foto"><img src="img/newgen-1.webp" alt="New Generation" loading="lazy"><img src="img/newgen-4.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b><span class="ln">Fazer os pais confiarem</span> <span class="ln">numa escola nova.</span></b><span>New Generation · Educação</span></span></button>
+      <button type="button" class="gcard" data-slug="gabo-films"><span class="foto"><img src="img/gabo-1.webp" alt="Gabo Films" loading="lazy"><img src="img/gabo-2.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b><span class="ln">Estrear no mercado</span> <span class="ln">já passando confiança.</span></b><span>Gabo Films · Audiovisual</span></span></button>
+      <button type="button" class="gcard" data-slug="verdan"><span class="foto"><img src="img/verdan-1.webp" alt="Verdan Sushi Chef" loading="lazy"><img src="img/verdan-2.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b><span class="ln">Cobrar como alta gastronomia,</span> <span class="ln">e não como um delivery.</span></b><span>Verdan Sushi Chef · Gastronomia</span></span></button>
+      <button type="button" class="gcard" data-slug="toast-masters"><span class="foto"><img src="img/toast-1.webp" alt="Toast Masters" loading="lazy"><img src="img/toast-2.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b><span class="ln">Ganhar eventos de alto padrão</span> <span class="ln">antes do primeiro drink.</span></b><span>Toast Masters · Coquetelaria</span></span></button>
+      <button type="button" class="gcard" data-slug="ancoragem"><span class="foto"><img src="img/ancoragem-1.webp" alt="Ancoragem" loading="lazy"><img src="img/ancoragem-2.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b><span class="ln">Ser lembrada no meio</span> <span class="ln">de marcas parecidas.</span></b><span>Ancoragem · Moda masculina</span></span></button>
+      <button type="button" class="gcard" data-slug="anne-amazing-waist"><span class="foto"><img src="img/anne-1.webp" alt="Anne Amazing Waist" loading="lazy"><img src="img/anne-2.webp" alt="" loading="lazy"><span class="abrir">Ver projeto</span></span><span class="meta"><b><span class="ln">Ganhar a confiança de uma</span> <span class="ln">cliente muito exigente.</span></b><span>Anne Amazing Waist · Fitness</span></span></button>
     </div>
   </div>
 </main>
@@ -226,9 +286,14 @@
       <button type="button" data-c-fechar aria-label="Fechar case"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
     </div>
   </div>
-  <div class="case-capa"><div class="wrap"><span class="seg" data-c-seg></span><h2 id="case-nome" data-c-nome></h2></div></div>
+  <div class="capa">
+    <figure data-c-capa></figure>
+    <div class="wrap">
+      <h2 id="case-nome" data-c-frase></h2>
+      <p class="quem"><b data-c-nome></b><span data-c-seg></span></p>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="case-hero-img"></div>
     <div class="case-texto">
       <div><h3>O problema do negócio</h3><div class="txt" data-c-desafio></div></div>
       <div><h3>O que eu construí</h3><div class="txt" data-c-resposta></div></div>
@@ -236,7 +301,7 @@
     <div class="case-galeria" data-c-galeria></div>
     <p class="case-cred" data-c-cred></p>
   </div>
-  <button type="button" class="case-prox" data-c-seguinte><span>Próximo projeto</span><b data-c-seguinte-nome></b></button>
+  <button type="button" class="case-prox" data-c-seguinte><span>Próximo projeto: <i data-c-seguinte-nome></i></span><b data-c-seguinte-frase></b></button>
 </div>
 
 <script src="js/site.js"></script>
@@ -245,6 +310,7 @@
   var P = [
  {
   "slug": "new-generation",
+  "capa": {"linhas": ["Fazer os pais confiarem", "numa escola nova."], "img": "newgen-g14", "fundo": "#F6E9E0", "texto": "#1B0A33", "pag": "#FBF3EE", "tit": "#C93A00", "frase": ["Fazer os pais confiarem", "numa escola nova."]},
   "nome": "New Generation",
   "seg": "Educação",
   "cor": "#F25022",
@@ -263,6 +329,7 @@
  },
  {
   "slug": "gabo-films",
+  "capa": {"linhas": ["Estrear no mercado", "já passando\u00a0confiança."], "img": "gabo-g27", "fundo": "#D04615", "texto": "#FDEBD3", "pag": "#FDF1E1", "tit": "#003566", "frase": ["Estrear no mercado", "já passando confiança."]},
   "nome": "Gabo Films",
   "seg": "Produtora audiovisual",
   "cor": "#12355B",
@@ -281,6 +348,7 @@
  },
  {
   "slug": "verdan",
+  "capa": {"linhas": ["Cobrar como alta gastronomia,", "e não como um delivery."], "img": "verdan-g01", "fundo": "#003432", "texto": "#FBEFC9", "pag": "#FBF5E1", "tit": "#C9230F", "frase": ["Cobrar como alta gastronomia,", "e não como um delivery."]},
   "nome": "Verdan Sushi Chef",
   "seg": "Alta gastronomia japonesa",
   "cor": "#12302C",
@@ -299,6 +367,7 @@
  },
  {
   "slug": "toast-masters",
+  "capa": {"linhas": ["Ganhar eventos", "de alto padrão", "antes do", "primeiro drink."], "img": "toast-g01", "fundo": "#F3EBDE", "texto": "#141414", "pag": "#F9F4EB", "tit": "#B93A1F", "frase": ["Ganhar eventos de alto padrão", "antes do primeiro drink."]},
   "nome": "Toast Masters",
   "seg": "Alta coquetelaria",
   "cor": "#1A1A1A",
@@ -317,6 +386,7 @@
  },
  {
   "slug": "ancoragem",
+  "capa": {"linhas": ["Ser lembrada no meio", "de marcas parecidas."], "img": "ancoragem-g01", "fundo": "#141414", "texto": "#FFFFFF", "pag": "#E9E9E9", "tit": "#A3432A", "frase": ["Ser lembrada no meio", "de marcas parecidas."]},
   "nome": "Ancoragem",
   "seg": "Moda masculina",
   "cor": "#B8553A",
@@ -335,6 +405,7 @@
  },
  {
   "slug": "anne-amazing-waist",
+  "capa": {"linhas": ["Ganhar a confiança", "de uma cliente", "muito exigente."], "img": "anne-g12", "fundo": "#111111", "texto": "#FB92FF", "pag": "#F9EEFB", "tit": "#8E2E93", "frase": ["Ganhar a confiança de uma", "cliente muito exigente."]},
   "nome": "Anne Amazing Waist",
   "seg": "Fitness",
   "cor": "#7DB9F5",
@@ -441,24 +512,37 @@
   var ioG = ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? new IntersectionObserver(function(es){
     es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.remove('fora'); ioG.unobserve(e.target); } });
   }, {root: document.querySelector('.case'), threshold: 0.12}) : null;
+  /* Frase da estratégia, uma linha por trecho */
+  function linhas(el, arr){
+    el.innerHTML = '';
+    arr.forEach(function(t, n){
+      var s = document.createElement('span'); s.className = 'ln'; s.style.setProperty('--i', n); s.textContent = t;
+      if (n) el.appendChild(document.createTextNode(' '));
+      el.appendChild(s);
+    });
+  }
   function preencher(p){
     idx = p.i;
-    caso.style.setProperty('--cor', p.cor);
-    caso.style.setProperty('--cor-txt', p.txt);
+    var c = p.capa, prox = P[(p.i + 1) % P.length];
+    [['--fundo', c.fundo], ['--texto', c.texto], ['--pag', c.pag], ['--tit', c.tit], ['--prox', prox.capa.fundo], ['--prox-txt', prox.capa.texto]].forEach(function(v){ caso.style.setProperty(v[0], v[1]); });
+    caso.querySelector('.capa').className = 'capa ' + p.slug;
+    linhas(q('[data-c-frase]'), c.linhas);
+    linhas(q('[data-c-seguinte-frase]'), prox.capa.frase);
     q('[data-c-cont]').textContent = String(p.i + 1).padStart(2,'0') + ' / ' + String(P.length).padStart(2,'0');
     q('[data-c-seg]').textContent = p.seg;
     q('[data-c-nome]').textContent = p.nome;
     var gal = G[p.img] || [];
-    var hero = q('.case-hero-img'); hero.innerHTML = '';
-    if (gal[0]) hero.appendChild(midia(gal[0], p.nome, 0, true));
+    var foto = q('[data-c-capa]'); foto.innerHTML = '';
+    foto.appendChild(midia({s: 'img/casos/' + c.img + '.webp', w: 1600, h: 900}, p.nome, 0, true));
+    gal = gal.filter(function(m){ return !m.s || m.s.indexOf(c.img) < 0; });
     function paragrafos(el, arr){ el.innerHTML = ''; arr.forEach(function(t){ var pp = document.createElement('p'); pp.textContent = t; el.appendChild(pp); }); }
     paragrafos(q('[data-c-desafio]'), p.desafio);
     paragrafos(q('[data-c-resposta]'), p.solucao);
     var g = q('[data-c-galeria]'); g.innerHTML = '';
-    gal.slice(1).forEach(function(m, j){ g.appendChild(midia(m, p.nome, j + 1, false)); });
+    gal.forEach(function(m, j){ g.appendChild(midia(m, p.nome, j + 1, false)); });
     if (ioG) g.querySelectorAll(':scope > *').forEach(function(el){ el.classList.add('fora'); ioG.observe(el); });
     q('[data-c-cred]').textContent = p.cred;
-    q('[data-c-seguinte-nome]').textContent = P[(p.i + 1) % P.length].nome;
+    q('[data-c-seguinte-nome]').textContent = prox.nome;
     caso.scrollTop = 0;
   }
   function abrir(slug, semHash){

@@ -158,7 +158,7 @@ h2{font-size:clamp(36px,4.6vw,72px)}
 .link span{color:var(--laranja);transition:transform .25s}
 .link:hover span{transform:translateX(4px)}
 .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(12px,1.4vw,18px)}
-@media (max-width:620px){.grade{grid-template-columns:1fr}}
+@media (max-width:760px){.grade{grid-template-columns:1fr}}
 .proj{text-decoration:none;display:block}
 .proj .foto{border-radius:var(--r-card);overflow:hidden;aspect-ratio:4/3;background:var(--grafite)}
 .proj img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
@@ -166,8 +166,10 @@ h2{font-size:clamp(36px,4.6vw,72px)}
 .proj .foto{position:relative}
 .proj .abrir{position:absolute;right:14px;bottom:14px;background:var(--branco);color:var(--preto);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;transform:translateY(10px);opacity:0;transition:.35s var(--ease)}
 .proj:hover .abrir{transform:none;opacity:1}
-.proj .meta{display:flex;flex-direction:column;gap:6px;margin-top:18px;font-size:16px}
-.proj .meta b{font-size:clamp(19px,1.7vw,24px);letter-spacing:-0.03em;line-height:1.2;text-wrap:balance}
+.proj .meta{display:flex;flex-direction:column;gap:12px;margin-top:22px;font-size:17px}
+.proj .meta b{font-size:clamp(20px,2.45vw,38px);letter-spacing:-0.045em;line-height:1.05}
+.proj .meta .ln{display:block;white-space:nowrap;color:inherit}
+@media (max-width:760px){.proj .meta b{font-size:min(5.9vw,36px)}}
 .proj .meta span{color:var(--txt-claro)}
 
 /* Método */
@@ -300,7 +302,7 @@ h2{font-size:clamp(36px,4.6vw,72px)}
   <div class="wrap">
     <h1 data-palavras>O cliente decide quanto você vale <span class="dim">antes de falar com&nbsp;você.</span></h1>
     <div class="base" data-rev>
-      <p>Sou consultor de marca. Eu faço a sua empresa ser percebida pelo que ela realmente entrega, para o cliente chegar confiando em você e discutindo menos o&nbsp;preço.</p>
+      <p>Eu construo a marca da sua empresa para essa primeira impressão estar à altura do que você entrega. Assim, o cliente chega confiando no seu trabalho e entende o seu&nbsp;preço.</p>
       <div class="acoes">
         <a class="btn btn-laranja" href="#aplicar" data-aplicar>Falar da minha empresa <span class="seta" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M8.5 3.5L13 8l-4.5 4.5"/></svg></span></a>
         <a class="btn btn-linha" href="#metodo">Ver como funciona</a>
@@ -386,12 +388,12 @@ h2{font-size:clamp(36px,4.6vw,72px)}
       <a class="link" href="projetos.html">Ver todos os projetos <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M8.5 3.5L13 8l-4.5 4.5"/></svg></span></a>
     </div>
     <div class="grade">
-      <a class="proj" data-rev style="--d:0ms" href="projetos.html#verdan"><div class="foto"><img src="img/verdan-1.webp" alt="Identidade da Verdan Sushi Chef" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b>Cobrar preço de alta gastronomia sem parecer mais um&nbsp;delivery.</b><span>Verdan Sushi Chef</span></div></a>
-      <a class="proj" data-rev style="--d:120ms" href="projetos.html#gabo-films"><div class="foto"><img src="img/gabo-1.webp" alt="Identidade da Gabo Films" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b>Estrear no mercado já passando&nbsp;confiança.</b><span>Gabo Films</span></div></a>
-      <a class="proj" data-rev style="--d:0ms" href="projetos.html#new-generation"><div class="foto"><img src="img/newgen-1.webp" alt="Identidade da New Generation" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b>Fazer os pais confiarem numa escola&nbsp;nova.</b><span>New Generation</span></div></a>
-      <a class="proj" data-rev style="--d:120ms" href="projetos.html#toast-masters"><div class="foto"><img src="img/toast-1.webp" alt="Identidade da Toast Masters" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b>Ser escolhida em eventos de alto padrão, antes do primeiro&nbsp;drink.</b><span>Toast Masters</span></div></a>
-      <a class="proj" data-rev style="--d:0ms" href="projetos.html#ancoragem"><div class="foto"><img src="img/ancoragem-1.webp" alt="Identidade da Ancoragem" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b>Ser lembrada no meio de marcas&nbsp;parecidas.</b><span>Ancoragem</span></div></a>
-      <a class="proj" data-rev style="--d:120ms" href="projetos.html#anne-amazing-waist"><div class="foto"><img src="img/anne-1.webp" alt="Identidade da Anne Amazing Waist" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b>Ganhar a confiança de uma cliente muito&nbsp;exigente.</b><span>Anne Amazing Waist</span></div></a>
+      <a class="proj" data-rev style="--d:0ms" href="projetos.html#verdan"><div class="foto"><img src="img/verdan-1.webp" alt="Identidade da Verdan Sushi Chef" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b><span class="ln">Cobrar como alta gastronomia,</span> <span class="ln">e não como um delivery.</span></b><span>Verdan Sushi Chef</span></div></a>
+      <a class="proj" data-rev style="--d:120ms" href="projetos.html#gabo-films"><div class="foto"><img src="img/gabo-1.webp" alt="Identidade da Gabo Films" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b><span class="ln">Estrear no mercado</span> <span class="ln">já passando confiança.</span></b><span>Gabo Films</span></div></a>
+      <a class="proj" data-rev style="--d:0ms" href="projetos.html#new-generation"><div class="foto"><img src="img/newgen-1.webp" alt="Identidade da New Generation" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b><span class="ln">Fazer os pais confiarem</span> <span class="ln">numa escola nova.</span></b><span>New Generation</span></div></a>
+      <a class="proj" data-rev style="--d:120ms" href="projetos.html#toast-masters"><div class="foto"><img src="img/toast-1.webp" alt="Identidade da Toast Masters" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b><span class="ln">Ganhar eventos de alto padrão</span> <span class="ln">antes do primeiro drink.</span></b><span>Toast Masters</span></div></a>
+      <a class="proj" data-rev style="--d:0ms" href="projetos.html#ancoragem"><div class="foto"><img src="img/ancoragem-1.webp" alt="Identidade da Ancoragem" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b><span class="ln">Ser lembrada no meio</span> <span class="ln">de marcas parecidas.</span></b><span>Ancoragem</span></div></a>
+      <a class="proj" data-rev style="--d:120ms" href="projetos.html#anne-amazing-waist"><div class="foto"><img src="img/anne-1.webp" alt="Identidade da Anne Amazing Waist" width="1100" height="860" loading="lazy"><span class="abrir">Ver projeto</span></div><div class="meta"><b><span class="ln">Ganhar a confiança de uma</span> <span class="ln">cliente muito exigente.</span></b><span>Anne Amazing Waist</span></div></a>
     </div>
   </div>
 </section>

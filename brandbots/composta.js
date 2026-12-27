@@ -1,6 +1,6 @@
 // Arte inteira: a imagem criada ocupa a peça toda, e o logo e o texto exatos entram por cima, em camadas editáveis.
-import{TIPO as L,contraste as K,mix}from"./arte.js?v=71";
-import{palco,mede,linhas,realca,cv}from"./cena.js?v=71";
+import{TIPO as L,contraste as K,mix}from"./arte.js?v=72";
+import{palco,mede,linhas,realca,cv}from"./cena.js?v=72";
 const reto=(x,y,w,h,r)=>g=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
 const so=o=>({k:o.k.filter(k=>k.n=="Fundo criado")});
 const lim=(n,a,b)=>Math.max(a,Math.min(b,n)),hex=/^#[0-9a-f]{6}$/i;
@@ -12,14 +12,14 @@ const mapa=(o,W,H)=>{const w=72,h=Math.max(24,Math.min(160,Math.round(72*H/W))),
  return(x,y,bw,bh)=>{const l=[];for(let j=Math.max(0,Math.floor(y/H*h));j<Math.min(h,Math.ceil((y+bh)/H*h));j++)for(let i=Math.max(0,Math.floor(x/W*w));i<Math.min(w,Math.ceil((x+bw)/W*w));i++){const p=(j*w+i)*4;l.push([.3*d[p]+.59*d[p+1]+.11*d[p+2],"#"+h2(d[p])+h2(d[p+1])+h2(d[p+2])])}
   l.sort((a,b)=>a[0]-b[0]);const n=l.length||1,em=v=>l[Math.min(n-1,Math.floor(n*v))]||[0,"#000000"];return{cor:em(.5)[1],cores:l.map(a=>a[1]),ruim:t=>l.reduce((s,a)=>s+(K(t,a[1])<4.2),0)/n,sobe:(em(.9)[0]-em(.1)[0])/255,foge:l.reduce((s,a)=>s+(Math.abs(a[0]-em(.5)[0])>58),0)/n}}};
 // título, título forte, apoio, apoio forte e chamada; letra de peso único usa o mesmo peso no título todo
-const letra=m=>{const f=L[m.fonte]?m.fonte:"Montserrat",b=f=="Montserrat"?f:"Inter",u=f=="Montserrat"||f=="Inter";return[u?f+" 700":f,b+" 600",u?f+" 500":f,b+" 400",b+" 700"]};
+export const letra=m=>{const f=L[m.fonte]?m.fonte:"Montserrat",b=f=="Montserrat"?f:"Inter",u=f=="Montserrat"||f=="Inter";return[u?f+" 700":f,b+" 600",u?f+" 500":f,b+" 400",b+" 700"]};
 const Tt=t=>t.split(/\s+/).sort((a,b)=>b.length-a.length)[0]||"";
 const limpa=v=>String(v).toLowerCase().normalize("NFD").replace(/[^a-z0-9%$€]/g,"");
 // quais palavras das linhas vão em negrito: os termos vêm copiados do próprio texto
-const fortes=(rs,termos)=>{const w=rs.flatMap((r,i)=>r.split(" ").map(v=>({v,i,c:limpa(v),k:!1})));for(const t of termos){const q=String(t||"").split(/\s+/).map(limpa).filter(Boolean);if(q.length)for(let i=0;i+q.length<=w.length;i++)if(q.every((c,k)=>w[i+k].c==c)){for(let k=0;k<q.length;k++)w[i+k].k=!0;break}}return w};
+export const fortes=(rs,termos)=>{const w=rs.flatMap((r,i)=>r.split(" ").map(v=>({v,i,c:limpa(v),k:!1})));for(const t of termos){const q=String(t||"").split(/\s+/).map(limpa).filter(Boolean);if(q.length)for(let i=0;i+q.length<=w.length;i++)if(q.every((c,k)=>w[i+k].c==c)){for(let k=0;k<q.length;k++)w[i+k].k=!0;break}}return w};
 // sem termos indicados: número com unidade, primeira palavra de cada item da lista ou nome próprio
-const chaves=t=>{const n=t.match(/(?:R\$|US\$|€)?\s?\d[\d.,]*\s?(?:%|mil\b|milhões\b|anos\b|dias\b|€)?/g)?.map(v=>v.trim()).filter(Boolean)||[];if(n.length)return n.slice(0,2);const p=t.replace(/[.!?]$/,"").split(/,\s*|\s+e\s+/);if(t.includes(",")&&p.length>2&&p.every(v=>v.split(" ").length<5))return p.map(v=>v.split(" ")[0]);const m=t.match(/(?<=\S\s)(?<![.!?]\s)[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ú]+/g);return m?m.slice(0,2):[]};
-const mista=(o,nome,rs,w,fl,fb,s,x,y,ld,al,c,cb,z)=>{const esp=mede("n n",fl,s).w-mede("nn",fl,s).w;rs.forEach((r,i)=>{const h=[];for(const p of w)if(p.i==i)h.length&&h.at(-1).k==p.k?h.at(-1).v+=" "+p.v:h.push({v:p.v,k:p.k});const l=h.map(g=>mede(g.v,g.k?fb:fl,s).w),tot=l.reduce((a,b)=>a+b,0)+esp*(h.length-1);let q=al=="center"?x-tot/2:x;h.forEach((g,k)=>{o.t(`${nome} ${i+1}${h.length>1?"."+(k+1):""}${g.k?" realce":""}`,g.v,g.k?fb:fl,s,q,y+i*s*ld,g.k?cb:c,{z,ld});q+=l[k]+esp})})};
+export const chaves=t=>{const n=t.match(/(?:R\$|US\$|€)?\s?\d[\d.,]*\s?(?:%|mil\b|milhões\b|anos\b|dias\b|€)?/g)?.map(v=>v.trim()).filter(Boolean)||[];if(n.length)return n.slice(0,2);const p=t.replace(/[.!?]$/,"").split(/,\s*|\s+e\s+/);if(t.includes(",")&&p.length>2&&p.every(v=>v.split(" ").length<5))return p.map(v=>v.split(" ")[0]);const m=t.match(/(?<=\S\s)(?<![.!?]\s)[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ú]+/g);return m?m.slice(0,2):[]};
+export const mista=(o,nome,rs,w,fl,fb,s,x,y,ld,al,c,cb,z)=>{const esp=mede("n n",fl,s).w-mede("nn",fl,s).w;rs.forEach((r,i)=>{const h=[];for(const p of w)if(p.i==i)h.length&&h.at(-1).k==p.k?h.at(-1).v+=" "+p.v:h.push({v:p.v,k:p.k});const l=h.map(g=>mede(g.v,g.k?fb:fl,s).w),tot=l.reduce((a,b)=>a+b,0)+esp*(h.length-1);let q=al=="center"?x-tot/2:x;h.forEach((g,k)=>{o.t(`${nome} ${i+1}${h.length>1?"."+(k+1):""}${g.k?" realce":""}`,g.v,g.k?fb:fl,s,q,y+i*s*ld,g.k?cb:c,{z,ld});q+=l[k]+esp})})};
 // tom fundo da própria cor: escurece sem lavar nem acinzentar a arte
 const funda=(cor,k=.3)=>{const v=[1,3,5].map(i=>parseInt(cor.slice(i,i+2),16)),m=(v[0]+v[1]+v[2])/3;return"#"+v.map(a=>Math.round(lim((m+(a-m)*1.35)*k,0,255)).toString(16).padStart(2,"0")).join("")};
 // matiz em graus; cinza não tem matiz
@@ -28,7 +28,7 @@ const matiz=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=Math.
 const daMarca=(a,v)=>{const h=hex.test(v||"")?matiz(v):null;if(h==null)return a.cor;let n=0,t=0;for(const c of a.px){const q=matiz(c);if(q==null)continue;t++;const d=Math.abs(q-h);n+=Math.min(d,360-d)<34}return t&&n/a.px.length>.18?v:a.cor};
 const tinta=(ar,cor)=>hex.test(ar.tx)&&K(ar.tx,cor)>=4&&(K(ar.tx,"#ffffff")<3||K(cor,"#ffffff")<2.5)?ar.tx:K(cor,"#ffffff")>=2.5?"#ffffff":"#101014";
 // apoio em lista separada por ponto no meio: um item por linha, em vez de quebrar no meio de um item
-const lista=(t,f,s,min,w,h)=>{const r=t.split(/\s+[·•|]\s+/).map(v=>v.trim()).filter(Boolean);if(r.length<2||r.length>4)return null;for(;s>=min;s-=1)if(r.length*s*1.38<=h&&r.every(v=>mede(v,f,s).w<=w))return{r,s};return null};
+export const lista=(t,f,s,min,w,h)=>{const r=t.split(/\s+[·•|]\s+/).map(v=>v.trim()).filter(Boolean);if(r.length<2||r.length>4)return null;for(;s>=min;s-=1)if(r.length*s*1.38<=h&&r.every(v=>mede(v,f,s).w<=w))return{r,s};return null};
 export const ZONAS=["topo","base","esquerda","direita"];
 export const zonaDe=(W,H,a)=>{const z=ZONAS.includes(a)?a:"base";return W>H*1.35&&(z=="topo"||z=="base")?"esquerda":H>W*1.6&&(z=="esquerda"||z=="direita")?"base":z};
 export function compoe({W,H,marca,m,x,A,ar}){

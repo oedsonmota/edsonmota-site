@@ -1,5 +1,5 @@
 // Lista de formatos do pedido, com "Criar do zero". O <select id="qt"> segue por baixo como a fonte do valor.
-import{IDEIAS,MM,sugere,erra,limpa,medida}from"./livre.js?v=70";
+import{IDEIAS,MM,sugere,erra,limpa,medida}from"./livre.js?v=71";
 const d=i=>document.getElementById(i),m=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const DET={post:"4:5",carrossel:"Várias telas",stories:"9:16",video:"9:16 e 16:9",folheto:"148 × 210 mm",cartaz:"297 × 420 mm",outdoor:"9 × 3 m",marca:"Logo e manual"};
 const forma=(w,h)=>{const k=22/Math.max(w,h);return`<i style="width:${Math.max(5,w*k).toFixed(1)}px;height:${Math.max(5,h*k).toFixed(1)}px"></i>`};

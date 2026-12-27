@@ -1,7 +1,7 @@
 // Montagem em planos: a pessoa ou o objeto recortado fica entre as formas da marca, com luz e sombra, e o texto entra na parte livre.
-import{TIPO as L,contraste as K,mix}from"./arte.js?v=72";
-import{palco,mede,linhas,cv}from"./cena.js?v=72";
-import{lista,letra,mista,fortes,chaves}from"./composta.js?v=72";
+import{TIPO as L,contraste as K,mix}from"./arte.js?v=73";
+import{palco,mede,linhas,cv}from"./cena.js?v=73";
+import{lista,letra,mista,fortes,chaves}from"./composta.js?v=73";
 export const MONTAGENS=["luz","curva"];
 const hex=/^#[0-9a-f]{6}$/i,lim=(n,a,b)=>Math.max(a,Math.min(b,n)),I=(u,...e)=>{const im=new Image;return im.src=u,im.decode().then(()=>im).catch(()=>null)};
 // cor por claridade, força e matiz, para clarear, escurecer e misturar sem acinzentar
@@ -68,11 +68,11 @@ export function compoe({W,H,marca,m,x,A,ar}){
  const fr=luz&&!larga&&!quad&&!pe&&fitas?.v,vio=p[2]>-90&&p[2]<-30&&!esc,cf=neutro&&esc?[aa(.9),aa(.7),aa(.8),aa(.95),aa(.8),aa(.7)].map(lch):[rgb([.78,.14,p[2]-(vio?85:22)]),rgb([.64,.18,p[2]-(vio?40:8)]),rgb([.68,.17,p[2]-4]),rgb([.86,.08,p[2]+4]),rgb([.82,.11,a[2]]),G[1]].map(lch),fy=0,alF=alta?W*1.25:H;
  fr&&fr[1]&&o.img("Fita de trás",veste(fr[1],cf),0,H-alF,W,alF,{z:.2});
  // assunto, com sombra e a luz da cena batendo nele
- const sp=S*.1,sb=borra(novo(iw+sp*2,ih+sp*2,q=>{q.translate(sp,sp);q.drawImage(im,0,0,iw,ih);q.drawImage(im,0,S*.018,iw,ih);q.translate(-sp,-sp);q.globalCompositeOperation="source-in";q.fillStyle=pp(.18,.8,-10);q.fillRect(0,0,iw+sp*2,ih+sp*2)},.25),iw+sp*2,ih+sp*2,S*.034);o.img("Sombra",sb,X-sp,Y-sp,iw+sp*2,ih+sp*2,{z:.45,op:.5,blend:"multiply"});o.img("Recorte original",im,X,Y,iw,ih,{z:.7,heroi:1});
+ const sp=S*.1,sb=borra(novo(iw+sp*2,ih+sp*2,q=>{q.translate(sp,sp);luz&&q.drawImage(im,0,0,iw,ih);q.drawImage(im,0,S*(luz?.018:.034),iw,ih);q.translate(-sp,-sp);q.globalCompositeOperation="source-in";q.fillStyle=luz?pp(.18,.8,-10):pp(.2,.16);q.fillRect(0,0,iw+sp*2,ih+sp*2)},.25),iw+sp*2,ih+sp*2,S*.034);o.img("Sombra",sb,X-sp,Y-sp,iw+sp*2,ih+sp*2,{z:.45,op:luz?.5:.42,blend:"multiply"});o.img("Recorte original",im,X,Y,iw,ih,{z:.7,heroi:1});
  !A.rec&&o.img("Luz no assunto",novo(iw,ih,q=>{bola(q,iw,ih*.2,iw*.5,ih*.36,G[1],luz?.5:.25);bola(q,0,ih*.62,iw*.4,ih*.3,G[1],luz?.36:.16);q.globalCompositeOperation="destination-in";q.drawImage(im,0,0,iw,ih)},.5),X,Y,iw,ih,{z:.7,blend:"soft-light"});
  A.frente&&o.img("Frente da arte",A.frente,0,0,W,H,{z:.8,cobre:1});
  // base funde o assunto no chão, para o botão respirar
- if(pe){const c=pp(esc?.17:.33,.95,-10),h=H-T.y0;o.grad("Base",[[0,c,1],[.62,c,.97],[.78,c,.72],[1,c,0]],{y0:H,y1:H-h*1.5,z:.7})}else if(B.pe&&!larga){const c=pp(esc?.17:.33,.95,-10);o.grad("Base",[[0,c,luz?.96:.86],[.35,c,luz?.7:.55],[1,c,0]],{y0:H,y1:H-H*(alta?.26:quad?.17:.23),z:.7})}
+ if(pe){const c=pp(esc?.17:.33,.95,-10),h=H-T.y0;o.grad("Base",[[0,c,1],[.62,c,.97],[.78,c,.72],[1,c,0]],{y0:H,y1:H-h*1.5,z:.7})}else if(B.pe&&!larga){const c=pp(esc?.17:.33,.95,-10);o.grad("Base",[[0,c,luz?.8:.55],[.35,c,luz?.45:.24],[1,c,0]],{y0:H,y1:H-H*(alta?.26:quad?.17:.23),z:.7})}
  fr&&fr[0]&&o.img("Fita da frente",veste(fr[0],cf),0,H-alF,W,alF,{z:.9});
  // um ponto de luz na borda do assunto, do lado da forma iluminada
  if(luz&&!A.rec){let b=null;const tp=x=>{for(let y=0;y<B.h;y++)if(B.a(x,y)>.5)return y;return B.h},c0=lim(Math.round((W*.5-X)/iw*B.w),0,B.w-5),c1=lim(Math.round((W*.86-X)/iw*B.w),0,B.w-5);for(let x=c0;x<=c1;x++){const d=tp(x+3)-tp(x);d>=3&&d<B.h*.4&&(!b||d>b.d)&&(b={d,x,y:tp(x)})}

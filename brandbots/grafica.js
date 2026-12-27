@@ -1,9 +1,9 @@
 // Arquivos de gráfica: PDF em CMYK (FOGRA39, 300% de tinta no máximo), com sangria de 3 mm e marcas de corte.
 // A arte é desenhada em faixas, então o tamanho não depende do limite de canvas do navegador.
-import{camada,Traco,medida}from"./arte.js?v=72";
+import{camada,Traco,medida}from"./arte.js?v=73";
 let lut=null,icc=null,indo=null;
 const N=33;
-export const carrega=()=>indo??=Promise.all(["cmyk.bin?v=72","fogra39.icc?v=72"].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error("cmyk");return r.arrayBuffer()}))).then(([a,b])=>{lut=new Uint8Array(a);icc=new Uint8Array(b)}).catch(e=>{indo=null;throw e});
+export const carrega=()=>indo??=Promise.all(["cmyk.bin?v=73","fogra39.icc?v=73"].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error("cmyk");return r.arrayBuffer()}))).then(([a,b])=>{lut=new Uint8Array(a);icc=new Uint8Array(b)}).catch(e=>{indo=null;throw e});
 // interpolação tetraédrica na tabela de 33 x 33 x 33
 const conv=(r,g,b,o,i)=>{const e=(N-1)/255,R=r*e,G=g*e,B=b*e,r0=Math.min(N-2,R|0),g0=Math.min(N-2,G|0),b0=Math.min(N-2,B|0),fr=R-r0,fg=G-g0,fb=B-b0,p=((r0*N+g0)*N+b0)*4,dr=N*N*4,dg=N*4,db=4;let a1,a2,f1,f2,f3;
 if(fr>=fg)if(fg>=fb)a1=dr,a2=dr+dg,f1=fr,f2=fg,f3=fb;else if(fr>=fb)a1=dr,a2=dr+db,f1=fr,f2=fb,f3=fg;else a1=db,a2=db+dr,f1=fb,f2=fr,f3=fg;

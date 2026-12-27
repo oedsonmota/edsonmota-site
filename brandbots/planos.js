@@ -15,6 +15,7 @@ export const papeis=(m,ar={})=>{const cs=[...new Set([m.cor,m.ac,...(m.cores||[]
 const borra=(im,w,h,r)=>{let k=Math.max(2,r/2.2),c=cv(Math.max(4,w/k),Math.max(4,h/k)),g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(im,0,0,c.width,c.height);for(let i=0;i<2;i++){const d=cv(c.width,c.height),q=d.getContext("2d");for(const[x,y,a]of[[0,0,1],[-1,0,.5],[1,0,.33],[0,-1,.25],[0,1,.2]])q.globalAlpha=a,q.drawImage(c,x,y);c=d}return c};
 const sombreia=(w,h,c,r,f)=>novo(w,h,q=>{q.shadowColor=c;q.shadowBlur=r*2;q.shadowOffsetX=2e4;q.translate(-2e4,0);q.fillStyle="#000";f(q)});const novo=(w,h,f,e=1)=>{const c=cv(Math.round(w*e),Math.round(h*e)),g=c.getContext("2d");g.scale(e,e);f(g);return c};
 const a2=(c,o)=>c+Math.round(lim(o,0,1)*255).toString(16).padStart(2,"0");
+export{rgb,lch,sombreia,novo,a2,lim,gira};
 // fundo liso que a IA de imagem devolveu em vez de transparente: sai pela cor da borda
 export const recorta=c=>{const w=c.width,h=c.height,g=c.getContext("2d",{willReadFrequently:!0}),I=g.getImageData(0,0,w,h),d=I.data,n=w*h;let op=0,q=0;for(let i=3;i<d.length;i+=164)q++,d[i]>200&&op++;if(op/q<.9)return op/q>.05?{ok:!0,cheio:op/q}:{ok:!1,vazio:!0};
  const bs=[];for(let x=0;x<w*.55;x+=6)bs.push(x);for(let y=0;y<h*.38;y+=6)bs.push(y*w);const md=j=>bs.map(p=>d[p*4+j]).sort((a,b)=>a-b)[bs.length>>1],B=[md(0),md(1),md(2)],dist=p=>Math.hypot(d[p*4]-B[0],d[p*4+1]-B[1],d[p*4+2]-B[2]);if(Math.max(...B)-Math.min(...B)>22||bs.filter(p=>dist(p)<14).length<bs.length*.9)return{ok:!1};

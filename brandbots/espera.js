@@ -28,7 +28,7 @@ export const espera=(a,d,cai)=>{
   const mostra=(m,erro="")=>{
     modo=m;[a("eh").textContent,a("ep").textContent]=T[m];
     a("wc").hidden=m!="lista",a("gog").hidden=m=="lista"||m=="pronto",a("ea").hidden=m=="lista"||m=="pronto";
-    a("wt").textContent={lista:"Já tenho conta",entrar:"Ainda não tenho conta",convite:"",pronto:"Voltar ao site"}[m],a("wt").hidden=m=="convite";
+    a("wt").textContent={lista:"Já tenho conta",entrar:"Ainda não tenho conta",convite:"",pronto:"Voltar ao site"}[m],a("wt").hidden=m=="convite"||m=="lista"&&!!d.eu;
     a("er").textContent=erro;
     ({lista:a("wn"),pronto:a("wt")}[m]||a("gog")).focus({preventScroll:!0})
   };

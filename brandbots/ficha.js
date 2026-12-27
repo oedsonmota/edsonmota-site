@@ -1,0 +1,59 @@
+// Tela do kit da marca: cinco partes, uma por vez. Só desenha; quem guarda e lê os dados é o quadro.js.
+const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const MAIS=ic("M12 5v14M5 12h14"),OK=ic("M5 12.5l4.5 4.5L19 7.5"),SOBE=ic("M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14");
+// chave, nome, ícone, partes do kit que contam aqui, bot, frase do bot
+export const SEC=[
+["marca","A marca","M4 9.5L5.5 4h13L20 9.5M5 11v9h14v-9M4 9.5a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0M10 20v-5h4v5",[0,1,8],"Quadra","escreve a partir daqui"],
+["visual","Visual","M12 3.5a8.5 8.5 0 100 17c1.6 0 2-1 1.6-2.1-.5-1.5.4-2.9 2-2.9h2a3 3 0 003-3C20.6 7.6 16.7 3.5 12 3.5zM8 11h.01M11 7.5h.01M15.5 8.5h.01",[2,3,4,5],"Astro","monta as artes com isto"],
+["imagens","Imagens","M4 6.5A1.5 1.5 0 015.5 5h13A1.5 1.5 0 0120 6.5v11a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5zM4.5 16.5l4.5-4.5 4 4 2.5-2.5 4 4M15.5 9h.01",[6,7],"Fatia","procura ideias por aqui"],
+["regras","Regras","M4 6.5l1.5 1.5L8 5.5M4 16.5l1.5 1.5L8 15.5M12 7h8M12 17h8",[9],"Hexa","confere cada peça por aqui"],
+["ia","IA do time","M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16v5M16.5 18.5h5",[],"",""]];
+const PARTES=["o que ela vende","o público e o tom","o manual","o logo","as cores","a tipografia","as fotos","as referências","os links","as regras"];
+const lista=a=>a.length>1?a.slice(0,-1).join(", ")+" e "+a.at(-1):a[0]||"",n=(q,um,mais)=>q==1?"1 "+um:q+" "+mais;
+export const nuncas=t=>(t||"").split(/\.\s+|\n/).map(e=>e.replace(/\.$/,"").trim()).filter(Boolean);
+export const falta=t=>{const f=PARTES.filter((e,o)=>!t[o]);return f.length?f.length>3?`${10-f.length} de 10 partes prontas`:`${f.length>1?"Faltam":"Falta"} ${lista(f)}`:"Kit completo"};
+
+export const ficha=({m,te,ae,Ae,tt,ja,contraste,tons,bots,quem,motorDe,nomes,mia,vias})=>{
+const familia=a=>`font-family:'${m(a.fonteId?"marca-"+a.fonteId:ja[a.fonte||"Inter"]?.fam||a.fonte||"Inter")}',sans-serif;font-weight:${a.fonteId?400:ja[a.fonte||"Inter"]?.w||600}`,
+letra=a=>a.fonteId?a.arq.find(e=>e.tipo=="fonte")?.nome||"Fonte da marca":a.fonte||"Inter",
+conta=(a,t)=>a.arq.filter(e=>t.includes(e.tipo)).length,
+guia=a=>{const q=a.arq.filter(e=>e.tipo=="ref"&&e.ok).length;return q||a.oficio?`<label class="ktq">O que o time aprendeu com elas<textarea id="ko" rows="5" maxlength="1800" placeholder="O time preenche quando recebe um PSD">${m(a.oficio||"")}</textarea></label>${a.fal?`<p class="ktav"><span>As peças usam a fonte <b>${m(a.fal)}</b>.</span>${envia("fonte","Enviar a fonte",".ttf,.otf,.woff",0,"kq1")}</p>`:""}${a.ofe&&a.est?.length?`<button type="button" class="ktm" data-ofr>Voltar ao texto medido nas peças</button>`:""}`:""},
+aprovadas=a=>campo("Peças aprovadas",`<div class="ktap">${envia("ok","Enviar peças prontas",".psd,.psb,.png,.jpg,.jpeg,.webp,.ai,.svg,.ttf,.otf,.woff,.pdf",1,"kq2")}<label class="ktu kq2"><input type="file" data-up="ok" webkitdirectory multiple>${SOBE}<span>Enviar uma pasta inteira</span></label></div>${fotos(a,["ref"]).some(e=>e.ok)?`<ul class="kti">${fotos(a,["ref"]).filter(e=>e.ok).map(mini).join("")}</ul>`:""}${guia(a)}`,{ajuda:"Em PSD, o time lê letras, cores, camadas e luz. O arquivo pesado não sai do seu computador",c:"ktok"})+(fotos(a,["forma"]).length?campo("Elementos da marca",`<ul class="kti"><li>${envia("forma","Enviar elementos","image/png,image/svg+xml,image/webp",1,"kq3")}</li>${fotos(a,["forma"]).map(mini).join("")}</ul>`,{ajuda:"Formas, luzes e texturas soltas para o time usar nas artes"}):""),
+resumo=(a,k)=>{
+  if(k=="marca")return m(Ae[a.seg]||"Nome e público");
+  if(k=="visual")return`<span class="ktp">${a.cores.map(c=>`<i style="background:${m(c)}"></i>`).join("")}</span>`;
+  if(k=="imagens"){const f=conta(a,["foto","recorte"]),r=conta(a,["ref","video","forma"]);return f+r?n(f+r,"imagem","imagens"):"Fotos e referências"}
+  if(k=="regras"){const s=a.r.length,x=nuncas(a.nunca).length;return s+x?n(s+x,"regra","regras"):"Sempre e nunca"}
+  const q=[...new Set(quem.map(e=>motorDe(a,e)))];return q.length>1?"Uma para cada agente":m(nomes[q[0]])+" em todos"},
+logo=a=>a.arq.find(e=>e.tipo=="logo"),
+cartao=a=>{const l=logo(a),c=a.cores[0];return`<div class="ktc"><div>${l?`<img data-th="${l.id}" alt="Logo da ${m(a.n)}">`:`<b style="${familia(a)};color:${contraste(c,"#ffffff")>2.2?m(c):"#0c0c0f"}">${m(a.n||"Sua marca")}</b>`}</div><p aria-hidden="true">${a.cores.map(e=>`<i style="background:${m(e)}"></i>`).join("")}</p></div>`},
+abas=(a,sec,p)=>{const t=te(a);return SEC.filter(s=>p||s[0]!="ia").map(s=>{const f=s[3].filter(e=>!t[e]).length,q=s[3].length;return`<li><button type="button" data-sec="${s[0]}" ${s[0]==sec?'aria-current="true"':""}>${ic(s[2])}<span><b>${s[1].replace(" do time","<u> do time</u>")}</b><small>${resumo(a,s[0])}</small></span>${q?f?`<em class="ktf" title="${n(f,"parte falta","partes faltam")}">${q-f}/${q}</em>`:`<em class="kto" title="Completo">${OK}</em>`:""}</button></li>`}).join("")+(p?"":`<li><button type="button" data-sec="trazer" ${sec=="trazer"?'aria-current="true"':""}>${SOBE}<span><b>Trazer</b><small>Arquivos ou outra IA</small></span></button></li>`)},
+fotos=(a,tipos)=>a.arq.filter(e=>tipos.includes(e.tipo)),
+mini=e=>`<li title="${m(e.nome)}"><img data-th="${e.id}" class="${e.alfa?"al":""}" alt="${m(e.desc||e.nome)}"><button type="button" data-tira="${e.id}" aria-label="Tirar ${m(e.nome)}">×</button></li>`,
+envia=(tipo,txt,aceita,varios,c="")=>`<label class="ktu ${c}"><input type="file" data-up="${tipo}" accept="${aceita}" ${varios?"multiple":""}>${c=="kq1"?"":MAIS}<span>${txt}</span></label>`,
+campo=(titulo,corpo,{ajuda="",falta="",c=""}={})=>`<section class="ktg ${c}"><header><h5>${titulo}</h5>${falta?"<em>Falta</em>":""}</header>${ajuda?`<p>${ajuda}</p>`:""}${corpo}</section>`,
+regra=(t,k,i)=>`<li><textarea rows="1" data-kr="${k}" maxlength="160" aria-label="${k=="r"?"Sempre":"Nunca"}, regra ${i+1}" placeholder="${k=="r"?"Ex.: preço sempre visível":"Ex.: texto em cima de rosto"}">${m(t)}</textarea><button type="button" data-xr="${k},${i}" aria-label="Tirar a regra ${i+1}">×</button></li>`,
+regras=(a,k,titulo)=>{const l=k=="r"?[...a.r]:nuncas(a.nunca);(a.mais==k||!l.length)&&l.push("");return`<section class="ktr ${k}"><header><i>${k=="r"?OK:ic("M7 7l10 10M17 7L7 17")}</i><h5>${titulo}</h5><small>${l.filter(Boolean).length||""}</small></header><ul>${l.map((e,i)=>regra(e,k,i)).join("")}</ul><button type="button" class="ktm" data-mr="${k}">${MAIS}Adicionar regra</button></section>`},
+partes=(a,p)=>{const t=te(a),lg=logo(a),man=fotos(a,["manual"]),tom=(a.tom||"").split(", ");return{
+marca:`<div class="kt2"><label>Nome da marca<input id="kn" maxlength="30" autocomplete="off" value="${m(a.n)}" ${a._n&&p?"readonly":""}></label><label>Mercado<select id="ks"><option value="">Descobrir pelo texto</option>${Object.entries(Ae).map(([s,c])=>`<option value="${s}" ${a.seg==s?"selected":""}>${c}</option>`).join("")}</select></label></div>
+<label>O que ela vende, e para quem<textarea id="kc" rows="4" maxlength="3000" placeholder="Pode colar a bio, um texto do site ou três legendas que você gosta.">${m(a.ctx||"")}</textarea></label>
+<label>Quem compra e o que pensa hoje<textarea id="kp" rows="3" maxlength="500" placeholder="Ex.: casal de 40 anos, cansado de trânsito, com medo da burocracia">${m(a.pub||"")}</textarea></label>
+${campo("Tom de voz",`<div class="chs" role="group" aria-label="Tom de voz">${tt.map(s=>`<button type="button" data-tom="${s}" aria-pressed="${tom.includes(s)}">${s}</button>`).join("")}</div>`,{ajuda:"Escolha até três"})}
+<label>Site, redes e concorrentes<textarea id="kl" rows="3" maxlength="600" placeholder="Um link por linha, como instagram.com/suamarca">${m(a.links.join("\n"))}</textarea></label>`,
+visual:`<div class="kt2">${campo("Logo",lg?`<div class="ktl"><img data-th="${lg.id}" alt="Logo da ${m(a.n)}"></div><div class="kta">${envia("logo","Trocar o logo","image/png,image/svg+xml,image/webp",0,"kq1")}<button type="button" class="ktx" data-tira="${lg.id}">Tirar</button></div>`:envia("logo","Enviar em PNG transparente ou SVG","image/png,image/svg+xml,image/webp",0,"kq2"),{falta:!lg})}
+${campo("Tipografia",`<div class="ktl kty" style="${familia(a)}"><b>Aa</b><span>${m(a.n||"Sua marca")}</span></div><div class="kta"><select id="kf" aria-label="Fonte dos títulos">${a.fonteId?`<option value="marca" selected>${m(letra(a))}</option>`:""}${Object.entries(ja).filter(([s])=>!/^marca-| 600$/.test(s)).map(([s,c])=>`<option value="${s}" ${!a.fonteId&&(a.fonte||"Inter")==s?"selected":""}>${m(s)}</option>`).join("")}</select>${envia("fonte","Enviar",".ttf,.otf,.woff",0,"kq1")}</div>`,{falta:!t[5]})}</div>
+${campo("Cores",`<div class="ktk">${a.cores.map((s,c)=>`<div><label><input type="color" data-cor="${c}" value="${s}" aria-label="Mudar a cor ${c+1}"></label><b>${c==0?"Principal":c==1?"Destaque":"Apoio"}</b><small>${m(s.toUpperCase())}</small>${c>1?`<button type="button" data-xc="${c}" aria-label="Tirar a cor ${m(s)}">×</button>`:""}</div>`).join("")}${a.cores.length<6?`<div><button type="button" class="ktn" data-mc aria-label="Adicionar cor">${MAIS}</button><b>Nova cor</b></div>`:""}</div>${lg||man.length?'<button type="button" class="ktm" data-puxa>Puxar as cores do logo e do manual</button>':""}`,{falta:!t[4],ajuda:t[4]?"":"Estas são provisórias. Toque em cada uma para pôr a cor da marca"})}
+${campo("Manual da marca",a.manual?`<div class="ktd">${man.length?`<ul>${man.slice(0,3).map(e=>`<li><img data-th="${e.id}" alt=""></li>`).join("")}</ul>`:""}<p><b>${m(a.manual.nome)}</b><small>${n(+a.manual.paginas||0,"página lida","páginas lidas")} pelo time</small></p><div class="kta">${envia("manual","Trocar","application/pdf",0,"kq1")}${man[0]?`<button type="button" class="ktx" data-tira="${man[0].id}">Tirar</button>`:""}</div></div>`:envia("manual","Enviar o PDF do manual","application/pdf"),{falta:!t[2]})}`,
+imagens:aprovadas(a)+campo("Fotos e produtos",`<ul class="kti"><li>${envia("foto","Enviar fotos","image/*",1,"kq3")}</li>${fotos(a,["foto","recorte"]).map(mini).join("")}</ul>`,{ajuda:"Produto em fundo liso já vira recorte",falta:!t[6]})+campo("Referências",`<ul class="kti"><li>${envia("ref","Enviar referências","image/*,video/*",1,"kq3")}</li>${fotos(a,["ref","video"]).filter(e=>!e.ok).map(mini).join("")}</ul>`,{ajuda:"Fotos e vídeos com a cara que você quer. O time estuda e não copia",falta:!t[7]}),
+regras:`<div class="kt2 ktrs">${regras(a,"r","Sempre")}${regras(a,"n","Nunca")}</div>`,
+ia:mia("kit")}},
+TIT={marca:"Quem ela é e com quem fala",visual:"A cara da marca",imagens:"O que o time pode usar",regras:"O que não pode dar errado",ia:"Quem pensa por esta marca",trazer:"Trazer material da marca"},
+tela=(a,p)=>{
+  const pronto=ae(a),sec=pronto?a.sec||(a.via=="ia"&&!a.ach?"trazer":"marca"):"trazer",P=partes(a,p);
+  const bot=s=>s[4]?`<p class="ktb_" style="background:${tons[s[4]]}"><img src="a${bots.indexOf(s[4])}.webp" width="44" height="44" alt=""><span><b>${s[4]=="Quadra"?"Dado":s[4]}</b> ${s[5]}</span></p>`:"";
+  const bloco=(k,corpo,s=[])=>`<section class="kts" data-parte="${k}" ${k==sec?"":"hidden"}><header><h4>${k=="trazer"&&!pronto?"Onde está a sua marca hoje?":TIT[k]}</h4>${bot(s)}</header>${corpo}</section>`;
+  return`<div class="kt ${pronto?"":"so"}">${pronto?`<aside><div id="ktCart">${cartao(a)}</div><div role="navigation" aria-label="Partes do kit"><ul id="ktAbas">${abas(a,sec,p)}</ul></div></aside>`:""}<div class="ktv"><p class="rs" role="status">${m(a.ach||"")}</p>${pronto?SEC.filter(s=>p||s[0]!="ia").map(s=>bloco(s[0],P[s[0]],s)).join(""):""}${bloco("trazer",vias(a))}</div></div>`};
+return{tela,familia,abas,cartao,falta:a=>falta(te(a))}};
+
+// Altura dos campos acompanha o texto
+export const estica=a=>a.querySelectorAll(".kt textarea:not(#kj)").forEach(e=>{e.style.height="auto";e.scrollHeight&&(e.style.height=e.scrollHeight+"px")});

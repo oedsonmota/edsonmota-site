@@ -1,1 +1,1 @@
-if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.self.location.href}catch{}}
+if(location.hostname=="brandbots00-droid.github.io"){document.documentElement.style.display="none";location.replace("https://edsonmota.com/brandbots/"+location.search+location.hash)}else if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.self.location.href}catch{}}

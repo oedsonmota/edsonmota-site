@@ -1,7 +1,7 @@
 // Montagem em planos: a pessoa ou o objeto recortado fica entre as formas da marca, com luz e sombra, e o texto entra na parte livre.
-import{TIPO as L,contraste as K,mix}from"./arte.js?v=81";
-import{palco,mede,linhas,cv}from"./cena.js?v=81";
-import{lista,letra,mista,fortes,chaves}from"./composta.js?v=81";
+import{TIPO as L,contraste as K,mix}from"./arte.js?v=82";
+import{palco,mede,linhas,cv}from"./cena.js?v=82";
+import{lista,letra,mista,fortes,chaves}from"./composta.js?v=82";
 export const MONTAGENS=["luz","curva"];
 const hex=/^#[0-9a-f]{6}$/i,lim=(n,a,b)=>Math.max(a,Math.min(b,n)),I=(u,...e)=>{const im=new Image;return im.src=u,im.decode().then(()=>im).catch(()=>null)};
 // cor por claridade, força e matiz, para clarear, escurecer e misturar sem acinzentar

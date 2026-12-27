@@ -1,5 +1,5 @@
 // Demandas: pedidos que chegam do WhatsApp, do Trello e de outros sistemas. Mostra, passa para o time e, se a pessoa quiser, começa sozinho até o limite do dia.
-import{foto}from"./kit.js?v=65";
+import{foto}from"./kit.js?v=66";
 const m=e=>String(e??"").replace(/[&<>"']/g,t=>"&#"+t.charCodeAt()+";"),id=()=>Math.random().toString(36).slice(2,8).padEnd(6,"0");
 const FALA={rede:"Sem internet agora. Tente de novo.",login:"A sua sessão terminou. Entre de novo.",fechado:"A ligação com o Trello ainda não foi aberta.",trello_saiu:"O Trello se desligou do BrandBots. Conecte de novo.",trello:"O Trello não respondeu. Tente de novo em instantes.",cheio:"O Trello está com fila. Tente em um minuto.",sumiu:"Isso não existe mais no Trello.",ja:"Isto já foi feito.",muitas:"No teste grátis dá para ligar uma origem. Nos planos, até 20.",dono:"Só quem criou o quadro muda as ligações.",modo:"Começar sozinho faz parte dos planos.",whats:"O WhatsApp do BrandBots ainda não foi aberto.",arquivo:"O arquivo não está mais disponível. Abra no WhatsApp.",voz:"Não deu para transcrever o áudio. Ouça e tente de novo.",conta:"Ligue a sua conta de IA para transcrever o áudio.",saldo:"O saldo da sua conta de IA acabou.",longo:"O áudio é longo demais para transcrever aqui. Ouça e escreva o pedido."};
 const erro=e=>FALA[e?.code]||"Não deu certo agora. Tente de novo em instantes.";

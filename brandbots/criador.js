@@ -9,7 +9,7 @@ const OMBRO = { esq: { x: .272, y: .478, S: .185, r: -.2 }, dir: { x: .7, y: .47
 const TIME = {
   Fatia: { x: .5, y: .978, S: .172, cor: "255,196,20", fala: "Aprendi a pesquisar." },
   Quadra: { lado: "esq", cor: "226,30,30", fala: "Aprendi a escrever." },
-  Astro: { x: .3, y: .982, S: .165, cor: "140,60,230", fala: "Aprendi a criar." },
+  Astro: { x: .3, y: .982, S: .165, cor: "140,60,230", fala: "Aprendi design." },
   Hexa: { lado: "dir", cor: "24,176,60", fala: "Aprendi a revisar." },
   Ponta: { x: .7, y: .982, S: .165, cor: "255,120,30", fala: "Aprendi a entregar." },
   Rolando: { x: .108, y: .978, S: .16, cor: "40,110,240", fala: "Aprendi a atender." },

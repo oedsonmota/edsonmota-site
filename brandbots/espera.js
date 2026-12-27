@@ -48,9 +48,10 @@ export const espera=(a,d,cai)=>{
   };
   return{mostra,envia}
 };
+import{diario}from"./diario.js?v=63";
 // Aparece só na conta do Edson. O servidor recusa qualquer outra, mesmo que a tela seja mexida.
 export const inscritos=(a,d)=>{
-  let L=[],vez=0,tudo=!1;
+  let L=[],vez=0,tudo=!1;const dia_=diario(a("led"),d);
   const dia=x=>new Date(x).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}),bt=(x,f,c="b m s")=>{const b=el("button",x,c);b.type="button",b.onclick=()=>f(b);return b};
   // planilha: aspas dobradas e nada que comece como fórmula
   const cel=x=>'"'+String(x).replace(/^[\s]*[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
@@ -70,9 +71,9 @@ export const inscritos=(a,d)=>{
   const mostra=async()=>{
     const q=d.quadro(),n=++vez;
     if(!d.eu||!q.meu||q.plano!="casa")return zera();
-    a("le").hidden=!1;
+    a("le").hidden=!1,dia_.mostra();
     try{const x=await d.listaEspera();if(n!=vez)return;L=x,pinta()}
     catch{if(n==vez)a("lec").replaceChildren(el("p","Não deu para abrir a lista agora."),bt("Tentar de novo",mostra))}
-  },zera=()=>{vez++,L=[],tudo=!1,a("le").hidden=!0,a("lec").replaceChildren()};
+  },zera=()=>{dia_.zera(),vez++,L=[],tudo=!1,a("le").hidden=!0,a("lec").replaceChildren()};
   return{mostra,zera}
 };

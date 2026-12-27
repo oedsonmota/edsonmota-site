@@ -1,6 +1,6 @@
 // Arte inteira: a imagem criada ocupa a peça toda, e o logo e o texto exatos entram por cima, em camadas editáveis.
-import{TIPO as L,contraste as K,mix}from"./arte.js?v=69";
-import{palco,mede,linhas,realca,cv}from"./cena.js?v=69";
+import{TIPO as L,contraste as K,mix}from"./arte.js?v=70";
+import{palco,mede,linhas,realca,cv}from"./cena.js?v=70";
 const reto=(x,y,w,h,r)=>g=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
 const so=o=>({k:o.k.filter(k=>k.n=="Fundo criado")});
 const lim=(n,a,b)=>Math.max(a,Math.min(b,n)),hex=/^#[0-9a-f]{6}$/i;
@@ -42,24 +42,24 @@ export function compoe({W,H,marca,m,x,A,ar}){
  const up=L[f].up||ar.cx!="alta"?t=>t:t=>t.toUpperCase(),lh=L[f].up?1.02:1.14,gi=ar.esc=="gigante"&&x.capa.split(/\s+/).length<5,lg=m._logo&&ar.logo!="nenhum",ltop=ar.logo!="base",LH=lg?Math.min(H*.085,W*(larga?.2:.36)/m._logo):S*.035;
  const s2=S*.04,topoL=ltop?M+LH+S*.06:M,baseL=ltop?H-M:H-M-LH-S*.075,ver=mapa(o,W,H),atras=A.rec?mapa(so(o),W,H):null;
  // procura o maior texto que cabe na parte calma da arte; só depois pensa em véu
- const pl0={z,lado,al,cw,x0,p:0},base0=ltop?H-M:H-M-LH-S*.075,tenta=(k,cl,q0=pl0)=>{const{z,lado,al,cw,x0,alto0,solta}=q0,w=cw*cl,T=linhas(up(x.capa),f,S*(gi?.1:.071)*k*lim(+ar.kt||1,.7,1.3)*(L[f].up?1.2:1),S*.042,w,H*(lado?.5:gi?.34:.28)*k,lh),a=x.apoio?lista(x.apoio,g,Math.max(S*.036,22)*lim(+ar.ka||1,.8,1.3)*(k<.9?.92:1),Math.max(S*(lado?.026:.029),20),lado?w*1.04:w*.94,H*.17)||linhas(x.apoio,g,Math.max(S*.036,22)*lim(+ar.ka||1,.8,1.3),Math.max(S*.029,20),al=="center"?w*.86:w*.94,H*.13,1.38):null,c=x.cta&&!x.pg?.length?linhas(x.cta.toUpperCase(),fc,Math.max(S*.024,22),Math.max(S*.021,22),(w-S*.12)/1.08,S*.09,1.15):null,bh=c?.r.length==1?c.s*2.75:0,s1=S*.06,
-  alto=T.s*L[f].a+(T.r.length-1)*T.s*lh+(a?T.s*.16+s1+a.r.length*a.s*1.38:0)+(c&&!(solta&&bh)?s2+(bh||c.r.length*c.s*1.15):0)+T.s*.1;
-  let y=z=="base"?baseL-alto:z=="topo"||alto0?topoL:Math.max(topoL,Math.min((H-alto)/2+(ltop?LH/2:-LH/2),baseL-alto));y=Math.max(y,z=="topo"||lado?topoL:M);
+ const pl0={z,lado,al,cw,x0,p:0},base0=ltop?H-M:H-M-LH-S*.075,tenta=(k,cl,q0=pl0)=>{const{z,lado,al,cw,x0,alto0,solta}=q0,w=cw*cl,T=linhas(up(x.capa),f,S*(gi?.1:.071)*k*lim(+ar.kt||1,.7,1.3)*(L[f].up?1.2:1),S*.042,w,H*(lado?.5:gi?.34:.28)*k,lh),a=x.apoio?lista(x.apoio,g,Math.max(S*.036,22)*lim(+ar.ka||1,.8,1.3)*(k<.9?.92:1),Math.max(S*(lado?.026:.029),20),lado?w*1.04:w*.94,H*.17)||linhas(x.apoio,g,Math.max(S*.036,22)*lim(+ar.ka||1,.8,1.3),Math.max(S*.029,20),al=="center"?w*.86:w*.94,H*.13,1.38):null,c=x.cta&&!x.pg?.length?linhas(x.cta.toUpperCase(),fc,Math.max(S*.024,22),Math.max(S*.021,22),(w-S*.12)/1.08,S*.09,1.15):null,bh=c?.r.length==1?c.s*2.75:0,s1=S*(k<.85?.047:.06),tp=ltop&&k<.85?topoL-S*.022:topoL,la=k<.85?1.3:1.38,
+  alto=T.s*L[f].a+(T.r.length-1)*T.s*lh+(a?T.s*.16+s1+a.r.length*a.s*la:0)+(c&&!(solta&&bh)?s2+(bh||c.r.length*c.s*1.15):0)+T.s*.1;
+  let y=z=="base"?baseL-alto:z=="topo"||alto0?tp:Math.max(topoL,Math.min((H-alto)/2+(ltop?LH/2:-LH/2),baseL-alto));y=Math.max(y,z=="topo"||lado?tp:M);
   const px=v=>al=="center"?W/2-v/2:x0,cx=[],folga=[];let yy=y;const poe=(q,t,s,ld,g0)=>{yy+=g0;for(const r of q){const v=Math.min(w,mede(r,t,s).w);cx.push(ver(px(v)-S*.01,yy,v+S*.02,s*ld));folga.push(ver(px(v),yy,Math.min(v+S*.045,W-px(v)),s*ld));yy+=s*ld}};
-  poe(T.r,f,T.s,lh,0);yy=y+T.s*L[f].a+(T.r.length-1)*T.s*lh+T.s*.1;a&&poe(a.r,g,a.s,1.38,T.s*.06+s1);(!bh||solta)&&folga.push(ver(px(w*.6),yy,w*.6,S*.022));c&&!bh&&poe(c.r,fc,c.s,1.15,s2);
+  poe(T.r,f,T.s,lh,0);yy=y+T.s*L[f].a+(T.r.length-1)*T.s*lh+T.s*.1;a&&poe(a.r,g,a.s,la,T.s*.06+s1);(!bh||solta)&&folga.push(ver(px(w*.6),yy,w*.6,S*.022));c&&!bh&&poe(c.r,fc,c.s,1.15,s2);
   const p1=atras?atras(px(cw*.6),y,cw*.6,Math.max(1,alto)):cx[0],tt=tinta(ar,p1.cor),outra=tt=="#ffffff"?"#101014":"#ffffff",nota=(t,ag=0)=>{const v=cx.map(q=>q.ruim(t)+Math.max(0,q.sobe-.2)*ag);return Math.max(...v)*.6+v.reduce((a,b)=>a+b,0)/v.length*.4},t=!atras&&nota(outra)+(outra=="#ffffff"?.06:K(p1.cor,"#ffffff")>=2.5?9:.06)<nota(tt)?outra:tt;
-  return{T,a,c,bh,s1,alto,y,t,p1,ruim:nota(t,.9),pior:Math.max(...(c&&!bh?cx.slice(0,-c.r.length):cx).map(q=>q.ruim(t))),fimR:cx.at(-1).ruim(t),todas:cx.flatMap(q=>q.cores),fim:cx.at(-1).cores,fimS:cx.at(-1).sobe,k,q0,solta:!!(solta&&bh),foge:Math.max(...cx.map(q=>q.foge),...folga.map(q=>q.foge))+(bh&&!solta?(bt=>bt.sobe*.8+bt.foge*.5)(ver(px(Math.min(w,c.s*c.r[0].length*.75+c.s*3)),y+alto-T.s*.1-bh,Math.min(w,c.s*c.r[0].length*.75+c.s*3),bh)):0)}};
+  return{T,a,c,bh,s1,la,alto,y,t,p1,ruim:nota(t,.9),pior:Math.max(...(c&&!bh?cx.slice(0,-c.r.length):cx).map(q=>q.ruim(t))),fimR:cx.at(-1).ruim(t),todas:cx.flatMap(q=>q.cores),fim:cx.at(-1).cores,fimS:cx.at(-1).sobe,k,q0,solta:!!(solta&&bh),foge:Math.max(...cx.map(q=>q.foge),...folga.map(q=>q.foge))+(bh&&!solta?(bt=>bt.sobe*.8+bt.foge*.5)(ver(px(Math.min(w,c.s*c.r[0].length*.75+c.s*3)),y+alto-T.s*.1-bh,Math.min(w,c.s*c.r[0].length*.75+c.s*3),bh)):0)}};
  // além do lugar pedido, prova o alto da peça e o botão solto no pé: vale o que deixar a letra na parte mais calma, sem cobrir o assunto
  const alt=[pl0],podeSolta=x.cta&&!x.pg?.length&&!A.rec&&H>W*1.1&&!gi;
  if(!A.rec&&!larga&&lado)alt.push({...pl0,alto0:1,p:.03},{z:"topo",lado:!1,al:"left",cw:W-2*M,x0:M,p:.05});
  if(!A.rec&&!larga&&ltop&&!lado){z=="base"&&alt.push({...pl0,z:"topo",p:.3});al=="center"&&alt.push({...pl0,z:"topo",al:"left",p:z=="base"?.32:.06})}
  if(podeSolta)for(const q of alt.filter(q=>q.z=="topo"||q.alto0))alt.push({...q,solta:1,p:q.p+.05});
- let e=null;for(const q of alt)for(const cl of q.lado||q.al=="center"?[1]:[1,.9,.82,.68])for(const k of[1,.9,.8,.74,.7]){const n=tenta(k,cl,q);n.v=n.ruim+Math.min(1.2,n.foge*2.6)+(1-k)*.5+(1-cl)*.3+q.p;if(n.T.r.length<=(q.lado?6:4)&&(!e||n.v<e.v))e=n}
+ let e=null;for(const q of alt)for(const cl of q.lado||q.al=="center"?[1]:[1,.9,.82,.68])for(const k of[1,.9,.8,.74,.7]){const n=tenta(k,cl,q);n.v=n.ruim*1.4+Math.min(1.2,n.foge*2.6)+(1-k)*.5+(1-cl)*.3+q.p;if(n.T.r.length<=(q.lado?6:4)&&(!e||n.v<e.v))e=n}
  e||(e=tenta(.7,1));({z,lado,al,cw,x0}=e.q0);X=al=="center"?W/2:x0;
- const{T,a,c,bh,s1,alto,t,solta}=e;let y=e.y;
+ const{T,a,c,bh,s1,la,alto,t,solta}=e;let y=e.y;
  // véu só onde a letra ainda não lê: letra clara escurece multiplicando a cor da própria cena, sem lavar a arte; letra escura clareia
  const claro=K(t,"#000000")>K(t,"#ffffff");let vc="#000000",ve=A.rec&&z=="base"?.35:0;
- if(e.pior>.06)ve=lim(.5+e.pior*.6,ve,claro?1:.86);
+ if(e.pior>(claro?.06:.16))ve=lim(.5+e.pior*.6,ve,claro?1:.86);
  const sob=(v,a)=>claro?"#"+[1,3,5].map(i=>{const p=parseInt(v.slice(i,i+2),16);return Math.round(p*(1-a+a*parseInt(vc.slice(i,i+2),16)/255)).toString(16).padStart(2,"0")}).join(""):mix(v,vc,a);
  if(ve){const bom=e.todas.filter(v=>K(t,v)>=6),area=le(o,lado?x0:0,Math.max(0,y-S*.05),lado?cw:W,Math.min(H-y,alto+S*.1)),v=vc=claro?funda(daMarca(area,m.cor),.66):bom.length?bom.sort((p,q)=>K(t,q)-K(t,p))[bom.length>>1]:mix(e.p1.cor,"#ffffff",.7),q=alto*(z=="topo"?.35:.5)+S*.04;if(claro)ve=[.4,.52,.64,.76,.88].find(a=>e.todas.filter(p=>K(t,sob(p,a*.9))<4.4).length<e.todas.length*.05&&[ar.ac,m.ac,m.cor,...(m.cores||[])].some(v=>hex.test(v)&&K(v,vc)>1.6&&e.todas.filter(p=>K(v,sob(p,a*.9))<3).length<e.todas.length*.08))||.88;const k={z:.24,...claro&&{blend:"multiply"}},gr=[[0,v,ve],[.62,v,ve*.92],[.82,v,ve*.45],[1,v,0]];
   z=="base"?o.grad("Véu de leitura",gr,{y0:H,y1:Math.max(0,y-q),...k}):z=="topo"?o.grad("Véu de leitura",gr,{y0:0,y1:Math.min(H,y+alto+q),...k}):o.grad("Véu de leitura",gr,{x0:z=="esquerda"?0:W,x1:z=="esquerda"?x0+cw+S*.12:x0-S*.12,y0:0,y1:0,...k})}
@@ -75,7 +75,7 @@ export function compoe({W,H,marca,m,x,A,ar}){
  if(some){const cl2=K(t,"#000000")>K(t,"#ffffff"),q=e.todas.filter(v=>K(t,v)>=5).sort((p,q)=>K(t,q)-K(t,p)),cv2=q[q.length>>1]||(cl2?"#101014":"#ffffff"),lc=Math.max(...c.r.map(v=>mede(v,fc,c.s).w)),px=al=="center"?W/2:x0+lc/2;o.grad("Sombra da chamada",[[0,cv2,.8],[.45,cv2,.6],[1,cv2,0]],{r:lc*.8,cx:px,cy:y+alto-T.s*.1-c.r.length*c.s*.575,z:.24})}
  // texto
  y+=T.s*L[f].a;mista(o,"Título",T.r,fortes(T.r,rl?[rl]:x.capa.split(/\s+/).length<5?[x.capa]:[Tt(x.capa)]),fl,f,T.s,X,y,lh,al,t,rl?ac:t,.3);y+=(T.r.length-1)*T.s*lh;
- if(a){y+=T.s*.16+s1;const fw=Math.min(cw*.5,Math.max(...T.r.map(r=>mede(r,f,T.s).w))*.55);o.forma("Fio",ac,reto(al=="center"?W/2-fw/2:x0,y-s1*.5,fw,Math.max(2,S*.0035),2),{z:.3});mista(o,"Apoio",a.r,fortes(a.r,ar.ng?.length?ar.ng:chaves(x.apoio)),g,gb,a.s,X,y+a.s*.8,1.38,al,t,t,.3);y+=a.r.length*a.s*1.38}
+ if(a){y+=T.s*.16+s1;const fw=Math.min(cw*.5,Math.max(...T.r.map(r=>mede(r,f,T.s).w))*.55);o.forma("Fio",ac,reto(al=="center"?W/2-fw/2:x0,y-s1*.5,fw,Math.max(2,S*.0035),2),{z:.3});mista(o,"Apoio",a.r,fortes(a.r,ar.ng?.length?ar.ng:chaves(x.apoio)),g,gb,a.s,X,y+a.s*.8,la,al,t,t,.3);y+=a.r.length*a.s*la}
  if(bh&&solta){const bw=mede(c.r[0],fc,c.s,.07).w+c.s*3.2,by=base0-bh,op=(al=="center"?[W/2-bw/2]:[x0,W/2-bw/2,W-M-bw]).map((bx,i)=>{const r=ver(bx,by,bw,bh);return{bx,r,v:r.sobe+i*.02}}).sort((p,q)=>p.v-q.v)[0],bom=v=>hex.test(v||"")&&op.r.cores.filter(q=>K(v,q)<1.9).length<op.r.cores.length*.15,cor=[ar.ac,m.ac,m.cor,...(m.cores||[])].find(bom)||(bom("#ffffff")?"#ffffff":"#101014");
   o.forma("Botão",cor,reto(op.bx,by,bw,bh,bh/2),{z:.36});o.t("Chamada",c.r,fc,c.s,op.bx+bw/2+c.s*.035,by+bh/2+c.s*.35,K(cor,"#ffffff")>=3?"#ffffff":"#101014",{ld:1.15,al:"center",z:.38,e:.07})}
  else if(bh){y+=s2;const bw=mede(c.r[0],fc,c.s,.07).w+c.s*3.2,bx=al=="center"?W/2-bw/2:x0,cor=K(ac,"#ffffff")<1.15&&t!="#ffffff"?t:ac;o.forma("Botão",cor,reto(bx,y,bw,bh,bh/2),{z:.36});o.t("Chamada",c.r,fc,c.s,bx+bw/2+c.s*.035,y+bh/2+c.s*.35,K(cor,"#ffffff")>=3?"#ffffff":"#101014",{ld:1.15,al:"center",z:.38,e:.07})}

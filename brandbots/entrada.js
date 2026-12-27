@@ -1,5 +1,5 @@
 // Demandas: pedidos que chegam do WhatsApp, do Trello e de outros sistemas. Mostra, passa para o time e, se a pessoa quiser, começa sozinho até o limite do dia.
-import{foto}from"./kit.js?v=88";
+import{foto}from"./kit.js?v=89";
 const m=e=>String(e??"").replace(/[&<>"']/g,t=>"&#"+t.charCodeAt()+";"),id=()=>Math.random().toString(36).slice(2,8).padEnd(6,"0");
 const FALA={rede:"Sem internet agora. Tente de novo.",login:"A sua sessão terminou. Entre de novo.",fechado:"A ligação com o Trello ainda não foi aberta.",trello_saiu:"O Trello se desligou do BrandBots. Conecte de novo.",trello:"O Trello não respondeu. Tente de novo em instantes.",cheio:"O Trello está com fila. Tente em um minuto.",sumiu:"Isso não existe mais no Trello.",ja:"Isto já foi feito.",muitas:"No teste grátis dá para ligar uma origem. Nos planos, até 20.",dono:"Só quem criou o quadro muda as ligações.",modo:"Começar sozinho faz parte dos planos.",whats:"O WhatsApp do BrandBots ainda não foi aberto.",arquivo:"O arquivo não está mais disponível. Abra no WhatsApp.",voz:"Não deu para transcrever o áudio. Ouça e tente de novo.",conta:"Ligue a sua conta de IA para transcrever o áudio.",saldo:"O saldo da sua conta de IA acabou.",longo:"O áudio é longo demais para transcrever aqui. Ouça e escreva o pedido."};
 const erro=e=>FALA[e?.code]||"Não deu certo agora. Tente de novo em instantes.";
@@ -12,7 +12,7 @@ const j=document.createElement("dialog");j.id="dm",j.className="pn_",j.setAttrib
 const c=j.querySelector("#dmc"),st=j.querySelector("#dms");
 const origem=k=>D.origens.find(o=>o.id==k),conta=()=>D?D.novas.length+D.retornos.reduce((s,r)=>s+r.l.length,0):0;
 // a marca que veio no pedido, a citada no título, a da origem ou a citada no texto
-const marcaDe=x=>{const l=h.marcas(),q=t=>l.find(n=>n.toLowerCase()==String(t||"").trim().toLowerCase());const cita=z=>{const a=l.filter(n=>(" "+z.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ")+" ").includes(" "+n.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim()+" "));return a.length==1?a[0]:""};return q(x.marca)||cita(x.titulo)||q(origem(x.origem)?.marca)||cita(x.texto)||(l.length==1?l[0]:"")};
+const marcaDe=x=>{const l=h.marcas(),q=t=>l.find(n=>n.toLowerCase()==String(t||"").trim().toLowerCase());const cita=z=>{const a=l.filter(n=>(" "+z.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ")+" ").includes(" "+n.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim()+" "));return a.length==1?a[0]:""};return q(x.marca)||cita(x.titulo)||q(origem(x.origem)?.marca)||cita(x.texto)};
 // o mesmo pedido por dois caminhos: só avisa, quem junta é a pessoa. Nunca começa sozinho enquanto houver dúvida
 const palavras=t=>new Set(String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").match(/[a-z0-9]{3,}/g)||[]);
 const perto=(a,b)=>{if(a.size<3||b.size<3)return 0;let n=0;for(const w of a)b.has(w)&&n++;return n/(a.size+b.size-n)};

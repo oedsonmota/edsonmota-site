@@ -1,176 +1,153 @@
-/* Seção do criador. Três bots e a foto de Edson: um no colo, um no ombro e um que espia por trás.
-   A foto não se mexe nem é alterada aqui: sombra, cor refletida e movimento são dos bots. */
+/* Seção do criador: a foto inteira de Edson e os sete agentes, que entram um a um.
+   A foto não é alterada aqui. A máscara só diz onde a pessoa está, para sombra e profundidade. */
 const cena = document.querySelector("#criador .crc"), foto = cena?.querySelector("img"), tela = cena?.querySelector("canvas"), fala = cena?.querySelector(".say");
 const v = new URL(import.meta.url).search;
 const lim = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n)), suave = t => (t = lim(t)) * t * (3 - 2 * t);
 
-/* Pontos em fração da foto: base do bot, tamanho em altura da foto e inclinação do corpo no apoio. */
-const PONTOS = {
-  colo: { x: .555, y: 1.035, S: .4, r: 0 },
-  esq: { x: .262, y: .392, S: .215, r: -.2 },
-  dir: { x: .735, y: .392, S: .215, r: .2 }
+/* Na ordem de entrada. x e y em fração da foto (base do agente), S em fração da altura, r a inclinação no apoio. */
+const OMBRO = { esq: { x: .272, y: .478, S: .185, r: -.2 }, dir: { x: .7, y: .478, S: .185, r: .2 } };
+const TIME = {
+  Fatia: { x: .5, y: .978, S: .172, cor: "255,196,20", fala: "Aprendi a pesquisar." },
+  Quadra: { lado: "esq", cor: "226,30,30", fala: "Aprendi a escrever." },
+  Astro: { x: .3, y: .982, S: .165, cor: "140,60,230", fala: "Aprendi a criar." },
+  Hexa: { lado: "dir", cor: "24,176,60", fala: "Aprendi a revisar." },
+  Ponta: { x: .7, y: .982, S: .165, cor: "255,120,30", fala: "Aprendi a entregar." },
+  Rolando: { x: .108, y: .978, S: .16, cor: "40,110,240", fala: "Aprendi a atender." },
+  Pipa: { x: .892, y: .978, S: .16, cor: "40,42,60", fala: "Aprendi a animar." }
 };
-const COR = { Fatia: "255,196,20", Quadra: "226,30,30", Hexa: "24,176,60" };
-const FALAS = { Fatia: "Aprendi a pesquisar.", Quadra: "Aprendi a escrever.", Hexa: "Aprendi a revisar." };
+const NOMES = Object.keys(TIME), PASSO = 1.35, VOO = 1.05;
 
 const monta = async () => {
+  const mascara = new Image(); mascara.src = new URL("./criador-mascara.webp" + v, import.meta.url);
   const { World, pronto } = await import("./agents.js" + v);
-  await Promise.all([pronto, foto.decode().catch(() => {})]);
+  await Promise.all([pronto, foto.decode().catch(() => {}), mascara.decode()]);
 
   class Criador extends World {
     fit() {
-      const w = this.w = this.cv.clientWidth || 500, h = this.h = this.cv.clientHeight || 560, k = this.k = Math.min(devicePixelRatio || 1, 2);
+      const w = this.w = this.cv.clientWidth || 500, h = this.h = this.cv.clientHeight || 625, k = this.k = Math.min(devicePixelRatio || 1, 2);
       this.cv.width = Math.round(w * k); this.cv.height = Math.round(h * k);
       this.c.setTransform(k, 0, 0, k, 0, 0);
-      const fw = foto.offsetWidth, fh = foto.offsetHeight;
-      this.f = { x: (w - fw) / 2, y: h - fh, w: fw, h: fh };
       if (!this.e) {
-        const [colo, ombro, espia] = this.g;
-        this.colo = colo; this.ombro = ombro; this.espia = espia;
-        /* q: quanto falta para encostar (1 = no alto); up: quanto o que espia já subiu. */
-        this.e = new Map(this.g.map(g => [g, { q: 1, vq: 0, dx: 0, r: 0 }]));
-        this.lado = "esq"; this.up = 0; this.sobe = 0; this.passo_ = 0; this.falta = 1.1;
-        if (this.calm) { this.e.forEach(e => e.q = 0); this.up = this.sobe = 1; }
+        /* q: altura que falta para encostar (1 = fora da foto). */
+        this.e = new Map(this.g.map(g => [g, { q: this.calm ? 0 : 1, vq: 0, r: 0, longe: 0, lado: TIME[g.name].lado }]));
+        this.vez = 0; this.falta = 0; this.troca = 0;
       }
       this.g.forEach(g => { g.in = 1; });
       this.draw(0);
     }
-    ponto(n) { const p = PONTOS[n], f = this.f; return { x: f.x + f.w * p.x, y: f.y + f.h * p.y, S: f.h * p.S, r: p.r }; }
+    lugar(p) { return { x: this.w * p.x, y: this.h * p.y, S: this.h * p.S, r: p.r || 0 }; }
 
-    diz(g) {
+    diz(g, dura = 2.8) {
       if (!fala) return;
-      fala.textContent = FALAS[g.name]; this.vao_ = 0; fala.classList.remove("on"); void fala.offsetWidth; fala.classList.add("on");
-      this.quem_ = g; this.cala = 3.1; this.balao();
+      fala.textContent = TIME[g.name].fala; this.vao_ = 0; fala.classList.remove("on"); void fala.offsetWidth; fala.classList.add("on");
+      this.quem_ = g; this.cala = dura; this.balao();
+      this.olha = { g, f: 1, ate: this.t + Math.min(dura, 1.6) };
     }
+    /* A fala nunca cobre o rosto: no ombro, fica ao lado da cabeça ou, sem espaço, logo abaixo do agente. */
     balao() {
-      const g = this.quem_; if (!g || !fala) return;
-      /* O balão nunca cobre o rosto: quem está no ombro fala no espaço ao lado da cabeça. */
-      const f = this.f, esq = f.x + f.w * .37, dir = f.x + f.w * .73, meio = g == this.colo, naEsq = g.x < f.x + f.w / 2;
-      const lado = (naEsq ? esq : this.w - dir) - 12, peito = !meio && lado < 120, vao = meio || peito ? this.w - 24 : lado;
-      if (this.vao_ != vao + g.name) {
-        this.vao_ = vao + g.name; fala.style.width = "max-content"; fala.style.maxWidth = vao + "px";
-        const r = document.createRange(); r.selectNodeContents(fala);
-        fala.style.width = Math.ceil(Math.max(...[...r.getClientRects()].map(b => b.width)) / (fala.getBoundingClientRect().width / fala.offsetWidth || 1) + 33) + "px";
+      const g = this.quem_, w = this.w; if (!g || !fala) return;
+      const alto = !!this.e.get(g).lado, naEsq = g.x < w / 2, vao = alto ? w * (naEsq ? .37 : .33) - 14 : w - 20;
+      if (this.vao_ != g.name + w) {
+        this.vao_ = g.name + w; fala.style.whiteSpace = "nowrap"; fala.style.width = "max-content"; fala.style.maxWidth = "none";
       }
-      const W = fala.offsetWidth, H = fala.offsetHeight, alto = meio ? .72 : .98;
-      fala.style.left = (meio || peito ? lim(g.x - W / 2, 8, this.w - W - 8) : naEsq ? lim(g.x - W / 2, 6, Math.max(6, esq - W - 4)) : lim(g.x - W / 2, dir + 4, Math.max(dir + 4, this.w - W - 6))) + "px";
-      /* No celular não há vão ao lado do rosto: a fala fica logo abaixo do bot, na camiseta. */
-      fala.style.top = (peito ? g.y + g.S * .62 : Math.max(4, g.y - g.S * alto - H - 8)) + "px";
+      const W = fala.offsetWidth, H = fala.offsetHeight, baixo = alto && W > vao;
+      const a = alto && !baixo && !naEsq ? w * .67 + 4 : 8, b = alto && !baixo && naEsq ? w * .37 - W - 4 : w - W - 8;
+      fala.style.left = lim(g.x - W / 2, Math.min(a, b), Math.max(a, b)) + "px";
+      fala.style.top = (baixo ? g.y + 10 : Math.max(8, g.y - g.S * 1.02 - H - 6)) + "px";
     }
 
-    /* O roteiro se repete: colo fala, ombro cochicha, o terceiro espia, e o do ombro muda de lado. */
+    /* Primeiro entram os sete, um por vez. Depois conversam, e os dois dos ombros trocam de lado. */
     roteiro(dt) {
       if (this.cala > 0 && (this.cala -= dt) <= 0) fala?.classList.remove("on");
-      if ((this.falta -= dt) > 0 || this.salto) return;
-      const n = this.passo_++ % 6;
-      if (n == 0) { this.colo.pula(this.colo.S * .12); this.diz(this.colo); this.falta = 3.6; }
-      if (n == 1) { this.cochicha = 1.9; this.diz(this.ombro); this.falta = 3.5; }
-      if (n == 2) { this.sobe = 1; this.falta = .7; }
-      if (n == 3) { this.diz(this.espia); this.olha = { g: this.espia, f: 1, ate: this.t + 2.2 }; this.falta = 3.4; }
-      if (n == 4) { this.sobe = 0; this.falta = .9; }
-      if (n == 5) { this.muda(); this.falta = 2.2; }
+      if ((this.falta -= dt) > 0 || this.troca) return;
+      if (this.vez < NOMES.length) { this.e.get(this.acha(NOMES[this.vez++])).cai = 1; this.falta = this.vez < NOMES.length ? PASSO : 2.6; return; }
+      const n = this.vez++ - NOMES.length;
+      if (n % 4 == 3) { this.muda(); this.falta = 2.2; return; }
+      const g = this.acha(NOMES[(n - Math.floor(n / 4)) % NOMES.length]);
+      g.pula(g.S * .14); this.diz(g); this.falta = 3.4;
     }
+    acha(n) { return this.g.find(g => g.name == n); }
     muda() {
-      if (this.salto || this.up > .15) return;
-      const de = this.lado; this.lado = de == "esq" ? "dir" : "esq";
-      this.salto = { t: 0, de }; this.ombro.empurra(.9);
-      this.olha = { g: this.ombro, f: 1, ate: this.t + 1.2 };
+      const o = this.g.filter(g => this.e.get(g).lado); if (this.troca || o.some(g => this.e.get(g).q > 0)) return;
+      this.troca = .001; o.forEach(g => { const e = this.e.get(g); e.de = e.lado; e.lado = e.de == "esq" ? "dir" : "esq"; g.empurra(.9); });
+      fala?.classList.remove("on"); this.cala = 0;
     }
     act(nome) {
-      const g = this.g.find(o => o.name == nome); if (!g) return;
-      if (!this.calm) g == this.ombro ? this.muda() : g.pula(g.S * .14);
+      const g = this.acha(nome); if (!g || this.e.get(g).q > 0 || this.troca) return;
+      if (!this.calm) g.pula(g.S * .14);
       this.diz(g);
       if (this.calm) setTimeout(() => fala?.classList.remove("on"), 3000);
       this.falta = 3.6;
     }
 
-    /* Posição de cada bot neste quadro. */
     poe(dt) {
-      const [colo, ombro, espia] = this.g, f = this.f, E = g => this.e.get(g);
-      this.g.forEach((g, i) => {
-        const e = E(g);
-        if (g == espia || !dt || e.q <= 0 || this.t < .15 + i * .32) return;
-        e.vq += dt * 5.2; e.q -= e.vq * dt;
-        if (e.q <= 0) { e.q = 0; g.empurra(1.15); }
+      if (this.troca) this.troca += dt;
+      const t = lim((this.troca - .16) / VOO), chegou = this.troca && t == 1;
+      this.g.forEach(g => {
+        const e = this.e.get(g), T = TIME[g.name], p = this.lugar(e.lado ? OMBRO[e.lado] : T);
+        if (e.cai && e.q > 0 && dt) {
+          e.vq += dt * 5; e.q -= e.vq * dt;
+          if (e.q <= 0) { e.q = 0; g.empurra(1.15); this.diz(g, PASSO + .1); }
+        }
+        let { x, y, r } = p; e.longe = e.q * 4;
+        if (this.troca && e.lado) {
+          const o = this.lugar(OMBRO[e.de]), alto = g.name == "Quadra" ? .2 : .07;
+          x = o.x + (p.x - o.x) * suave(t); y = o.y - 4 * this.h * alto * t * (1 - t); r = o.r + (p.r - o.r) * suave(t);
+          e.longe = 14 * t * (1 - t);
+          if (chegou) g.empurra(1.1);
+        }
+        Object.assign(g, { x, y: y - e.q * (y + p.S * .3), S: p.S }); e.r = r;
       });
-      let p = this.ponto("colo");
-      Object.assign(colo, { x: p.x, y: p.y - E(colo).q * f.h * 1.35, S: p.S }); E(colo).r = 0;
-
-      p = this.ponto(this.lado); let r = p.r, x = p.x, y = p.y - E(ombro).q * f.h * .9, longe = E(ombro).q * 3;
-      if (this.salto) {
-        const s = this.salto, o = this.ponto(s.de); s.t += dt;
-        const t = lim((s.t - .18) / .95), u = suave(t);
-        x = o.x + (p.x - o.x) * u; y = o.y - 4 * f.h * .3 * t * (1 - t);
-        r = o.r + (p.r - o.r) * suave(t) + Math.sin(Math.PI * t) * .25 * Math.sign(p.x - o.x);
-        longe = 12 * t * (1 - t); this.atras = t > .2 && t < .8;
-        if (t == 1) { this.salto = null; ombro.empurra(1.15); }
-      }
-      const dentro = this.lado == "esq" ? 1 : -1;
-      this.co = (this.co || 0) + ((this.cochicha > 0 ? 1 : 0) - (this.co || 0)) * Math.min(1, dt * 7);
-      if (this.cochicha > 0) this.cochicha -= dt;
-      x += dentro * this.co * ombro.S * .07; r += dentro * this.co * (.2 + .035 * Math.sin(this.t * 17));
-      Object.assign(ombro, { x, y, S: p.S }); E(ombro).r = r; E(ombro).longe = longe;
-      E(colo).longe = E(colo).q * 3;
-
-      /* Quem espia sobe por trás do ombro livre. */
-      this.up += ((this.sobe - this.up)) * Math.min(1, dt * (this.sobe ? 6.5 : 9));
-      const l = this.lado == "esq" ? "dir" : "esq"; p = this.ponto(l);
-      const S = p.S * 1.2;
-      Object.assign(espia, { x: p.x + (l == "dir" ? 1 : -1) * S * .16, S, y: p.y + S * (1.12 - .86 * this.up) });
-      E(espia).r = (l == "dir" ? 1 : -1) * .16 * this.up;
+      if (chegou) this.troca = 0;
     }
 
-    /* Sombra e cor do bot sobre a foto. Só aparecem com o contato. */
+    /* Sombra e cor do agente sobre a pessoa. Só aparecem com o contato. */
     contato(g) {
-      const e = this.e.get(g), a = Math.pow(1 - lim(e.longe || 0), 3); if (a < .02) return;
-      const s = this.ap ??= document.createElement("canvas"), x = s.getContext("2d"), k = this.k / 2, f = this.f;
-      const R = g.S * .95, X = g.x - R, Y = g.y - g.S * .45 - R;
+      const e = this.e.get(g), a = Math.pow(1 - lim(e.longe), 3); if (a < .02) return;
+      const s = this.ap ??= document.createElement("canvas"), x = s.getContext("2d"), k = this.k / 2;
+      const R = g.S * .95, X = g.x - R, Y = g.y - g.S * .45 - R, cy = R + g.S * .45, cor = TIME[g.name].cor;
       s.width = s.height = Math.ceil(R * 2 * k); x.scale(k, k);
-      const bola = (cx, cy, raio, ax, cor, A) => {
+      const bola = (y, raio, ax, cor, A) => {
         const d = x.createRadialGradient(0, 0, 0, 0, 0, raio);
         d.addColorStop(0, `rgba(${cor},${A})`); d.addColorStop(.5, `rgba(${cor},${A * .45})`); d.addColorStop(1, `rgba(${cor},0)`);
-        x.save(); x.translate(cx, cy); x.scale(1, ax); x.fillStyle = d; x.fillRect(-raio, -raio, raio * 2, raio * 2); x.restore();
+        x.save(); x.translate(R, y); x.scale(1, ax); x.fillStyle = d; x.fillRect(-raio, -raio, raio * 2, raio * 2); x.restore();
       };
-      const cy = R + g.S * .45;
-      bola(R, R + g.S * .1, R * .95, 1, COR[g.name], .3);
-      bola(R, cy - g.S * .03, g.S * .56, .42, "6,8,18", .9);
-      x.globalCompositeOperation = "destination-in";
-      x.drawImage(foto, f.x + this.dx_ - X, f.y - Y, f.w, f.h);
+      bola(R + g.S * .1, R * .95, 1, cor, .22);
+      bola(cy - g.S * .03, g.S * .56, .42, "6,8,18", .9);
+      if (e.lado) { x.globalCompositeOperation = "destination-in"; x.drawImage(mascara, -X, -Y, this.w, this.h); }
       this.c.globalAlpha = a; this.c.drawImage(s, X, Y, R * 2, R * 2); this.c.globalAlpha = 1;
     }
     um(g, dt) {
-      const e = this.e.get(g);
+      const e = this.e.get(g); if (e.q >= 1) return;
+      this.contato(g);
       if (dt || !g.q) this.anda(g, dt || .001);
       const r = g.q.r; g.q.r += e.r; g.sem = 1; g.solto = 1;
-      g.pinta(this.c, this.k); g.q.r = r;
+      g.pinta(this.c, this.k); g.q.r = r; this.c.globalAlpha = 1;
     }
     draw(i = 0) {
       if (!this.e) return;
-      const c = this.c, f = this.f;
-      if (this.ptr[2] && (this.solta -= i) < 0) this.ptr[2] = 0;
-      const alvo = this.ptr[2] && !this.calm ? lim((this.ptr[0] / this.w - .5) * -10, -5, 5) : 0;
-      this.dx_ = (this.dx_ || 0) + (alvo - (this.dx_ || 0)) * Math.min(1, i * 4);
-      foto.style.setProperty("--px", this.dx_.toFixed(2) + "px");
+      const c = this.c, w = this.w, h = this.h;
       if (i && !this.calm) this.roteiro(i);
       this.poe(i);
       /* Sem ninguém falando, eles olham para o rosto de Edson. */
-      if (!this.olha || this.t > this.olha.ate) this.olha = { g: { x: f.x + f.w * .54, y: f.y + f.h * .2, S: 0 }, f: this.t % 9 < 5 ? 1 : 0, ate: this.t + .4 };
-      c.clearRect(0, 0, this.w, this.h); c.globalAlpha = 1;
-      /* No salto, o bot do ombro passa por trás da cabeça. */
-      const passa = this.salto && this.atras;
-      this.g.forEach(g => { g.x += this.dx_; });
-      if (this.up > .01 || passa) {
-        if (this.up > .01) this.um(this.espia, i);
-        if (passa) this.um(this.ombro, i);
-        c.globalAlpha = 1; c.globalCompositeOperation = "destination-out";
-        c.drawImage(foto, f.x + this.dx_, f.y, f.w, f.h);
-        c.globalCompositeOperation = "source-over";
+      if (!this.olha || this.t > this.olha.ate) this.olha = { g: { x: w * .525, y: h * .28, S: 0 }, f: this.t % 9 < 5 ? 1 : 0, ate: this.t + .4 };
+      c.clearRect(0, 0, w, h); c.globalAlpha = 1;
+      const alto = this.g.filter(g => this.e.get(g).lado), chao = this.g.filter(g => !this.e.get(g).lado);
+      alto.sort((a, b) => (a.name == "Quadra") - (b.name == "Quadra")).forEach(g => this.um(g, i));
+      /* Os dos ombros ficam sempre atrás da cabeça, parados ou no salto. Assim a ordem nunca muda no meio do movimento. */
+      const n = this.cab ??= document.createElement("canvas");
+      if (n.width != tela.width || n.height != tela.height) {
+        n.width = tela.width; n.height = tela.height; const x = n.getContext("2d");
+        x.drawImage(mascara, 0, 0, n.width, n.height);
+        const d = x.createLinearGradient(0, n.height * .4, 0, n.height * .445); d.addColorStop(0, "#000"); d.addColorStop(1, "#0000");
+        x.globalCompositeOperation = "destination-in"; x.fillStyle = d; x.fillRect(0, 0, n.width, n.height);
       }
-      for (const g of passa ? [this.colo] : [this.ombro, this.colo]) { this.contato(g); this.um(g, i); c.globalAlpha = 1; }
+      c.globalCompositeOperation = "destination-out"; c.drawImage(n, 0, 0, w, h); c.globalCompositeOperation = "source-over";
+      chao.forEach(g => this.um(g, i));
       if (fala?.classList.contains("on")) this.balao();
     }
   }
-  window.gbCriador = new Criador(tela, ["Fatia", "Quadra", "Hexa"], { ja: 1 });
+  window.gbCriador = new Criador(tela, NOMES, { ja: 1 });
 };
 
 if (cena) {

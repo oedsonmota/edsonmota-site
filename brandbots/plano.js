@@ -22,7 +22,7 @@ export const plano=(a,d,estado)=>{
     [[mk.length,um(mk.length,"marca com kit pronto","marcas com kit pronto"),nm+um(mk.length," fica"," ficam")+" sem time."],[anda,um(anda,"peça em andamento","peças em andamento"),um(anda,"Pode parar","Podem parar")+" no meio."],[sabe,um(sabe,"ajuste aprendido","ajustes aprendidos"),"Em outro lugar, começa do zero."],[ok,um(ok,"peça aprovada","peças aprovadas"),um(ok,"Continua sua.","Continuam suas.")+" As próximas param."],[7,"agentes no seu time","Param de criar para você."]].filter(y=>y[0]).slice(0,3).forEach(y=>li(...y));
     av.append(el("b",volta?`Seus ${v} voltam inteiros`:ate?`O plano vale até ${ate}`:"Não há nova cobrança"),el("span",volta?`se você cancelar até ${dia(lim)}. O plano fecha na hora.`:"e não há nova cobrança."));
     if(!volta&&!ate)av.lastChild.remove();
-    fica.onclick=x.onclick=fecha,j.onclose=()=>{j.remove(),ass||a("asc").querySelector("button")?.focus()};
+    fica.onclick=x.onclick=fecha,j.onclose=()=>{setTimeout(()=>j.remove(),400),ass||a("asc").querySelector("button")?.focus()};
     j.oncancel=e=>{vai.disabled&&e.preventDefault()};
     vai.onclick=async()=>{
       x.disabled=fica.disabled=vai.disabled=!0,vai.textContent="Cancelando…",m.textContent="";

@@ -1,6 +1,6 @@
 .cve{width:min(1180px,100vw);max-width:none;height:min(860px,100dvh);max-height:none;margin:auto;padding:0;border:0;border-radius:var(--r);background:#fff;color:var(--ink);font:16px/1.35 var(--f);overflow:hidden}
 .cve[open]{display:flex;flex-direction:column}
-.cve::backdrop{background:#0c0c0f80}
+
 .cve>header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 32px;border-bottom:1px solid var(--ln)}
 .cve h2{font-size:24px;line-height:1.15;letter-spacing:-.03em;margin:0}
 .cve h3{font-size:18px;letter-spacing:-.02em;margin:0}

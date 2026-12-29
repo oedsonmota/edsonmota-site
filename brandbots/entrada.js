@@ -81,9 +81,9 @@ const ligaZap=()=>{clearInterval(espera);zap=null,tela="zap";return faz(null,asy
   const ate=Date.now()+9e5;espera=setInterval(async()=>{if(!j.open||tela!="zap"||Date.now()>ate)return clearInterval(espera);if(document.hidden)return;await busca();if(D?.origens.some(o=>o.tipo=="zap"&&o.ligado)){clearInterval(espera);desenha()}},4e3)})};
 const toca=async(n,tipo)=>{const f=await pegaArq(n),u=URL.createObjectURL(f);if(tipo!="audio"){const a=document.createElement("a");a.href=u;a.download=f.name=="arquivo"&&tipo=="video"?"video.mp4":f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);return}som={n,u}};
 const quadros=()=>faz(null,async()=>{tela="quadros",Q=null,desenha();try{Q=(await chama({acao:"trello_quadros"})).quadros}catch(e){tela="liga";throw e}});
-j.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const t=b.dataset,x=D?.novas.find(y=>y.n==t.dgo);
+j.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if("dfe"in b.dataset)return j.close();const t=b.dataset,x=D?.novas.find(y=>y.n==t.dgo);
   const duas=(k,f)=>{if(confirma!=k){confirma=k;return desenha()}confirma="";faz(b,f)};
-  if("dfe"in t)j.close();else if("dat"in t)abre();else if(t.dab){aba=t.dab,aviso="",confirma="";desenha()}else if(t.dve){j.close(),h.ver(t.dve)}
+  if("dat"in t)abre();else if(t.dab){aba=t.dab,aviso="",confirma="";desenha()}else if(t.dve){j.close(),h.ver(t.dve)}
   else if("dte"in t){tela=t.dte,aviso="",confirma="",end="";desenha()}
   else if(x){const mk=c.querySelector(`[data-dmm="${x.n}"]`).value;if(!mk){aviso="Escolha a marca deste pedido.";st.textContent=aviso;c.querySelector(`[data-dmm="${x.n}"]`).focus();return}faz(b,async()=>{await passa(x,!1,mk);confirma="";j.close()})}
   else if("dza"in t)ligaZap();

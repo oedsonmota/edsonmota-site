@@ -1,9 +1,9 @@
 // Logo em vetor (SVG, PDF em CMYK e PNG sem fundo) e logo animado.
-import{TIPO,Traco,contraste,mix,letra,blob,zip}from"./arte.js?v=92";
-import{poeSimbolo,modulo}from"./marca.js?v=92";
-import{pdfVetor}from"./grafica.js?v=92";
+import{TIPO,Traco,contraste,mix,letra,blob,zip}from"./arte.js?v=93";
+import{poeSimbolo,modulo}from"./marca.js?v=93";
+import{pdfVetor}from"./grafica.js?v=93";
 const PI2=Math.PI*2,cv=(w,h)=>Object.assign(document.createElement("canvas"),{width:Math.max(1,Math.round(w)),height:Math.max(1,Math.round(h))});
-let glifos=null;const pegaGlifos=()=>glifos??=fetch("contornos.json?v=92").then(r=>{if(!r.ok)throw Error("letras");return r.json()}).catch(e=>{glifos=null;throw e});
+let glifos=null;const pegaGlifos=()=>glifos??=fetch("contornos.json?v=93").then(r=>{if(!r.ok)throw Error("letras");return r.json()}).catch(e=>{glifos=null;throw e});
 export const caixaDe=(nome,v)=>v.caixa=="alta"||TIPO[v.fonte].up?nome.toUpperCase():v.caixa=="baixa"?nome.toLowerCase():nome;
 const mx=cv(4,4).getContext("2d");
 // posição de cada letra igual à do desenho na tela, com o espaço e o ajuste entre pares da fonte

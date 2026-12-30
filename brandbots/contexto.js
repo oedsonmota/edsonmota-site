@@ -4,7 +4,7 @@ const limpa=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>Array.isArray
 const peca=c=>limpa({pedido:corta(c.o||c.t,140),formato:c.fz?.n||c.f,ideia:corta(c.x?.conceito,170),titulo:corta(c.x?.capa,90),imagem:corta(c.x?.ar?.res||c.x?.cena,160),o_que_a_pessoa_pediu:(c.aj||[]).slice(-3).map(a=>corta(a,140))});
 // t = kit da marca, e = pedido atual (ou null), todos = todos os pedidos do quadro
 export function memoria(t,e,marca,todos,curta){
- const d=(todos||[]).filter(c=>c!=e&&c.b==marca&&c.x?.capa),ap=d.filter(c=>c.w=="ok"),ab=d.filter(c=>c.w!="ok");
+ const d=(todos||[]).filter(c=>c!=e&&c.b==marca&&c.x?.capa&&c.gu?.t!="rep"),ap=d.filter(c=>c.w=="ok"||c.w=="arq"&&c.gu?.de=="ok"),ab=d.filter(c=>c.w!="ok"&&c.w!="arq");
  return limpa({
   como_a_marca_trabalha:corta(t.oficio,1800),
   fatos_que_a_pessoa_contou:(t.sab||[]).slice(-40).map(f=>corta(f.t,220)),

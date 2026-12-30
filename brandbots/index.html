@@ -734,6 +734,13 @@ summary::after{background:linear-gradient(#0c0c0f,#0c0c0f) center/14px 2px no-re
 #dm .dma>.b.m,#dm .cp>div>.b.m{flex:1 1 auto}
 }
 @media(pointer:coarse){.pn select,.pn input:not([type=radio],[type=checkbox]),.pn textarea,.pn .co select,#qs select,#qs input:not([type=radio],[type=checkbox]),#qs textarea{font-size:16px!important}}
+/* Seletores: a mesma seta e o mesmo respiro em Demandas, etapas, imagens e vídeo */
+#dm select,.pn .co select,#pn .mim select,.cve .cbl select{appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;border:0;box-shadow:none;border-radius:var(--r2);background:#f3f3f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230c0c0f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 18px center;padding:10px 44px 10px 18px}
+#dm :is(select,textarea,input:not([type=radio])){min-height:50px;border:0;box-shadow:none;border-radius:var(--r2);background-color:#f3f3f5;font-weight:400}#dm :is(textarea,input:not([type=radio])){padding:13px 18px}
+#dm .dmi select,.pn .co select,#pn .mim select{background-color:#fff}#dm select:hover{background-color:#ececf0}#dm .dmi select:hover{background-color:#fafafb}
+#dm :is(select,textarea,input:not([type=radio])):focus-visible,.pn .co :is(select,input):focus-visible,#pn .mim select:focus-visible{outline:2px solid #0a7d3c;outline-offset:-2px}
+#dm .dmi{gap:14px}#dm .dma{gap:16px 12px;margin-top:4px}#dm .dma .tx{padding-inline:10px}#dm label{gap:8px}#dm :is(.cp,.dmi)>.tx,#dm legend{padding-inline:0}
+.pn .co select{padding:6px 32px 6px 10px;background-position:right 12px center;border-radius:var(--r3);margin-top:8px}#pn .mim select{min-height:50px;margin-top:6px;background-color:#fff!important}
 </style>
 </head>
 <body>

@@ -1,5 +1,5 @@
 // Radar da marca: o que o agente Fatia achou em volta dela, com fonte e data. A busca roda no servidor; aqui só mostra e entrega ao time.
-import{radarF}from"./nuvem.js?v=96";
+import{radarF}from"./nuvem.js?v=97";
 const NOME={mercado:"Mercado",politica:"Lei e política",concorrente:"Concorrente",cultura:"Cultura",tendencia:"Tendência",perfil:"Perfil"};
 const hoje=()=>new Date().toISOString().slice(0,10),data=d=>d.split("-").reverse().join("/"),vale=x=>x?.t&&/^https:\/\//.test(x.u||"")&&(!x.v||x.v>=hoje());
 const fora=/^(para|como|sobre|quero|preciso|post|arte|peca|marca|criar|fazer|imagem|umas?|esta?|esse|essa|mais|pela|pelo|com|que|carros|storie)$/;
@@ -28,7 +28,7 @@ async function busca(){
     if(radares.some(x=>x.andando))relogio=setTimeout(busca,6e3)
   }catch{}
 }
-const receita=n=>{const t=C.marcas()[n];return{o_que_vende:t.ctx||"",publico:t.pub||t.dna?.publico||"",nunca_fazer:t.nunca||"",regras:t.r||[],links:t.links||[],fatos_que_a_pessoa_contou:(t.sab||[]).map(x=>x.t),ja_postado:C.titulos(n),motor:C.motor(t)}};
+const receita=n=>{const t=C.marcas()[n];return{o_que_vende:t.ctx||"",publico:t.pub||t.dna?.publico||"",nunca_fazer:t.nunca||"",regras:t.r||[],links:t.links||[],fatos_que_a_pessoa_contou:(t.sab||[]).map(x=>x.t),ja_postado:[...(t.rep||[]).slice(-5).map(x=>"ideia recusada, não repetir: "+x.i),...C.titulos(n)],motor:C.motor(t)}};
 export const cartao=(n,t,m)=>{
   const x=E[n]||{},l=(t.rad||[]).filter(vale),v=todos.has(n)?l:l.slice(0,3),quando=x.em?new Date(x.em).toLocaleDateString("pt-BR"):"";
   return`<section class="rdr" aria-label="Radar da ${m(n)}"><header><img src="a5.webp" width="72" height="72" alt=""><div><h2>Radar da ${m(n)}</h2><p>${x.andando?"O agente Fatia está pesquisando. Pode sair desta tela.":l.length?`O que está acontecendo em volta da marca${quando?", visto em "+quando:""}.`:"O agente Fatia procura notícias, leis, concorrentes e cultura ligados à marca."}</p></div><button type="button" class="b m" data-rd="vai" ${x.andando?"disabled":""}>${x.andando?"Pesquisando…":l.length?"Atualizar":"Pesquisar agora"}</button></header>${aviso||x.erro?`<p class="rda" role="status">${m(aviso||diz(x.erro))}</p>`:""}${v.length?`<ul>${v.map(a=>`<li><small>${NOME[a.k]||"Mercado"} · ${data(a.d)}</small><h3>${m(a.t)}</h3><p>${m(a.g)}</p><p class="rdi"><b>Ideia</b> ${m(a.i)}</p><div><button type="button" class="b m s" data-rd="usa" data-u="${m(a.u)}">Levar para o pedido</button><a href="${m(a.u)}" target="_blank" rel="noopener noreferrer">${m(a.f)}</a><button type="button" class="tx" data-rd="tira" data-u="${m(a.u)}">Não serve</button></div></li>`).join("")}</ul>`:""}${l.length>3?`<button type="button" class="tx" data-rd="todos">${todos.has(n)?"Mostrar menos":`Ver os ${l.length} achados`}</button>`:""}<footer>${RELOGIO?`<label><input type="checkbox" data-rd="so" ${x.sozinho?"checked":""}>Atualizar sozinho toda semana</label>`:""}<span>Cada pesquisa custa no máximo US$ 0,25 da sua conta de IA.</span></footer></section>`

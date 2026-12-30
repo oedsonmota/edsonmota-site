@@ -1,9 +1,9 @@
 // Edição de vídeo filmado: corta silêncio, escolhe trechos, põe título, legenda e assinatura da marca, em vertical ou horizontal.
 // O vídeo não sai do aparelho. Para a IA vão só alguns quadros pequenos e, se a pessoa tiver a conta ligada, o áudio das falas.
-import{TIPO,contraste,fonte as abreFontes,blob}from"./arte.js?v=98";
-import{mede,fnt}from"./cena.js?v=98";
-import{pegaMidia,gravaFilme,leitura}from"./filme.js?v=98";
-import{logoFilme}from"./logo.js?v=98";
+import{TIPO,contraste,fonte as abreFontes,blob}from"./arte.js?v=99";
+import{mede,fnt}from"./cena.js?v=99";
+import{pegaMidia,gravaFilme,leitura}from"./filme.js?v=99";
+import{logoFilme}from"./logo.js?v=99";
 const FPS=30,FECHO=3,TAM={v:[1080,1920],h:[1920,1080]},lim=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sai=x=>1-(1-lim(x))**4,esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),cv=(w,h)=>Object.assign(document.createElement("canvas"),{width:Math.max(1,Math.round(w)),height:Math.max(1,Math.round(h))}),apara=(t,n)=>typeof t=="string"?t.trim().replace(/\s*—\s*/g,", ").slice(0,n):"",tempo=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,"0")}`;
 let dlg=null,P=null,A=null;
 
@@ -88,7 +88,7 @@ async function edita(){if(P.ocupado)return;P.pedido=$("#cpd").value.trim();if(!A
 async function baixa(f,b){if(P.ocupado)return;if(!T.L.length){diz("Deixe pelo menos um trecho ligado.",1);return}para();P.ocupado=1;const t=b.textContent;dlg.querySelectorAll("footer .b").forEach(x=>x.disabled=true);try{const[d,e]=await monta(P,f,k=>b.textContent=`Gravando ${Math.round(k*100)}%`);await A.salva({filename:`${A.arquivo(P.b)}_video_${f=="v"?"vertical":"horizontal"}.${e}`,data:d});diz("Vídeo salvo.")}catch(e){console.warn(e);diz(e?.message=="video"?"Este navegador não grava vídeo. Use o Chrome, o Edge ou o Safari atualizado.":"Não deu para gravar. Tente de novo.",1)}finally{P.ocupado=0;b.textContent=t;dlg.querySelectorAll("footer .b").forEach(x=>x.disabled=false)}}
 const fecha=()=>{para();P?.clipes?.forEach(c=>{URL.revokeObjectURL(c.el.src);c.el.removeAttribute("src")});P=null;dlg.close()};
 // o estilo chega antes da janela, para ela não aparecer desmontada
-const estilo=new Promise(r=>{const l=document.createElement("link");l.rel="stylesheet";l.href="corte.css?v=98";l.onload=l.onerror=r;document.head.append(l);setTimeout(r,2500)});
+const estilo=new Promise(r=>{const l=document.createElement("link");l.rel="stylesheet";l.href="corte.css?v=99";l.onload=l.onerror=r;document.head.append(l);setTimeout(r,2500)});
 export async function abre(a){await estilo;A=a;if(!dlg){dlg=document.createElement("dialog");dlg.className="cve";dlg.setAttribute("aria-label","Editar um vídeo");document.body.append(dlg);
 // o "cancelar" da escolha de arquivo também chega aqui e não pode fechar a janela; clique fora não joga fora um vídeo já aberto
 dlg.addEventListener("cancel",e=>{if(e.target!=dlg)return;e.preventDefault();P?.ocupado?diz("Espere terminar para fechar."):!e.isTrusted&&P?.clipes?diz("Para sair sem baixar o vídeo, toque em Fechar."):fecha()});dlg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset;if("x"in t){P?.ocupado?diz("Espere terminar para fechar."):fecha()}else if("toc"in t)roda();else if(t.f){if(P.ocupado)return;para();P.f=t.f;P.pedido=$("#cpd").value;const s=$(".cst").textContent;tela();diz(s)}else if(t.g)baixa(t.g,b);else if(t.ir){const l=T.L.find(l=>l.n==t.ir);l&&(para(),pos=l.t+.01,mostra())}else if(t.sb){const i=+t.sb;[P.trechos[i-1],P.trechos[i]]=[P.trechos[i],P.trechos[i-1]];lista();refaz()}});

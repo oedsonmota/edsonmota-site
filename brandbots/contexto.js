@@ -2,6 +2,15 @@
 const corta=(t,n)=>{t=String(t||"").replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n).replace(/\s+\S*$/,"")+"…":t};
 const limpa=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>Array.isArray(v)?v.length:v));
 const peca=c=>limpa({pedido:corta(c.o||c.t,140),formato:c.fz?.n||c.f,ideia:corta(c.x?.conceito,170),titulo:corta(c.x?.capa,90),imagem:corta(c.x?.ar?.res||c.x?.cena,160),o_que_a_pessoa_pediu:(c.aj||[]).slice(-3).map(a=>corta(a,140))});
+// o que a pessoa disse sobre as artes fica na marca com as palavras dela, na hora, sem passar por IA
+export function anota(t,k,fala,e){
+ const f=corta(fala,300);if(!t||!f||(t.ret||[]).some(r=>r.t==f&&r.p==(e?.id||"")))return;
+ t.ret=[...t.ret||[],{k,t:f,c:corta(e?.x?.capa||e?.t,70),f:e?.f||"",p:e?.id||"",d:Date.now()}].slice(-40)}
+const FOI={aj:"pediu ajuste em",rep:"reprovou",ap:"aprovou",fala:"comentou"};
+export const retornos=t=>(t?.ret||[]).slice(-24).reverse().map(r=>`${new Date(r.d).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}, ${FOI[r.k]||"comentou"}${r.c?` “${r.c}”`:""}: ${r.t}`);
+export const falas=t=>{const l=retornos(t);return l.length?{o_que_a_pessoa_ja_disse_sobre_as_artes:{como_ler:"São as palavras da pessoa, da mais nova para a mais antiga. Valem mais que o guia, as regras e as lições antigas; se duas se contradizem, vale a mais nova. O que ela reprovou não volta, e o que ela aprovou serve de nível.",falas:l}}:{}};
+// opinião sobre a arte, e não só uma pergunta sobre o andamento
+export const opina=t=>/\b(gost|amei|ador|odi|ru(im|ins)|p[ée]ssim|horr|fei[oa]|lind|bonit|melhor|pior|errad|estranh|exager|pequen|grande|sempre|nunca|jamais|evit|prefir|tir(a|e|ar)|troc|aument|diminu|us(e|ar|ando)|n[ãa]o (quero|us|coloqu|coloc|ponh|p[oõ]e|combin|ficou|faz sentido))/i.test(String(t||""));
 // t = kit da marca, e = pedido atual (ou null), todos = todos os pedidos do quadro
 export function memoria(t,e,marca,todos,curta){
  const d=(todos||[]).filter(c=>c!=e&&c.b==marca&&c.x?.capa&&c.gu?.t!="rep"),ap=d.filter(c=>c.w=="ok"||c.w=="arq"&&c.gu?.de=="ok"),ab=d.filter(c=>c.w!="ok"&&c.w!="arq");

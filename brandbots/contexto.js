@@ -18,7 +18,12 @@ const fora=/^(para|como|sobre|quero|preciso|post|arte|peca|marca|criar|fazer|ima
 const pal=t=>new Set(String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().match(/[a-z]{4,}/g)?.filter(p=>!fora.test(p)).map(p=>p.slice(0,6))||[]);
 export function parecidas(refs,texto,prop){
  const q=pal(texto);
- return refs.map((r,i)=>{let n=0;for(const p of pal(r.desc))q.has(p)&&n++;return[n*2+(r.w&&r.h?-Math.min(1.5,Math.abs(Math.log(r.w/r.h/prop))*1.5):0)-i*.01,r]}).sort((a,b)=>b[0]-a[0]).map(a=>a[1])}
+ const todas=refs.map((r,i)=>{let n=0;for(const p of pal(r.desc))q.has(p)&&n++;return[n*2+(r.w&&r.h?-Math.min(1.5,Math.abs(Math.log(r.w/r.h/prop))*1.5):0)-i*.01,r]}).sort((a,b)=>b[0]-a[0]).map(a=>a[1]);
+ // com muitas aprovadas, as últimas mostram o gosto de hoje: metade do que o time vê vem delas
+ if(todas.length<11)return todas;
+ const novas=new Set(refs.slice(-6)),a=todas.filter(k=>novas.has(k)),b=todas.filter(k=>!novas.has(k)),o=[];
+ while(a.length||b.length)o.push(...a.splice(0,2),...b.splice(0,1));
+ return o}
 // pedido claro de peça vai direto; o resto é conversa
 const VERBO=/^(por favor )?((oi|ola)[, ]+)?((eu )?(quero|queria|preciso( de)?|gostaria de)|faz|faca|fazer|faca|cri(a|e|em|ar)|mont(a|e|em|ar)|desenh(a|e|ar)|ger(a|e|ar)|prepar(a|e|ar))\b/;
 const PECA=/\b(posts?|artes?|carrosse(l|is)|stor(y|ies)|videos?|reels?|folhetos?|flyers?|cartaz(es)?|outdoors?|banners?|cards?|capas?|anuncios?|convites?|cardapios?|identidade|logo|cartao|cartoes|pecas?|panfletos?|embalage(m|ns)|criativos?|conteudos?|publicac(ao|oes)|campanhas?|materia(l|is)|slides?|apresentac(ao|oes)|crachas?|placas?|adesivos?|rotulos?)\b/;

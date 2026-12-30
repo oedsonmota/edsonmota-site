@@ -10,9 +10,13 @@ export const serve=e=>!["marca","video","videoh","outdoor"].includes(e.f)&&(!e.f
 // tamanho de papel escrito no pedido
 export const papel=t=>{const m=/\b(?:formato |tamanho |folha )?a\s?([3-6])\b(?!\s*(?:anos|dias|horas|meses|pessoas|x|km|%))/i.exec(t||"");if(!m||!/a\s?[3-6]\b/.test(m[0])&&!/A\s?[3-6]/.test(m[0])||/\ba\s[3-6]\b/.test(m[0]))return null;const[w,h]={3:[297,420],4:[210,297],5:[148,210],6:[105,148]}[m[1]],d=/deitad|horizontal|paisagem/i.test(t);return{n:"Arte A"+m[1],w:d?h:w,h:d?w:h,u:"mm"}};
 // texto que já veio pronto só passa se estiver mesmo no pedido
-// chamada que o formato não permite cumprir vira uma que dá para cumprir
-const IMPOSSIVEL={papel:/\b(coment[ea]\w*|direct|inbox|link (na|da) bio|arrast[ea]\w*|desliz[ea]\w*|salv[ea] (est|o p|a p)\w*|compartilh[ea]\w*|stor(y|ies))\b/i,stories:/\b(coment[ea]\w*|link (na|da) bio|salv[ea] (est|o p|a p)\w*)\b/i};
-export const chamada=(t,onde)=>t&&IMPOSSIVEL[onde]?.test(t)?onde=="stories"?"Responda aqui e a gente te chama":"Fale com a gente":t;
+// chamada que o formato não permite cumprir, ou comentário que ninguém pediu, vira conversa direta
+const IMPOSSIVEL={papel:/\b(coment[ea]\w*|direct|inbox|instagram|link (na|da) bio|arrast[ea]\w*|desliz[ea]\w*|salv[ea] (est|o p|a p)\w*|compartilh[ea]\w*|stor(y|ies))\b/i,stories:/\b(coment[ea]\w*|link (na|da) bio|salv[ea] (est|o p|a p)\w*)\b/i,rede:/\bcoment[ea]\w*/i};
+const direta=t=>{const q=/\b(um|uma|nosso|nossa) (consultor\w*|especialista|corretor\w*|atendente|arquitet\w*|advogad\w*|nutricionista|equipe)/i.exec(t);return"Fale com "+(q?(/^noss/i.test(q[1])?(/^nossa/i.test(q[1])?"a ":"o "):"")+q[0].toLowerCase():"a gente")};
+// a palavra que a pessoa deve comentar aparece sempre entre aspas
+const PAL="[A-ZÀ-Ú0-9]{2,}";
+export const aspas=t=>String(t||"").replace(new RegExp("\\b([Cc]oment[a-z]+|COMENT[A-Z]+)\\s+(a palavra\\s+)?("+PAL+"(?:\\s"+PAL+")*)(?![\\wÀ-ú”])","g"),(m,a,b,c)=>a+" "+(b||"")+"“"+c+"”");
+export const chamada=(t,onde)=>t&&IMPOSSIVEL[onde]?.test(t)?onde=="stories"?"Responda aqui e a gente te chama":direta(t):aspas(t);
 export function ideia(q,{carrossel,pronto,cta="Fale com a gente",onde}={}){
  if(!q||typeof q!="object")return null;const v=pronto||(t=>t),T=(t,n)=>pronto?String(v(t)||"").trim().slice(0,n*3):s(t,n),capa=T(q.capa,90);if(!capa)return null;
  const cenas=(Array.isArray(q.cenas)?q.cenas:[]).map(c=>({t:s(c?.rotulo,22),ic:iconeDe(c?.rotulo,c?.icone),c:s(c?.cena,260)})).filter(c=>c.c).slice(0,6),mais=(Array.isArray(q.mais)?q.mais:[]).map(c=>({t:s(c?.rotulo,22),ic:iconeDe(c?.rotulo,c?.icone)||"certo"})).filter(c=>c.t).slice(0,4);

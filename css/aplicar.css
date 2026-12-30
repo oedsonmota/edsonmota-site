@@ -26,7 +26,7 @@
 .apl-campo .apl-msg{display:none;color:var(--vermelho);font-size:14px}
 .apl-campo.erro .apl-msg{display:block}
 .apl-opcoes{display:flex;flex-wrap:wrap;gap:10px;border:1.5px solid transparent;border-radius:16px}
-.apl-opcoes label{font-weight:500;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #DADADA;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.apl-opcoes label{position:relative;font-weight:500;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #DADADA;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .apl-opcoes input{position:absolute;opacity:0;pointer-events:none}
 .apl-opcoes input:checked+span{color:var(--branco)}
 .apl-opcoes label:has(input:checked){background:var(--preto);border-color:var(--preto);color:var(--branco)}

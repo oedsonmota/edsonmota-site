@@ -1,10 +1,10 @@
 // O agente dono da peça: ele desenha a composição do zero, vê o que fez e corrige.
 // Aqui ficam a prancheta (o desenho dele vira camadas), a régua (o que se mede no resultado) e o ciclo de olhar e refazer.
-import{contraste as K,TIPO as L}from"./arte.js?v=103";
-import{palco,mede,quebra2,laudo}from"./cena.js?v=103";
-import{letra,fortes,chaves}from"./composta.js?v=103";
-import{rgb,lch,novo,a2,lim}from"./planos.js?v=103";
-import{ICONES}from"./cartao.js?v=103";
+import{contraste as K,TIPO as L}from"./arte.js?v=104";
+import{palco,mede,quebra2,laudo}from"./cena.js?v=104";
+import{letra,fortes,chaves}from"./composta.js?v=104";
+import{rgb,lch,novo,a2,lim}from"./planos.js?v=104";
+import{ICONES}from"./cartao.js?v=104";
 // limites que valem para toda peça
 export const VOLTAS=2,TETO=.3;
 const hex=v=>/^#[0-9a-f]{6}$/i.test(v||"")?v.toLowerCase():"",num=(v,d,a=-4e3,b=4e3)=>v!=null&&v!==""&&isFinite(+v)?lim(+v,a,b):d,chato=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9%$€]/g,""),t_=(v,n)=>typeof v=="string"?v.replace(/\s+/g," ").trim().slice(0,n):"";

@@ -1,6 +1,6 @@
 // A equipe: quem é cada agente, com que modelo pensa, o que pode usar e o que precisa estar certo para a entrega dele valer.
 // O harness (harness.js) roda o ciclo; aqui fica só o papel de cada um e a conferência do que ele entrega.
-import{roda,nova}from"./harness.js?v=107";
+import{roda,nova}from"./harness.js?v=108";
 export const EQUIPE={
  Rolando:{faz:"Entende o pedido inteiro e decide quem trabalha",usa:[],termina:"tudo o que a pessoa citou está na lista, com as palavras dela"},
  Fatia:{faz:"Responde a pergunta do time com fato e fonte",usa:["busca na internet","leitura de links"],termina:"cada fato tem um endereço que apareceu na busca"},

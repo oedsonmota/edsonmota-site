@@ -1,7 +1,8 @@
-/* Formulário de aplicação em pop-up, em 3 etapas.
+/* Formulário de aplicação em pop-up, em 5 etapas.
    As respostas vão para a planilha do Google (Apps Script), que avisa o Edson por e-mail. */
 (function(){
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxFaDvb_uSU7U50gtYZiBI9oktDc3abP5r8z6Ag4dJuvlIrZEGHet_M-Tx8_7H_5-TW/exec';
+  var TOTAL = 5; /* etapas com pergunta; a seguinte é o agradecimento */
   var SETA = '<span class="seta" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M8.5 3.5L13 8l-4.5 4.5"/></svg></span>';
 
   function opcoes(nome, itens){
@@ -15,43 +16,53 @@
    '<div class="apl-fundo" data-fechar></div>'+
    '<div class="apl-caixa">'+
     '<button class="apl-fechar" type="button" aria-label="Fechar" data-fechar><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>'+
-    '<div class="apl-topo"><span class="apl-passo">Etapa <b>1</b> de 3</span><div class="apl-barra"><i></i></div></div>'+
+    '<div class="apl-topo"><span class="apl-passo">Etapa <b>1</b> de '+TOTAL+'</span><div class="apl-barra"><i></i></div></div>'+
     '<form novalidate>'+
      '<div class="apl-hp" aria-hidden="true"><label>Não preencha<input type="text" name="site_hp" tabindex="-1" autocomplete="off"></label></div>'+
 
      '<section class="apl-etapa ativa" data-etapa="1">'+
-      '<h3 id="apl-titulo">Vamos começar <span class="dim">por você.</span></h3>'+
-      '<p class="apl-sub">Leva uns dois minutos. Eu leio cada resposta pessoalmente.</p>'+
+      '<h3 id="apl-titulo">Vamos começar <span class="dim">por&nbsp;você.</span></h3>'+
+      '<p class="apl-sub">Leva uns dois minutos. Eu leio cada resposta&nbsp;pessoalmente.</p>'+
       '<div class="apl-campo"><label for="apl-nome">Seu nome</label><input id="apl-nome" name="nome" autocomplete="name" required><span class="apl-msg">Me diz seu nome.</span></div>'+
       '<div class="apl-campo"><label for="apl-email">E-mail</label><input id="apl-email" name="email" type="email" autocomplete="email" required><span class="apl-msg">Confere o e-mail.</span></div>'+
       '<div class="apl-campo"><label for="apl-whats">WhatsApp</label><input id="apl-whats" name="whatsapp" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required><span class="apl-msg">Deixa um número para eu te chamar.</span></div>'+
      '</section>'+
 
      '<section class="apl-etapa" data-etapa="2">'+
-      '<h3>Agora, <span class="dim">o seu negócio.</span></h3>'+
-      '<p class="apl-sub">Assim eu chego na conversa já sabendo onde você está.</p>'+
+      '<h3>Agora, <span class="dim">o seu&nbsp;negócio.</span></h3>'+
+      '<p class="apl-sub">Assim eu chego na conversa já sabendo onde&nbsp;você&nbsp;está.</p>'+
       '<div class="apl-campo"><label for="apl-empresa">Nome do negócio</label><input id="apl-empresa" name="empresa" required><span class="apl-msg">Qual é o nome do negócio?</span></div>'+
       '<div class="apl-campo"><label for="apl-link">Instagram ou site</label><input id="apl-link" name="link" placeholder="@seunegocio"></div>'+
-      '<div class="apl-campo"><label for="apl-segmento">O que o negócio faz?</label><input id="apl-segmento" name="segmento" placeholder="Ex.: escritório de arquitetura, clínica, consultoria" required><span class="apl-msg">Me conta em poucas palavras.</span></div>'+
-      '<div class="apl-campo" data-radio="equipe"><span class="apl-perg">Quantas pessoas trabalham com você?</span>'+opcoes('equipe',['Só eu','2 a 5','6 a 15','Mais de 15'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
+      '<div class="apl-campo"><label for="apl-segmento">O que o negócio faz?</label><input id="apl-segmento" name="segmento" placeholder="Ex.: clínica, arquitetura, loja" required><span class="apl-msg">Me conta em poucas palavras.</span></div>'+
+      '<div class="apl-campo" data-radio="equipe"><span class="apl-perg">Quantas pessoas trabalham com&nbsp;você?</span>'+opcoes('equipe',['Só eu','2 a 5','6 a 15','Mais de 15'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
       
      '</section>'+
 
      '<section class="apl-etapa" data-etapa="3">'+
-      '<h3>E o momento <span class="dim">de agora.</span></h3>'+
-      '<p class="apl-sub">Aqui eu entendo qual problema a marca precisa resolver.</p>'+
-      '<div class="apl-campo"><label for="apl-trava">O que mais está travando o negócio hoje?</label><textarea id="apl-trava" name="desafio" required></textarea><span class="apl-msg">Escreve com as suas palavras, do jeito que vier.</span></div>'+
-      '<div class="apl-campo" data-radio="investimento"><span class="apl-perg">Os projetos começam a partir de R$&nbsp;6.000. O&nbsp;valor do seu eu falo na nossa conversa, depois de entender o que a empresa precisa. Esse investimento faz sentido para você&nbsp;agora?</span>'+opcoes('investimento',['Faz sentido','Quero entender melhor','Ainda não é o momento'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
-      '<div class="apl-campo" data-radio="quando"><span class="apl-perg">Quando você quer começar?</span>'+opcoes('quando',['Agora','Nos próximos 3 meses','Ainda estou pesquisando'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
-      '<div class="apl-campo" data-radio="periodo"><span class="apl-perg">Qual o melhor período para a nossa conversa de 30&nbsp;minutos?</span>'+opcoes('periodo',['Manhã','Tarde','Noite'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
-      '<div class="apl-campo"><label for="apl-horarios">Se quiser, me manda dois horários, de segunda a sexta, que funcionam para você <span class="apl-opcional">(opcional)</span></label><input id="apl-horarios" name="horarios" autocomplete="off" placeholder="Ex.: terça às 10h, quinta às 15h"></div>'+
-      '<div class="apl-campo apl-aceite"><label class="apl-check"><input type="checkbox" name="consentimento" value="Sim" required><span>Concordo que o Edson use estes dados para responder ao meu contato e, de forma criptografada, para medir os anúncios na Meta. Posso pedir para apagar a qualquer&nbsp;momento.</span></label><span class="apl-msg">Preciso do seu ok para usar os dados.</span></div>'+
+      '<h3>E o momento <span class="dim">de&nbsp;agora.</span></h3>'+
+      '<p class="apl-sub">Aqui eu entendo qual problema a marca precisa&nbsp;resolver.</p>'+
+      '<div class="apl-campo"><label for="apl-trava">O que mais está travando o negócio&nbsp;hoje?</label><textarea id="apl-trava" name="desafio" required></textarea><span class="apl-msg">Escreve com as suas palavras, do jeito que&nbsp;vier.</span></div>'+
+      '<div class="apl-campo" data-radio="quando"><span class="apl-perg">Quando você quer&nbsp;começar?</span>'+opcoes('quando',['Agora','Nos próximos 3 meses','Ainda estou pesquisando'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
      '</section>'+
 
-     '<section class="apl-etapa apl-fim" data-etapa="4">'+
+     '<section class="apl-etapa" data-etapa="4">'+
+      '<h3>A partir de R$&nbsp;6.000, <span class="dim">e dá para&nbsp;parcelar.</span></h3>'+
+      '<p class="apl-sub">O valor do seu projeto e as parcelas eu te passo na nossa conversa, depois de entender o que a empresa&nbsp;precisa.</p>'+
+      '<div class="apl-campo" data-radio="investimento"><span class="apl-perg">Esse investimento faz sentido para você&nbsp;agora?</span>'+opcoes('investimento',['Faz sentido','Quero entender melhor','Ainda não é o momento'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
+     '</section>'+
+
+     '<section class="apl-etapa" data-etapa="5">'+
+      '<h3>Por fim, <span class="dim">a nossa&nbsp;conversa.</span></h3>'+
+      '<p class="apl-sub">Eu te chamo no WhatsApp para confirmar o&nbsp;horário.</p>'+
+      '<div class="apl-campo" data-radio="periodo"><span class="apl-perg">Qual o melhor período para a nossa conversa de 30&nbsp;minutos?</span>'+opcoes('periodo',['Manhã','Tarde','Noite'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
+      '<div class="apl-campo"><label for="apl-horarios">Dois horários bons para você, de segunda a&nbsp;sexta&nbsp;<span class="apl-opcional">(opcional)</span></label><input id="apl-horarios" name="horarios" autocomplete="off" placeholder="Ex.: terça às 10h, quinta às 15h"></div>'+
+      '<div class="apl-campo apl-aceite"><label class="apl-check"><input type="checkbox" name="consentimento" value="Sim" required><span>O Edson pode usar meus dados para me responder e medir anúncios na Meta. <a href="privacidade.html" target="_blank" rel="noopener">Ver&nbsp;privacidade</a></span></label><span class="apl-msg">Preciso do seu ok para usar os&nbsp;dados.</span></div>'+
+     '</section>'+
+
+     '<section class="apl-etapa apl-fim" data-etapa="'+(TOTAL+1)+'">'+
       '<div class="apl-ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>'+
       '<h3>Recebi. <span class="dim">Obrigado.</span></h3>'+
-      '<p class="apl-sub">Eu leio tudo com calma e te chamo no WhatsApp em até dois dias úteis.</p>'+
+      '<p class="apl-sub">Eu leio tudo com calma e te chamo no WhatsApp em até dois dias&nbsp;úteis.</p>'+
       '<button class="btn btn-preto" type="button" data-fechar>Voltar ao site</button>'+
      '</section>'+
 
@@ -75,12 +86,12 @@
   function mostra(n){
     atual = n; falha.hidden = true;
     etapas.forEach(function(e){ e.classList.toggle('ativa', +e.dataset.etapa === n); });
-    box.querySelector('.apl-passo b').textContent = Math.min(n,3);
-    box.querySelector('.apl-barra i').style.width = (Math.min(n,3)/3*100)+'%';
+    box.querySelector('.apl-passo b').textContent = Math.min(n,TOTAL);
+    box.querySelector('.apl-barra i').style.width = (Math.min(n,TOTAL)/TOTAL*100)+'%';
     voltar.hidden = n === 1;
-    seguir.innerHTML = (n === 3 ? 'Enviar ' : 'Continuar ') + SETA;
-    var fim = n === 4; acoes.hidden = fim; topo.hidden = fim;
-    var alvo = box.querySelector('.apl-etapa.ativa input:not([type=radio]), .apl-etapa.ativa textarea, .apl-etapa.ativa button');
+    seguir.innerHTML = (n === TOTAL ? 'Enviar ' : 'Continuar ') + SETA;
+    var fim = n > TOTAL; acoes.hidden = fim; topo.hidden = fim;
+    var alvo = box.querySelector('.apl-etapa.ativa .apl-sub + .apl-campo:not([data-radio]) :is(input, textarea), .apl-etapa.ativa button');
     if (alvo) setTimeout(function(){ alvo.focus(); }, 60);
     box.querySelector('.apl-caixa').scrollTop = 0;
   }
@@ -105,7 +116,7 @@
     ultimoFoco = document.activeElement;
     box.hidden = false; box.classList.add('aberto'); document.body.classList.add('apl-trava');
     if (window.emEvento) window.emEvento('AbriuAplicacao', {}, true);
-    if (atual === 4) { form.reset(); mostra(1); } else mostra(atual);
+    if (atual > TOTAL) { form.reset(); mostra(1); } else mostra(atual);
   }
   function fecha(){
     box.classList.remove('aberto'); box.hidden = true; document.body.classList.remove('apl-trava');
@@ -121,7 +132,8 @@
   if (location.hash === '#aplicar') abre();
 
   voltar.addEventListener('click', function(){ mostra(atual - 1); });
-  box.addEventListener('change', function(e){ var c = e.target.closest('.apl-campo'); if (c) c.classList.remove('erro'); });
+  /* Limpa o aviso já ao digitar: se só sumisse ao sair do campo, a tela pulava e o próximo toque se perdia. */
+  ['input','change'].forEach(function(ev){ box.addEventListener(ev, function(e){ var c = e.target.closest('.apl-campo'); if (c) c.classList.remove('erro'); }); });
 
   /* Só conta como enviado quando a planilha responde "ok". Sem resposta em 30 s, vale como falha. */
   function enviar(dados){
@@ -135,16 +147,16 @@
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if (!valida(atual)) return;
-    if (window.emEvento) window.emEvento('EtapaFormulario', {etapa: atual + ' de 3'}, true);
-    if (atual < 3) return mostra(atual + 1);
-    if (form.site_hp.value) return mostra(4);
+    if (window.emEvento) window.emEvento('EtapaFormulario', {etapa: atual + ' de ' + TOTAL}, true);
+    if (atual < TOTAL) return mostra(atual + 1);
+    if (form.site_hp.value) return mostra(TOTAL + 1);
     var dados = new FormData(form); dados.delete('site_hp');
     /* A planilha só tem as colunas antigas: o período e os horários seguem junto com "Quando quer começar". */
     dados.set('quando', form.quando.value + ' · Conversa: ' + form.periodo.value + (form.horarios.value.trim() ? ' · Horários: ' + form.horarios.value.trim() : ''));
     dados.append('origem', location.pathname.indexOf('projetos') > -1 ? 'Página de projetos' : 'Home');
     seguir.disabled = true; voltar.disabled = true; falha.hidden = true; seguir.innerHTML = 'Enviando…';
     enviar(dados).then(function(){
-      mostra(4);
+      mostra(TOTAL + 1);
       if (window.emPessoa) window.emPessoa({nome: form.nome.value, email: form.email.value, whatsapp: form.whatsapp.value});
       if (window.emEvento) window.emEvento('Lead', {content_name: 'Aplicação para projeto'});
     }, function(){

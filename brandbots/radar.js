@@ -1,5 +1,5 @@
 // Radar da marca: o que o agente Fatia achou em volta dela, com fonte e data. A busca roda no servidor; aqui só mostra e entrega ao time.
-import{radarF}from"./nuvem.js?v=105";
+import{radarF}from"./nuvem.js?v=108";
 const NOME={mercado:"Mercado",politica:"Lei e política",concorrente:"Concorrente",cultura:"Cultura",tendencia:"Tendência",perfil:"Perfil"};
 const hoje=()=>new Date().toISOString().slice(0,10),data=d=>d.split("-").reverse().join("/"),vale=x=>x?.t&&/^https:\/\//.test(x.u||"")&&(!x.v||x.v>=hoje());
 const fora=/^(para|como|sobre|quero|preciso|post|arte|peca|marca|criar|fazer|imagem|umas?|esta?|esse|essa|mais|pela|pelo|com|que|carros|storie)$/;

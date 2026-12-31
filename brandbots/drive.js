@@ -1,4 +1,4 @@
-import{quem}from"./nuvem.js?v=105";
+import{quem}from"./nuvem.js?v=108";
 // Guarda a peça aprovada no Google Drive da pessoa. Permissão drive.file: o BrandBots só enxerga o que ele mesmo criou.
 // A permissão vale cerca de uma hora e fica só na memória desta aba.
 const CLIENTE="797678500088-hojrc349shi1hed9nvub84urhjglh0pr.apps.googleusercontent.com",ESCOPO="https://www.googleapis.com/auth/drive.file",API="https://www.googleapis.com/drive/v3/files",SOBE="https://www.googleapis.com/upload/drive/v3/files",PASTA="application/vnd.google-apps.folder";

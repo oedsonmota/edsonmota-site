@@ -46,9 +46,11 @@
      '</section>'+
 
      '<section class="apl-etapa" data-etapa="4">'+
-      '<h3>A partir de R$&nbsp;6.000, <span class="dim">e dá para&nbsp;parcelar.</span></h3>'+
-      '<p class="apl-sub">O valor do seu projeto e as parcelas eu te passo na nossa conversa, depois de entender o que a empresa&nbsp;precisa.</p>'+
-      '<div class="apl-campo" data-radio="investimento"><span class="apl-perg">Esse investimento faz sentido para você&nbsp;agora?</span>'+opcoes('investimento',['Faz sentido','Quero entender melhor','Ainda não é o momento'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
+      '<h3>Para você <span class="dim">ter uma&nbsp;base.</span></h3>'+
+      '<p class="apl-sub apl-antes">Hoje, meus projetos começam a partir de R$&nbsp;6.000, com tudo o que a sua marca precisa para sair&nbsp;pronta:</p>'+
+      '<ul class="apl-lista"><li>Estratégia e&nbsp;posicionamento</li><li>Identidade verbal</li><li>Identidade visual</li><li>Manual da marca e arquivos&nbsp;finais</li></ul>'+
+      '<p class="apl-sub">Dá para parcelar. O valor do seu projeto eu te passo na conversa, depois de entender a sua&nbsp;empresa.</p>'+
+      '<div class="apl-campo" data-radio="investimento"><span class="apl-perg">Faz sentido para você&nbsp;agora?</span>'+opcoes('investimento',['Faz sentido','Quero entender melhor','Ainda não é o momento'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
      '</section>'+
 
      '<section class="apl-etapa" data-etapa="5">'+

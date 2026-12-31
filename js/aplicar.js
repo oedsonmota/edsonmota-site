@@ -11,6 +11,10 @@
     }).join('') + '</div>';
   }
 
+  function entrega(icone, nome, serve){
+    return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icone+'</svg><div><b>'+nome+'</b><span>'+serve+'</span></div></li>';
+  }
+
   var html =
   '<div class="apl" id="aplicar" role="dialog" aria-modal="true" aria-labelledby="apl-titulo" hidden>'+
    '<div class="apl-fundo" data-fechar></div>'+
@@ -47,9 +51,14 @@
 
      '<section class="apl-etapa" data-etapa="4">'+
       '<h3>Para você <span class="dim">ter uma&nbsp;base.</span></h3>'+
-      '<p class="apl-sub apl-antes">Hoje, meus projetos começam a partir de R$&nbsp;6.000, com tudo o que a sua marca precisa para sair&nbsp;pronta:</p>'+
-      '<ul class="apl-lista"><li>Estratégia e&nbsp;posicionamento</li><li>Identidade verbal</li><li>Identidade visual</li><li>Manual da marca e arquivos&nbsp;finais</li></ul>'+
-      '<p class="apl-sub">Dá para parcelar. O valor do seu projeto eu te passo na conversa, depois de entender a sua&nbsp;empresa.</p>'+
+      '<p class="apl-sub apl-antes">Hoje, meus projetos começam a partir de R$&nbsp;6.000, com condições de pagamento&nbsp;flexíveis. Esse valor já&nbsp;inclui:</p>'+
+      '<ul class="apl-lista">'+
+       entrega('<circle cx="12" cy="12" r="8.5"/><circle class="l" cx="12" cy="12" r="3"/>','Estratégia e&nbsp;posicionamento','Para quem você é a melhor escolha, e&nbsp;por&nbsp;quê')+
+       entrega('<path d="M4 5.5h16v11h-9l-4.5 3.5v-3.5H4z"/><path class="l" d="M8.5 11h7"/>','Identidade&nbsp;verbal','O que a sua marca diz e de que&nbsp;jeito')+
+       entrega('<rect x="3.5" y="3.5" width="11" height="11" rx="2.5"/><circle class="l" cx="15.5" cy="15.5" r="5"/>','Identidade&nbsp;visual','Sua empresa com cara de quem vale o&nbsp;que&nbsp;cobra')+
+       entrega('<path d="M12 6.5C10 5 7 4.5 3.5 4.5v13.5c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500z"/><path class="l" d="M12 6.500V20"/>','Manual e arquivos&nbsp;finais','Sua marca forte em tudo, mesmo quando não é você que&nbsp;faz')+
+      '</ul>'+
+      '<p class="apl-sub">O valor exato eu te passo depois de entender a sua&nbsp;empresa.</p>'+
       '<div class="apl-campo" data-radio="investimento"><span class="apl-perg">Faz sentido para você&nbsp;agora?</span>'+opcoes('investimento',['Faz sentido','Quero entender melhor','Ainda não é o momento'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
      '</section>'+
 

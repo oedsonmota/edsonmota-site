@@ -49,3 +49,4 @@ body.apl-trava{overflow:hidden}
 .apl-check input{flex:none;width:22px;height:22px;margin:0;padding:0;border-radius:6px;accent-color:var(--preto);cursor:pointer}
 .apl-campo.erro .apl-check{color:var(--vermelho)}
 .apl-perg,.apl-sub,.apl-check span,.apl-campo label{text-wrap:pretty}
+.apl-opcional{font-weight:400;color:var(--txt-claro)}

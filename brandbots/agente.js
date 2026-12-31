@@ -6,7 +6,7 @@ import{letra,fortes,chaves}from"./composta.js?v=102";
 import{rgb,lch,novo,a2,lim}from"./planos.js?v=102";
 import{ICONES}from"./cartao.js?v=102";
 // limites que valem para toda peça
-export const VOLTAS=2,TETO=.45;
+export const VOLTAS=2,TETO=.3;
 const hex=v=>/^#[0-9a-f]{6}$/i.test(v||"")?v.toLowerCase():"",num=(v,d,a=-4e3,b=4e3)=>v!=null&&v!==""&&isFinite(+v)?lim(+v,a,b):d,chato=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9%$€]/g,""),t_=(v,n)=>typeof v=="string"?v.replace(/\s+/g," ").trim().slice(0,n):"";
 const TIPOS=["foto","recorte","forma","veu","texto","icone","logo"],GR={titulo:"Título",apoio:"Apoio",chamada:"Chamada",pagina:"Página"};
 // ---------- textos ----------
@@ -131,6 +131,8 @@ export async function ciclo({telas,gasto,teto=TETO,ve,olha,avisa,salva,k=0,ant=n
   // pior que antes: volta para a anterior e, se ainda pode, corrige a partir dela
   if(ant&&(q.melhor=="anterior"||peso(at.r.erros)>peso(ant.r.erros)+4)){at=ant;if(q.melhor!="anterior")break}else visto={notas:q.notas,falta:t_(q.falta,180),nota:t_(q.nota,120)};
   if(k>=VOLTAS)break;const n=aplica(at.telas,q);if(!n.m||q.pronta===!0&&!at.r.erros.some(e=>e.duro))break;
+  // a segunda correção só se paga quando ainda há defeito medido ou nota que não iria ao ar
+  if(k&&!at.r.erros.some(e=>e.duro)&&Object.values(q.notas||{}).length&&Object.values(q.notas).every(v=>+v>=7))break;
   avisa("corrigir",k);const r=await ve(n.telas);if(r.vazio)break;ant=at;at={telas:n.telas,r};k++;salva(at.telas,ant.telas,k,visto)}
  // sem saldo para olhar a última correção, a régua decide
  if(parou&&ant&&peso(at.r.erros)>peso(ant.r.erros))at=ant;

@@ -1,12 +1,12 @@
 // O agente dono da peça: ele desenha a composição do zero, vê o que fez e corrige.
-// Aqui ficam a prancheta (o desenho dele vira camadas), a régua (o que se mede no resultado) e o ciclo de olhar e refazer.
+// Aqui ficam a prancheta (o desenho dele vira camadas) e a régua (o que se mede no resultado). O ciclo é o de harness.js.
 import{contraste as K,TIPO as L}from"./arte.js?v=104";
 import{palco,mede,quebra2,laudo}from"./cena.js?v=104";
 import{letra,fortes,chaves}from"./composta.js?v=104";
 import{rgb,lch,novo,a2,lim}from"./planos.js?v=104";
 import{ICONES}from"./cartao.js?v=104";
 // limites que valem para toda peça
-export const VOLTAS=2,TETO=.3;
+export const TETO=.34,TETO_CARROSSEL=.46,VOLTAS=9;
 const hex=v=>/^#[0-9a-f]{6}$/i.test(v||"")?v.toLowerCase():"",num=(v,d,a=-4e3,b=4e3)=>v!=null&&v!==""&&isFinite(+v)?lim(+v,a,b):d,chato=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9%$€]/g,""),t_=(v,n)=>typeof v=="string"?v.replace(/\s+/g," ").trim().slice(0,n):"";
 const TIPOS=["foto","recorte","forma","veu","texto","icone","logo"],GR={titulo:"Título",apoio:"Apoio",chamada:"Chamada",pagina:"Página"};
 // ---------- textos ----------
@@ -123,22 +123,7 @@ export const peso=E=>E.reduce((a,e)=>a+e.p*(e.duro?2:1),0);
 // ---------- gasto ----------
 // o servidor não devolve o preço do texto: a conta é por cima, com o preço do modelo mais caro, e a imagem entra pelo valor cobrado
 // preço por milhão de letras lidas e escritas: o do GPT forte é o dobro do Claude forte, e os ágeis custam bem menos (tabela de 31/12/2026)
-const PRECO=(leve,motor)=>leve?[2,10]:motor=="gpt"?[8,40]:[4,20];
+const PRECO=(leve,motor)=>leve?motor=="gpt"?[1,5]:[2,10]:motor=="gpt"?[8,40]:[4,20];
 export const custa=(p,im,r,leve,motor)=>{const[a,b]=PRECO(leve,motor);return((p/3.6+im*900)*a+(r/3+200)*b)/1e6};
 // as fotos que ele tem na mão, em uma folha só, cada uma com o nome escrito
 export const folha=async(mat,fam="Inter,sans-serif")=>{const k=Object.entries(mat).slice(0,12);if(!k.length)return null;const c=Math.min(k.length<5?2:k.length<7?3:4,k.length),lado=k.length<5?620:460,al=Math.max(...k.map(([,i])=>Math.min(1.5,i.height/i.width))),h=Math.round(lado*al)+44,o=novo(c*(lado+12)-12,Math.ceil(k.length/c)*(h+12)-12,q=>{q.fillStyle="#8b8b90";q.fillRect(0,0,9e3,9e3);k.forEach(([n,im],j)=>{const X=j%c*(lado+12),Y=(j/c|0)*(h+12),s=Math.min(lado/im.width,(h-44)/im.height);q.fillStyle="#111";q.fillRect(X,Y,lado,44);q.fillStyle="#fff";q.font="700 28px "+fam;q.fillText(n+"  "+im.width+"x"+im.height,X+14,Y+32);q.drawImage(im,X,Y+44,im.width*s,im.height*s)})});return new Promise(r=>o.toBlob(r,"image/jpeg",.86))};
-// ---------- o ciclo ----------
-// compor, olhar, corrigir: no máximo VOLTAS correções e nunca acima do teto. Fica a melhor versão, não a última.
-export async function ciclo({telas,gasto,teto=TETO,ve,olha,avisa,salva,k=0,ant=null,visto=null}){
- let at={telas,r:await ve(telas)};if(ant)ant={telas:ant,r:await ve(ant)};let parou="";
- for(;;){const falta=teto-gasto.v;if(k&&falta<gasto.vez){parou="teto";break}
-  avisa(k?"olhar de novo":"olhar",k);const q=await olha({at,ant,k,ultima:k>=VOLTAS});
-  // pior que antes: volta para a anterior e, se ainda pode, corrige a partir dela
-  if(ant&&(q.melhor=="anterior"||peso(at.r.erros)>peso(ant.r.erros)+4)){at=ant;if(q.melhor!="anterior")break}else visto={notas:q.notas,falta:t_(q.falta,180),nota:t_(q.nota,120)};
-  if(k>=VOLTAS)break;const n=aplica(at.telas,q);if(!n.m||teto-gasto.v<=0||q.pronta===!0&&!at.r.erros.some(e=>e.duro))break;
-  // a segunda correção só se paga quando ainda há defeito medido ou nota que não iria ao ar
-  if(k&&!at.r.erros.some(e=>e.duro)&&Object.values(q.notas||{}).length&&Object.values(q.notas).every(v=>+v>=7))break;
-  avisa("corrigir",k);const r=await ve(n.telas);if(r.vazio)break;ant=at;at={telas:n.telas,r};k++;salva(at.telas,ant.telas,k,visto)}
- // sem saldo para olhar a última correção, a régua decide
- if(parou&&ant&&peso(at.r.erros)>peso(ant.r.erros))at=ant;
- return{telas:at.telas,erros:at.r.erros,k,visto,parou}}

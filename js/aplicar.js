@@ -53,10 +53,10 @@
       '<h3>Para você <span class="dim">ter uma&nbsp;base.</span></h3>'+
       '<p class="apl-sub apl-antes">Hoje, meus projetos começam a partir de R$&nbsp;6.000, com condições de pagamento&nbsp;flexíveis. Esse valor já&nbsp;inclui:</p>'+
       '<ul class="apl-lista">'+
-       entrega('<circle cx="12" cy="12" r="8.5"/><circle class="l" cx="12" cy="12" r="3"/>','Estratégia e&nbsp;posicionamento','Para se diferenciar do concorrente e parar de brigar por&nbsp;preço')+
-       entrega('<path d="M4 5.5h16v11h-9l-4.5 3.5v-3.5H4z"/><path class="l" d="M8.5 11h7"/>','Identidade&nbsp;verbal','Para o cliente entender o seu valor sem você ter que se&nbsp;explicar')+
-       entrega('<rect x="3.5" y="3.5" width="11" height="11" rx="2.5"/><circle class="l" cx="15.5" cy="15.5" r="5"/>','Identidade&nbsp;visual','Para a empresa parecer tão boa quanto o que você&nbsp;entrega')+
-       entrega('<path d="M12 6.5C10 5 7 4.5 3.5 4.5v13.5c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500z"/><path class="l" d="M12 6.500V20"/>','Manual e arquivos&nbsp;finais','Para a marca não perder força quando outra pessoa faz o&nbsp;post')+
+       entrega('<circle cx="12" cy="12" r="8.5"/><path class="l" d="M15.500 8.500l-2 5-5 2 2-5z"/>','Direção para o&nbsp;negócio','A visão que você tem para a empresa vira um caminho claro: o que vender, para quem e como&nbsp;competir')+
+       entrega('<circle cx="8.500" cy="12" r="5"/><circle class="l" cx="15.500" cy="12" r="5"/>','Diferenciação de&nbsp;marca','Estratégia e posicionamento a partir de três visões: a sua, a da equipe e a dos seus&nbsp;clientes')+
+       entrega('<path d="M4 5.5h16v11h-9l-4.5 3.5v-3.5H4z"/><path class="l" d="M8.5 11h7"/>','Valor que o cliente&nbsp;entende','Identidade verbal e visual, criadas a partir dessa&nbsp;estratégia')+
+       entrega('<path d="M12 6.5C10 5 7 4.5 3.5 4.5v13.5c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500z"/><path class="l" d="M12 6.500V20"/>','Marca pronta para&nbsp;vender','Manual, arquivos finais e orientação para usar a marca na oferta e atrair&nbsp;clientes')+
       '</ul>'+
       '<p class="apl-sub">O valor exato eu te passo depois de entender a sua&nbsp;empresa.</p>'+
       '<div class="apl-campo" data-radio="investimento"><span class="apl-perg">Faz sentido para você&nbsp;agora?</span>'+opcoes('investimento',['Faz sentido','Quero entender melhor','Ainda não é o momento'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+

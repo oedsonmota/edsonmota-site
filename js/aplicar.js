@@ -43,6 +43,8 @@
       '<div class="apl-campo"><label for="apl-trava">O que mais está travando o negócio hoje?</label><textarea id="apl-trava" name="desafio" required></textarea><span class="apl-msg">Escreve com as suas palavras, do jeito que vier.</span></div>'+
       '<div class="apl-campo" data-radio="investimento"><span class="apl-perg">Os projetos começam a partir de R$&nbsp;6.000. O&nbsp;valor do seu eu falo na nossa conversa, depois de entender o que a empresa precisa. Esse investimento faz sentido para você&nbsp;agora?</span>'+opcoes('investimento',['Faz sentido','Quero entender melhor','Ainda não é o momento'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
       '<div class="apl-campo" data-radio="quando"><span class="apl-perg">Quando você quer começar?</span>'+opcoes('quando',['Agora','Nos próximos 3 meses','Ainda estou pesquisando'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
+      '<div class="apl-campo" data-radio="periodo"><span class="apl-perg">Qual o melhor período para a nossa conversa de 30&nbsp;minutos?</span>'+opcoes('periodo',['Manhã','Tarde','Noite'])+'<span class="apl-msg">Escolhe uma opção.</span></div>'+
+      '<div class="apl-campo"><label for="apl-horarios">Se quiser, me manda dois horários, de segunda a sexta, que funcionam para você <span class="apl-opcional">(opcional)</span></label><input id="apl-horarios" name="horarios" autocomplete="off" placeholder="Ex.: terça às 10h, quinta às 15h"></div>'+
       '<div class="apl-campo apl-aceite"><label class="apl-check"><input type="checkbox" name="consentimento" value="Sim" required><span>Concordo que o Edson use estes dados para responder ao meu contato e, de forma criptografada, para medir os anúncios na Meta. Posso pedir para apagar a qualquer&nbsp;momento.</span></label><span class="apl-msg">Preciso do seu ok para usar os dados.</span></div>'+
      '</section>'+
 
@@ -137,6 +139,8 @@
     if (atual < 3) return mostra(atual + 1);
     if (form.site_hp.value) return mostra(4);
     var dados = new FormData(form); dados.delete('site_hp');
+    /* A planilha só tem as colunas antigas: o período e os horários seguem junto com "Quando quer começar". */
+    dados.set('quando', form.quando.value + ' · Conversa: ' + form.periodo.value + (form.horarios.value.trim() ? ' · Horários: ' + form.horarios.value.trim() : ''));
     dados.append('origem', location.pathname.indexOf('projetos') > -1 ? 'Página de projetos' : 'Home');
     seguir.disabled = true; voltar.disabled = true; falha.hidden = true; seguir.innerHTML = 'Enviando…';
     enviar(dados).then(function(){

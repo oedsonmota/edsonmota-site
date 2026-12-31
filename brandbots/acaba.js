@@ -1,6 +1,6 @@
 // Acabamento: o que o olho nota em um segundo e a régua antiga não via. Ícone e legenda, botão, margens, fileiras e respiros.
 // ima() acerta sozinho o que ficou quase alinhado, sem gastar IA. torto() acusa o que sobrou, e o que é grave barra a entrega.
-import{lch}from"./planos.js?v=106";
+import{lch}from"./planos.js?v=107";
 const cxv=(a,b)=>Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),cyv=(a,b)=>Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y),mx=a=>a.x+a.w/2,my=a=>a.y+a.h/2,ab=Math.abs,med=v=>[...v].sort((a,b)=>a-b)[v.length>>1],dentro=(a,b,f=3)=>a.x>=b.x-f&&a.y>=b.y-f&&a.x+a.w<=b.x+b.w+f&&a.y+a.h<=b.y+b.h+f,uniao=v=>{const x=Math.min(...v.map(a=>a.x)),y=Math.min(...v.map(a=>a.y));return{x,y,w:Math.max(...v.map(a=>a.x+a.w))-x,h:Math.max(...v.map(a=>a.y+a.h))-y}};
 const QUASE=22;
 // quem é o quê: botão, ícone com o seu rótulo, legenda com a sua foto, quem está dentro de quem

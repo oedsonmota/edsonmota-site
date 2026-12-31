@@ -1,5 +1,5 @@
 // A criação nasce inteira: ideia, texto e cenas juntos. Aqui a resposta do time vira os campos da peça, e a folha de fotos vira fotos separadas.
-import{ICONES,iconeDe}from"./cartao.js?v=106";
+import{ICONES,iconeDe}from"./cartao.js?v=107";
 const s=(v,n)=>{v=typeof v=="string"?v.replace(/\s*—\s*/g,", ").replace(/\s+/g," ").trim():"";if(v.length<=n)return v;
  // corta só em fim de frase ou de oração, para nunca sair meia chamada
  const p=v.slice(0,n+1),f=Math.max(p.lastIndexOf(". "),p.lastIndexOf("? "),p.lastIndexOf("! "));if(f>n*.4)return p.slice(0,f+1);const c=p.lastIndexOf(", ");if(c>n*.5)return p.slice(0,c);return p.slice(0,n).replace(/\s+\S*$/,"").replace(/\s+(e|ou|de|d[oa]s?|com|para|por|em|n[oa]s?|a|o|as|os|que|um|uma|seu|sua)$/i,"")};

@@ -4,7 +4,9 @@ const BASE="http://127.0.0.1:47800",CH="bb-oficina",dorme=t=>new Promise(r=>setT
 {const h=/^#oficina=([a-f0-9]{24}|sair)$/.exec(location.hash);if(h){try{h[1]=="sair"?localStorage.removeItem(CH):localStorage.setItem(CH,h[1])}catch{}history.replaceState(null,"",location.pathname+location.search)}}
 const cod=()=>{try{return localStorage.getItem(CH)||""}catch{return""}};
 const fala=async(u,b,cru,ms=8e3)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(BASE+u,{method:b?"POST":"GET",headers:{authorization:"Bearer "+cod(),...b&&{"content-type":"application/json"}},...b&&{body:JSON.stringify(b)},signal:c.signal});if(cru)return r.ok?await r.blob():null;return await r.json()}finally{clearTimeout(t)}};
-export const ligada=async()=>{if(!cod())return null;try{const e=await fala("/estado",null,0,2500);return e.versao&&e.chrome&&(e.codex||e.claude)?e:null}catch{return null}};
+// na primeira vez o Chrome pergunta se o site pode falar com o computador: espera a resposta em vez de desistir
+const pergunta=async()=>{for(const name of["loopback-network","local-network-access"])try{return(await navigator.permissions.query({name})).state=="prompt"}catch{}return false};
+export const ligada=async()=>{if(!cod())return null;try{const e=await fala("/estado",null,0,await pergunta()?6e4:2500);return e.versao&&e.chrome&&(e.codex||e.claude)?e:null}catch{return null}};
 export const b64=b=>new Promise((ok,no)=>{const l=new FileReader;l.onload=()=>ok(l.result.split(",")[1]);l.onerror=no;l.readAsDataURL(b)});
 const MOTIVO={limite:"o limite do plano acabou por agora",entrar:"o Codex está sem login no computador",instalar:"falta instalar o Codex no computador",demora:"passou do tempo",incompleta:"a peça não passou na conferência",ocupado:"ele está em outra peça"};
 // br.of guarda o trabalho: se a página recarregar, continua de onde parou

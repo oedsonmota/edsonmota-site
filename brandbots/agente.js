@@ -5,6 +5,7 @@ import{palco,mede,quebra2,laudo}from"./cena.js?v=106";
 import{letra,fortes,chaves}from"./composta.js?v=106";
 import{rgb,lch,novo,a2,lim}from"./planos.js?v=106";
 import{ICONES}from"./cartao.js?v=106";
+import{ima,torto}from"./acaba.js?v=106";
 // limites que valem para toda peça
 export const TETO=.34,TETO_CARROSSEL=.46,VOLTAS=9;
 const hex=v=>/^#[0-9a-f]{6}$/i.test(v||"")?v.toLowerCase():"",num=(v,d,a=-4e3,b=4e3)=>v!=null&&v!==""&&isFinite(+v)?lim(+v,a,b):d,chato=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9%$€]/g,""),t_=(v,n)=>typeof v=="string"?v.replace(/\s+/g," ").trim().slice(0,n):"";
@@ -18,15 +19,15 @@ export const quantas=x=>x.pg?.length?x.pg.length+2:1;
 // ---------- limpeza ----------
 const camada=(q,k)=>{if(!q||typeof q!="object"||!TIPOS.includes(q.tipo))return null;const o={tipo:q.tipo,nome:t_(q.nome,40)||q.tipo+" "+(k+1)};
  for(const p of["x","y","w","h","raio","tamanho","tam","zoom","gira","opacidade","linha","linhas","vao","contorno"]){const v=num(q[p],null);v!=null&&(o[p]=Math.round(v*1e3)/1e3)}
- for(const p of["cor","realce","fundo"])hex(q[p])&&(o[p]=hex(q[p]));
+ for(const p of["cor","realce","fundo","cor_contorno","cor_sombra"])hex(q[p])&&(o[p]=hex(q[p]));
  for(const p of["abaixo_de","acima_de","meio_de"])t_(q[p],40)&&(o[p]=t_(q[p],40));
  if(typeof q.caminho=="string"&&/^[\sMmLlHhVvCcSsQqTtAaZz0-9.,eE+-]{6,4000}$/.test(q.caminho))o.caminho=q.caminho.trim();
  if(typeof q.foto=="string"&&/^[a-z]\d{1,2}$/.test(q.foto))o.foto=q.foto;if(q.foco&&typeof q.foco=="object")o.foco={x:num(q.foco.x,.5,0,1),y:num(q.foco.y,.45,0,1)};
  if(q.tipo=="texto"){o.campo=t_(q.campo,14);t_(q.trecho,300)&&(o.trecho=t_(q.trecho,300));if(Array.isArray(q.quebras))o.quebras=q.quebras.slice(0,14).map(v=>t_(v,160)).filter(Boolean);o.peso=["leve","medio","forte"].includes(q.peso)?q.peso:"";q.caixa=="alta"&&(o.caixa="alta")}
  if(["esquerda","centro","direita"].includes(q.alinhar))o.alinhar=q.alinhar;if(["base","topo","esquerda","direita"].includes(q.de))o.de=q.de;
  if(Array.isArray(q.abraca)){const a=q.abraca.map(v=>t_(v,40)).filter(Boolean).slice(0,12);a.length&&(o.abraca=a)}if(Array.isArray(q.folga))o.folga=q.folga.slice(0,2).map(v=>num(v,0,0,300));
- if(ICONES[q.icone])o.icone=q.icone;q.sombra===!0&&(o.sombra=!0);return o};
-export const tela=q=>{const vis=new Set,c=(Array.isArray(q?.camadas)?q.camadas:[]).slice(0,60).map(camada).filter(Boolean);for(const l of c){let n=l.nome,k=2;while(vis.has(n))n=l.nome+" "+k++;vis.add(l.nome=n)}return{fundo:hex(q?.fundo)||"#ffffff",camadas:c}};
+ if(ICONES[q.icone])o.icone=q.icone;q.sombra===!0&&(o.sombra=!0);["leve","media"].includes(q.sombra)&&(o.sombra=q.sombra);return o};
+export const tela=q=>{const vis=new Set,c=(Array.isArray(q?.camadas)?q.camadas:[]).slice(0,60).map(camada).filter(Boolean);for(const l of c){let n=l.nome,k=2;while(vis.has(n))n=l.nome+" "+k++;vis.add(l.nome=n)}return{fundo:hex(q?.fundo)||"#ffffff",ima:1,camadas:c}};
 export const limpa=(q,n=1)=>{const t=(Array.isArray(q?.telas)?q.telas:[]).slice(0,n).map(tela);return t.some(z=>z.camadas.length)?t:null};
 // a correção pode mexer só no que está errado, camada por camada, ou refazer uma tela inteira
 export const aplica=(telas,q)=>{const T=JSON.parse(JSON.stringify(telas));let m=0;
@@ -86,19 +87,21 @@ export function desenha({W,H,marca,m,x,A,ar,i=0,n=1}){const T=ar.telas[i],u=W/1e
    poe(l,d,X,Y)}
   if(!andou&&volta<58)volta=58}
  T.camadas.forEach(l=>delete l._av);
+ // o que ficou quase alinhado encaixa sozinho. Peça feita antes disso continua como foi entregue
+ T.ima&&ima(B,T.camadas,u,H/u);
  // 2. pinta na ordem em que veio: a primeira fica atrás
  o.forma("Fundo",T.fundo,q=>{q.beginPath();q.rect(0,0,W,H);q.fill()},{z:0});let hero=0,maior="";for(const l of T.camadas)if(l.tipo=="foto"&&B[l.nome]){const a=B[l.nome].w*B[l.nome].h;a>hero&&(hero=a,maior=l.nome)}
  T.camadas.forEach((l,j)=>{const b=B[l.nome];if(!b)return;const d=b.d,z=.05+j*.01,op=l.opacidade!=null?lim(l.opacidade>1?l.opacidade/100:l.opacidade,0,1):1,ang=lim(l.gira||0,-180,180),cx=b.x+b.w/2,cy=b.y+b.h/2,R=Math.min(num(l.raio,0,0,2e3)*u,b.w/2,b.h/2),forma=q=>{q.beginPath();d.t?anda(q,d.t.s):q.roundRect(b.x,b.y,b.w,b.h,R)},rot=ang?{rot:ang,px:cx,py:cy}:{},op_=op<1?{op}:{};
-  if(l.sombra&&["forma","foto","recorte"].includes(l.tipo)){const r=20*u,p=r*3,k=4,im=l.tipo=="recorte"?mat[l.foto]:null,c=novo((b.w+p*2)/k,(b.h+p*2)/k,q=>{q.filter=`blur(${r/k}px)`;q.scale(1/k,1/k);q.translate(p-b.x,p-b.y);if(ang){q.translate(cx,cy);q.rotate(ang*Math.PI/180);q.translate(-cx,-cy)}if(im)q.drawImage(im,b.x,b.y,b.w,b.h);else{forma(q);q.fillStyle="#000";q.fill()}});if(im){const g=c.getContext("2d");g.setTransform(1,0,0,1,0,0);g.filter="none";g.globalCompositeOperation="source-in";g.fillStyle="#1a1420";g.fillRect(0,0,c.width,c.height)}o.img("Sombra de "+l.nome,c,b.x-p,b.y-p+9*u,b.w+p*2,b.h+p*2,{z:z-.001,op:.26,blend:"multiply"})}
+  if(l.sombra&&["forma","foto","recorte"].includes(l.tipo)){const lv=l.sombra=="leve",sc=l.cor_sombra||(lv||l.sombra=="media"?"#2a1f38":"#1a1420"),r=(lv?26:20)*u,p=r*3,k=4,im=l.tipo=="recorte"?mat[l.foto]:null,c=novo((b.w+p*2)/k,(b.h+p*2)/k,q=>{q.filter=`blur(${r/k}px)`;q.scale(1/k,1/k);q.translate(p-b.x,p-b.y);if(ang){q.translate(cx,cy);q.rotate(ang*Math.PI/180);q.translate(-cx,-cy)}if(im)q.drawImage(im,b.x,b.y,b.w,b.h);else{forma(q);q.fillStyle=typeof l.sombra=="string"?sc:"#000";q.fill()}});if(im){const g=c.getContext("2d");g.setTransform(1,0,0,1,0,0);g.filter="none";g.globalCompositeOperation="source-in";g.fillStyle=sc;g.fillRect(0,0,c.width,c.height)}o.img("Sombra de "+l.nome,c,b.x-p,b.y-p+(lv?12:9)*u,b.w+p*2,b.h+p*2,{z:z-.001,op:lv?.17:.26,blend:"multiply"})}
   if(l.tipo=="foto"){const im=mat[l.foto];if(!im)return er.push({p:4,e:`A foto ${l.foto||"sem nome"} não existe`});const zo=lim(l.zoom||1,1,4),s=Math.max(b.w/im.width,b.h/im.height)*zo,iw=im.width*s,ih=im.height*s,fo=l.foco||{x:.5,y:.45},
     // foco é o ponto da foto que fica no meio da janela, sem nunca deixar buraco
     ix=lim(cx-iw*fo.x,b.x+b.w-iw,b.x),iy=lim(cy-ih*fo.y,b.y+b.h-ih,b.y),gir=q=>{if(ang){q.translate(cx,cy);q.rotate(ang*Math.PI/180);q.translate(-cx,-cy)}},pinta=cl=>novo(W,H,q=>{gir(q);if(cl){forma(q);q.clip()}q.drawImage(im,ix,iy,iw,ih)});s>2.1&&er.push({p:2,e:`“${l.nome}” está ampliada ${s.toFixed(1)} vezes e perde nitidez`});
-    o.img(l.nome,pinta(1),0,0,W,H,{z,...op_,heroi:l.nome==maior,aberta:novo(W,H,q=>{gir(q);q.drawImage(im,ix,iy,iw,ih)}),masc:novo(W,H,q=>{gir(q);q.fillStyle="#000";forma(q);q.fill()})})}
+    o.img(l.nome,pinta(1),0,0,W,H,{z,...op_,heroi:l.nome==maior,aberta:novo(W,H,q=>{gir(q);q.drawImage(im,ix,iy,iw,ih)}),masc:novo(W,H,q=>{gir(q);q.fillStyle="#000";forma(q);q.fill()})});const e=num(l.contorno,0,0,40)*u;e&&o.img("Contorno de "+l.nome,novo(W,H,q=>{gir(q);forma(q);q.strokeStyle=l.cor_contorno||l.cor||"#ffffff";q.lineWidth=e;q.lineJoin="round";q.stroke()}),0,0,W,H,{z:z+.002,...op_})}
   else if(l.tipo=="recorte"){o.img(l.nome,mat[l.foto],b.x,b.y,b.w,b.h,{z,...op_,rot:ang||0,heroi:!maior})}
   else if(l.tipo=="forma"){const e=num(l.contorno,0,0,60)*u;if(e&&!d.t)o.forma(l.nome,l.cor||m.cor,q=>{q.beginPath();q.roundRect(b.x,b.y,b.w,b.h,R);q.roundRect(b.x+e,b.y+e,b.w-2*e,b.h-2*e,Math.max(0,R-e));q.fill("evenodd")},{z,...op_,...rot});else if(e)o.img(l.nome,novo(W,H,q=>{forma(q);q.strokeStyle=l.cor||m.cor;q.lineWidth=e;q.lineJoin=q.lineCap="round";q.stroke()}),0,0,W,H,{z,...op_});else o.forma(l.nome,l.cor||m.cor,q=>{forma(q);q.fill()},{z,...op_,...rot})}
   else if(l.tipo=="veu"){const c=l.cor||"#ffffff",de=l.de||"base",[a,e]={base:[[0,b.y+b.h],[0,b.y]],topo:[[0,b.y],[0,b.y+b.h]],esquerda:[[b.x,0],[b.x+b.w,0]],direita:[[b.x+b.w,0],[b.x,0]]}[de];o.img(l.nome,novo(W/2,H/2,q=>{q.scale(.5,.5);const g=q.createLinearGradient(...a,...e);g.addColorStop(0,a2(c,1));g.addColorStop(.45,a2(c,.72));g.addColorStop(1,a2(c,0));q.fillStyle=g;q.fillRect(b.x,b.y,b.w,b.h)}),0,0,W,H,{z,op:op<1?op:.85,fx:1})}
   else if(l.tipo=="icone"){if(!l.icone)return er.push({p:2,e:`“${l.nome}” pede um ícone que não existe`});const r=b.w/2,f=l.fundo,c=l.cor||(f?"#ffffff":m.cor);f&&o.forma("Fundo de "+l.nome,f,q=>{q.beginPath();q.arc(cx,cy,r,0,Math.PI*2);q.fill()},{z,...op_});const e=2;o.img(l.nome,novo(r*2,r*2,q=>{const s=(f?r*1.04:r*1.9)/24;q.translate(r-12*s,r-12*s);q.scale(s,s);q.strokeStyle=c;q.lineWidth=2;q.lineCap=q.lineJoin="round";q.stroke(new Path2D(ICONES[l.icone]))},e),b.x,b.y,b.w,b.w,{z:z+.001,...op_})}
-  else if(l.tipo=="texto"){const c=l.cor||"#1b1b20",cb=l.realce||c,base=l.nome.replace(/^(?=.)/,""),g=GR[l.campo]||"Lugar "+l.campo.replace(/\D/g,""),nm=l.trecho?g+" ("+l.trecho.slice(0,16)+")":g,X=d.X??b.x,esp=mede("n n",d.f,d.s).w-mede("nn",d.f,d.s).w;d.r.forEach((_,k)=>{const h=[];for(const p of d.F)if(p.i==k)h.length&&h.at(-1).k==p.k?h.at(-1).v+=" "+p.v:h.push({...p});let q=l.alinhar=="centro"?X+(d.box-d.lw[k])/2:l.alinhar=="direita"?X+d.box-d.lw[k]:X;h.forEach((p,a)=>{o.t(`${nm}${d.r.length>1||h.length>1?" "+(k+1):""}${h.length>1?"."+(a+1):""}${p.k?" realce":""}`,p.v,p.k?d.fb:d.f,d.s,q,b.y+d.s*.78+k*d.s*d.ld,p.k?cb:c,{z,ld:d.ld,...op_,...rot});q+=mede(p.v,p.k?d.fb:d.f,d.s).w+esp})})}
+  else if(l.tipo=="texto"){const c=l.cor||"#1b1b20",cb=l.realce||c,base=l.nome.replace(/^(?=.)/,""),g=GR[l.campo]||"Lugar "+l.campo.replace(/\D/g,""),nm=l.trecho?g+" ("+l.trecho.slice(0,16)+")":g,X=d.X??b.x,esp=mede("n n",d.f,d.s).w-mede("nn",d.f,d.s).w;d.r.forEach((_,k)=>{const h=[];for(const p of d.F)if(p.i==k)h.length&&h.at(-1).k==p.k?h.at(-1).v+=" "+p.v:h.push({...p});const al=d.al||l.alinhar;let q=al=="centro"?X+(d.box-d.lw[k])/2:al=="direita"?X+d.box-d.lw[k]:X;h.forEach((p,a)=>{o.t(`${nm}${d.r.length>1||h.length>1?" "+(k+1):""}${h.length>1?"."+(a+1):""}${p.k?" realce":""}`,p.v,p.k?d.fb:d.f,d.s,q,b.y+d.s*.78+k*d.s*d.ld,p.k?cb:c,{z,ld:d.ld,...op_,...rot});q+=mede(p.v,p.k?d.fb:d.f,d.s).w+esp})})}
   else if(l.tipo=="logo"){const s=Math.max(26*u,W*.0135);o.t("Marca",marca,letra(m)[4],s,b.x,b.y+b.h/2+s*.36,"#1b1b20",{z,lw:b.w/W})}});
  o.dir="cheia";o.mont="livre";o.regua={B,er,u,TX,i,n};return o}
 // ---------- régua ----------
@@ -106,9 +109,9 @@ export function desenha({W,H,marca,m,x,A,ar,i=0,n=1}){const T=ar.telas[i],u=W/1e
 export function confere(o,T,{cores=[],alta,papel,logo=!0}={}){const{B,er,u,TX,i,n}=o.regua,W=1e3,H=o.H/u,E=[...er],C=T.camadas,r=v=>Math.round(v/u),cx=l=>B[l.nome]&&{x:r(B[l.nome].x),y:r(B[l.nome].y),w:r(B[l.nome].w),h:r(B[l.nome].h)},nome=c=>GR[c]?.toLowerCase()||c;
  for(const c of["titulo","apoio","chamada"])if(TX[c]){const l=C.filter(k=>k.tipo=="texto"&&k.campo==c&&B[k.nome]);if(!l.length)E.push({p:6,duro:1,e:`Falta ${nome(c)} nesta tela`});else{const j=l.some(k=>!k.trecho)&&l.length==1?TX[c]:l.map(k=>k.trecho||TX[c]).join(" ");chato(j)!=chato(TX[c])&&E.push({p:6,duro:1,e:`Os trechos de ${nome(c)}, somados, não dão o texto inteiro: “${TX[c]}”`})}}
  const lg=C.find(l=>l.tipo=="logo");logo&&!lg&&(!i||i==n-1)&&E.push({p:5,duro:1,e:"Falta o logotipo"});
- const min=papel?15:alta?26:24,mg=papel?30:alta?40:28;for(const l of C){const b=cx(l);if(!b)continue;const fora=b.x<-1||b.y<-1||b.x+b.w>W+1||b.y+b.h>H+1;
+ const min=papel?18:alta?26:24,mg=papel?30:alta?40:28;for(const l of C){const b=cx(l);if(!b)continue;const fora=b.x<-1||b.y<-1||b.x+b.w>W+1||b.y+b.h>H+1;
   if(["texto","logo","icone"].includes(l.tipo)){fora?E.push({p:5,duro:1,e:`“${l.nome}” sai da peça`}):(b.x<mg||b.y<mg||b.x+b.w>W-mg||b.y+b.h>H-mg)&&E.push({p:2,e:`“${l.nome}” está colado na borda`});alta&&(b.y<H*.075||b.y+b.h>H*.885)&&E.push({p:3,e:`“${l.nome}” fica embaixo dos botões do aplicativo nos stories`})}
-  if(l.tipo=="texto"&&B[l.nome].d.s/u<min&&l.campo!="pagina")E.push({p:2,e:`“${l.nome}” está com letra ${Math.round(B[l.nome].d.s/u)}, pequena para ler`})}
+  if(l.tipo=="texto"&&B[l.nome].d.s/u<min&&(!papel||!/^(rotulo|apoio|chamada)/.test(l.campo))&&l.campo!="pagina")E.push({p:2,e:`“${l.nome}” está com letra ${Math.round(B[l.nome].d.s/u)}, pequena para ler`})}
  const S=C.filter(l=>["texto","logo","icone"].includes(l.tipo)&&cx(l));for(let a=0;a<S.length;a++)for(let b=a+1;b<S.length;b++){const p=cx(S[a]),q=cx(S[b]),w=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x),h=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);w>4&&h>4&&E.push({p:4,e:`“${S[a].nome}” e “${S[b].nome}” se cobrem`})}
  // camada opaca que veio depois e esconde texto, logotipo ou ícone
  C.forEach((l,k)=>{if(!["foto","forma"].includes(l.tipo)||l.contorno||(l.opacidade??1)<.3||l.caminho||!cx(l))return;const p=cx(l);for(const t of S)if(C.indexOf(t)<k){const q=cx(t),w=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x),h=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);w*h>q.w*q.h*.06&&w>3&&h>3&&E.push({p:5,duro:1,e:`“${l.nome}” passa por cima de “${t.nome}”`})}});
@@ -117,6 +120,7 @@ export function confere(o,T,{cores=[],alta,papel,logo=!0}={}){const{B,er,u,TX,i,
  if(lg&&cx(lg))for(const t of S){if(t==lg||t.tipo!="texto")continue;const p=cx(lg),q=cx(t),h=Math.max(p.y,q.y)-Math.min(p.y+p.h,q.y+q.h);Math.min(p.x+p.w,q.x+q.w)>Math.max(p.x,q.x)&&h>=0&&h<26&&E.push({p:3,e:`“${lg.nome}” está a ${Math.round(h)} de “${t.nome}”, sem respiro`})}
  const F=C.filter(l=>l.tipo=="foto"&&cx(l)&&!l.caminho);for(let a=0;a<F.length;a++)for(let b=a+1;b<F.length;b++)if(F[a].foto==F[b].foto)E.push({p:2,e:`A foto ${F[a].foto} aparece duas vezes`});
  const ok=cores.map(hex).filter(Boolean).map(lch);if(ok.length)for(const l of C)for(const k of["cor","realce","fundo"]){const v=l[k]&&lch(l[k]);if(!v||v[1]<.045||l.tipo=="veu")continue;ok.some(c=>{const d=Math.abs(c[2]-v[2])%360;return Math.min(d,360-d)<16})||E.push({p:2,e:`“${l.nome}” usa ${l[k]}, que não é da família de cores da marca`})}
+ E.push(...torto(B,C,u,H,{papel,n}));
  for(const v of laudo(o))/se sobrepõem|encosta na borda|letra pequena|Letras demais/.test(v.e)||E.push({p:v.p,e:v.e,duro:v.duro});
  const vis=new Set;return{erros:E.filter(e=>!vis.has(e.e)&&vis.add(e.e)).sort((a,b)=>b.p-a.p).slice(0,14),medidas:Object.fromEntries(C.filter(cx).map(l=>{const b=cx(l),d=B[l.nome].d;return[l.nome,[b.x,b.y,b.w,b.h].join(",")+(l.tipo=="texto"?` letra ${Math.round(d.s/u)}, linhas: ${d.r.join(" / ")}`:"")]}))}}
 export const peso=E=>E.reduce((a,e)=>a+e.p*(e.duro?2:1),0);

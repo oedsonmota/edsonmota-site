@@ -137,8 +137,8 @@ h2{font-size:clamp(36px,4.6vw,72px)}
 @media (max-width:860px){.obj{grid-template-columns:1fr;gap:16px}.obj.cab{display:none}.obj .rotulo{display:block;font-size:14px;font-weight:700;color:var(--txt-escuro);margin-bottom:4px}.obj p.lar .rotulo{color:var(--laranja)}}
 
 /* Três frentes */
-.frentes h2{white-space:nowrap}
-.frentes h2 .dim{display:block}
+.frentes h2,#metodo h2,#plataforma h2{white-space:nowrap}
+.frentes h2 .dim,#metodo h2 .dim,#plataforma h2 .dim{display:block}
 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:clamp(44px,5vw,72px)}
 .tres article{background:var(--branco);border-radius:var(--r-card);padding:clamp(26px,3vw,40px);min-height:clamp(230px,24vw,320px);display:flex;flex-direction:column;transition:background .45s var(--ease),color .45s var(--ease),transform .45s var(--ease)}
 .tres .num{font-size:clamp(56px,6vw,96px);font-weight:700;letter-spacing:-0.07em;line-height:.8;color:var(--laranja);font-variant-numeric:tabular-nums}
@@ -180,8 +180,8 @@ h2{font-size:clamp(36px,4.6vw,72px)}
 .semana:first-child{border-top:0}
 .semana .q small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-claro)}
 .semana .q b{display:block;font-size:30px;letter-spacing:-0.05em;line-height:1;margin-top:6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
-.etapa{border-radius:16px;padding:18px 20px;background:var(--preto);color:var(--branco);clip-path:inset(0 100% 0 0 round 16px);transition:clip-path 1s var(--ease) calc(var(--d,0ms) + var(--e,0ms) + 150ms)}
+.cards{display:grid;gap:10px}
+.etapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);gap:clamp(20px,2.6vw,40px);align-items:start;border-radius:16px;padding:24px;background:var(--preto);color:var(--branco);clip-path:inset(0 100% 0 0 round 16px);transition:clip-path 1s var(--ease) calc(var(--d,0ms) + var(--e,0ms) + 150ms)}
 .semana.vivo .etapa{clip-path:inset(0 0 0 0 round 16px)}
 .etapa>*{opacity:0;transform:translateX(-12px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--d,0ms) + var(--e,0ms) + 550ms)}
 .semana.vivo .etapa>*{opacity:1;transform:none}
@@ -189,13 +189,17 @@ h2{font-size:clamp(36px,4.6vw,72px)}
 .semana.vivo .q b{color:var(--preto)}
 .semana .q b{color:#BDBDBD}
 .etapa.cria{background:#E02A10;color:var(--branco)}
-.etapa b{font-size:18px;letter-spacing:-0.02em}
-.etapa p{font-size:15px;color:var(--txt-escuro);margin-top:4px}
+.etapa b{font-size:20px;line-height:1.2;letter-spacing:-0.03em}
+.etapa .rec small{display:block;font-size:13px;line-height:1.5;color:var(--txt-escuro)}
+.etapa .rec span{display:block;font-size:15px;line-height:1.4;font-weight:600;margin-top:2px;text-wrap:balance}
+.etapa.cria .rec small{color:var(--branco)}
+.etapa p{font-size:15px;color:var(--txt-escuro);margin:0}
 .etapa.cria p{color:var(--branco);font-weight:500}
 .legenda{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;border:1.5px solid currentColor}
 .chip i{width:10px;height:10px;border-radius:3px;background:var(--preto)}
 .chip i.p{background:#E02A10}
+@media (max-width:960px){.etapa{grid-template-columns:1fr;gap:10px;padding:20px}.etapa .rec{margin-top:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.22)}}
 @media (max-width:640px){.semana{grid-template-columns:1fr;gap:12px}}
 
 /* Plataforma */
@@ -377,7 +381,7 @@ h2{font-size:clamp(36px,4.6vw,72px)}
     <div class="tres">
       <article data-rev style="--d:0ms"><span class="num">01</span><h3>O motivo para escolher&nbsp;você</h3><p>O que você faz melhor que os outros e quem paga por&nbsp;isso.</p></article>
       <article data-rev style="--d:120ms"><span class="num">02</span><h3>As palavras que explicam o&nbsp;valor</h3><p>Um jeito simples de dizer o que você faz e quanto isso&nbsp;vale.</p></article>
-      <article data-rev style="--d:240ms" class="ult"><span class="num">03</span><h3>Uma imagem à altura do&nbsp;preço</h3><p>Logo, cores e letras no nível do trabalho que você&nbsp;entrega.</p></article>
+      <article data-rev style="--d:240ms" class="ult"><span class="num">03</span><h3>Uma imagem à altura do&nbsp;preço</h3><p>Um sistema visual completo, no nível do que você&nbsp;entrega.</p></article>
     </div>
   </div>
 </section>
@@ -406,15 +410,15 @@ h2{font-size:clamp(36px,4.6vw,72px)}
   <div class="wrap">
     <div class="duas" data-rev>
       <h2 data-palavras>Primeiro o&nbsp;negócio. <span class="dim">Depois a&nbsp;marca.</span></h2>
-      <p class="desc" style="align-self:end">O projeto leva de 4 a 6 semanas, conforme o tamanho. Você aprova cada etapa antes de a próxima&nbsp;começar.</p>
+      <p class="desc" style="align-self:end">Em 4 a 6 semanas, você sai com estratégia, identidade e uma marca pronta para vender. Cada etapa só avança com a sua&nbsp;aprovação.</p>
     </div>
     <div class="legenda" data-rev><span class="chip"><i aria-hidden="true"></i>Entender e decidir</span><span class="chip"><i class="p" aria-hidden="true"></i>Criar e entregar</span></div>
     <div class="semanas">
-      <div class="semana" data-rev data-vivo style="--d:0ms"><div class="q"><small>Semana</small><b>1</b></div><div class="cards"><div class="etapa"><b>A direção do negócio</b><p>Você me conta como a empresa funciona e aonde quer chegar. A gente transforma isso em decisões: o que vender, para quem e como&nbsp;competir.</p></div><div class="etapa" style="--e:180ms"><b>Três visões da empresa</b><p>Eu olho a empresa pelo seu lado, pelo da equipe e pelo do cliente. A diferença entre eles mostra o que o cliente ainda não&nbsp;percebe.</p></div></div></div>
-      <div class="semana" data-rev data-vivo style="--d:100ms"><div class="q"><small>Semana</small><b>2</b></div><div class="cards"><div class="etapa"><b>Estratégia e posicionamento</b><p>Eu estudo o seu mercado, os concorrentes, as tendências e o comportamento de quem compra. Dessa análise sai a estratégia da marca: o posicionamento que faz o cliente escolher você. A criação só começa depois que você&nbsp;aprova.</p></div></div></div>
-      <div class="semana" data-rev data-vivo style="--d:200ms"><div class="q"><small>Semanas</small><b>3 e 4</b></div><div class="cards"><div class="etapa cria"><b>A marca ganha forma</b><p>O jeito de falar, o logo e as cores saem dessa estratégia, e eu explico o motivo de cada&nbsp;escolha.</p></div></div></div>
-      <div class="semana" data-rev data-vivo style="--d:300ms"><div class="q"><small>Semana</small><b>5</b></div><div class="cards"><div class="etapa cria"><b>A marca no seu dia a dia</b><p>Você vê como ela fica no perfil, na proposta, no WhatsApp e onde mais o cliente te&nbsp;encontra.</p></div></div></div>
-      <div class="semana" data-rev data-vivo style="--d:400ms"><div class="q"><small>Semana</small><b>6</b></div><div class="cards"><div class="etapa cria"><b>Tudo entregue e organizado</b><p>Os arquivos finais, o manual e uma orientação para usar a marca na oferta e atrair&nbsp;clientes.</p></div></div></div>
+      <div class="semana" data-rev data-vivo style="--d:0ms"><div class="q"><small>Semana</small><b>1</b></div><div class="cards"><div class="etapa"><b>Direção para o negócio</b><p>A gente organiza o que você já sabe da empresa: missão, visão, valores, produto e mercado. Dali saem as decisões sobre o que vender, para quem e como&nbsp;competir.</p><div class="rec"><small>Você recebe</small><span>A direção do negócio, por&nbsp;escrito</span></div></div><div class="etapa" style="--e:180ms"><b>Diagnóstico da marca</b><p>Eu analiso a marca por três visões: a sua, a da equipe e a dos seus clientes. A diferença entre elas mostra por que o valor do seu trabalho ainda não&nbsp;aparece.</p><div class="rec"><small>Você recebe</small><span>O que manter e o que mudar na&nbsp;marca</span></div></div></div></div>
+      <div class="semana" data-rev data-vivo style="--d:100ms"><div class="q"><small>Semana</small><b>2</b></div><div class="cards"><div class="etapa"><b>Estratégia e posicionamento</b><p>Eu estudo o mercado, os concorrentes, as tendências e o comportamento do consumidor. Com essa análise, defino para quem a sua marca é a melhor escolha, por quê e como ela se&nbsp;diferencia.</p><div class="rec"><small>Você recebe</small><span>A estratégia da marca, aprovada antes da&nbsp;criação</span></div></div></div></div>
+      <div class="semana" data-rev data-vivo style="--d:200ms"><div class="q"><small>Semanas</small><b>3 e 4</b></div><div class="cards"><div class="etapa cria"><b>Identidade verbal e visual</b><p>A estratégia vira uma identidade verbal, que orienta tudo o que a empresa diz, e um sistema visual completo. Eu apresento cada escolha com o motivo dela para o&nbsp;negócio.</p><div class="rec"><small>Você recebe</small><span>Identidade verbal e sistema visual&nbsp;completo</span></div></div></div></div>
+      <div class="semana" data-rev data-vivo style="--d:300ms"><div class="q"><small>Semana</small><b>5</b></div><div class="cards"><div class="etapa cria"><b>A marca onde o cliente decide</b><p>Eu aplico a marca no perfil, na proposta, no WhatsApp e nos materiais da empresa. Você vê tudo funcionando junto e aprova antes da&nbsp;entrega.</p><div class="rec"><small>Você recebe</small><span>Exemplos de uso para o dia a dia da&nbsp;empresa</span></div></div></div></div>
+      <div class="semana" data-rev data-vivo style="--d:400ms"><div class="q"><small>Semana</small><b>6</b></div><div class="cards"><div class="etapa cria"><b>Marca pronta para vender</b><p>Eu organizo tudo na sua plataforma e mostro como usar a marca na oferta, para atrair clientes e sustentar o seu&nbsp;preço.</p><div class="rec"><small>Você recebe</small><span>Manual, arquivos finais e orientação de&nbsp;uso</span></div></div></div></div>
     </div>
   </div>
 </section>
@@ -425,12 +429,12 @@ h2{font-size:clamp(36px,4.6vw,72px)}
 <section id="plataforma" class="bloco escuro sec" data-secao="Plataforma">
   <div class="wrap duas" style="align-items:center">
     <div data-rev>
-      <h2 data-palavras>Você acompanha o projeto inteiro <span class="dim">num só&nbsp;lugar.</span></h2>
-      <p class="desc" style="margin-top:24px">Você recebe uma área só sua, com usuário e senha. Abriu, viu em que pé está, o que vem depois e onde está cada&nbsp;arquivo.</p>
+      <h2 data-palavras>Uma plataforma <span class="dim">só do seu&nbsp;projeto.</span></h2>
+      <p class="desc" style="margin-top:24px">Todo cliente tem acesso a uma plataforma própria para acompanhar o projeto do começo ao fim. Você entra quando quiser e vê a etapa atual, as próximas datas e cada&nbsp;arquivo.</p>
       <div class="recursos">
-        <div><b>Datas</b><span>O que acontece em cada&nbsp;semana.</span></div>
-        <div><b>Andamento</b><span>O que está sendo feito&nbsp;agora.</span></div>
-        <div><b>Arquivos</b><span>Tudo o que foi entregue, num&nbsp;lugar.</span></div>
+        <div><b>Cronograma</b><span>O que acontece em cada&nbsp;semana.</span></div>
+        <div><b>Andamento</b><span>A etapa de agora e a&nbsp;próxima.</span></div>
+        <div><b>Arquivos</b><span>Cada entrega, pronta para&nbsp;abrir.</span></div>
         <div><b>Acesso só seu</b><span>Entrada com usuário e&nbsp;senha.</span></div>
       </div>
     </div>
@@ -439,10 +443,10 @@ h2{font-size:clamp(36px,4.6vw,72px)}
       <div class="progresso"><i></i></div>
       <div class="label" style="color:var(--laranja)">Agora</div>
       <div class="agora" style="margin-top:8px">Estratégia e posicionamento</div>
-      <div class="prox">Apresentação marcada para quinta. Depois, a marca ganha&nbsp;forma.</div>
+      <div class="prox">Apresentação marcada para quinta. Depois, a identidade verbal e&nbsp;visual.</div>
       <div class="arquivos">
         <div><span>Direção do negócio</span><em>PDF</em></div>
-        <div><span>Três visões da empresa</span><em>PDF</em></div>
+        <div><span>Diagnóstico da marca</span><em>PDF</em></div>
         <div><span>Estratégia e posicionamento</span><em>Em andamento</em></div>
       </div>
     </div>
@@ -495,17 +499,18 @@ h2{font-size:clamp(36px,4.6vw,72px)}
       <details data-rev style="--d:0ms"><summary><span>É o momento certo para a minha empresa?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Faz sentido quando você já tem cliente, entrega bem e não consegue subir o&nbsp;preço. Também vale fazer antes de gastar mais com anúncio, contratar ou abrir outra unidade, porque tudo isso leva mais gente até a sua marca. Se você ainda está testando o produto, a primeira conversa ajuda a ver se é a&nbsp;hora.</p></details>
       <details data-rev style="--d:70ms"><summary><span>Ainda sou eu que faço quase tudo. Faz sentido mesmo assim?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Faz. Hoje o cliente confia porque fala com você. A marca ajuda essa confiança a passar para a empresa, e quem entrar para trabalhar com você já sabe como ela se apresenta e como&nbsp;atende.</p></details>
       <details data-rev style="--d:140ms"><summary><span>Quanto custa?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Depende do tamanho do projeto. Já na primeira conversa eu falo o valor, para você decidir com&nbsp;clareza.</p></details>
-      <details data-rev style="--d:210ms"><summary><span>Já paguei por uma marca e não deu certo. O que muda?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Aqui o desenho vem por último. Primeiro a gente define o que o cliente precisa perceber na sua empresa e por que ele pagaria o seu preço. Quando chega a hora de criar, cada escolha tem um motivo ligado ao negócio, e você sabe explicar qual&nbsp;é.</p></details>
+      <details data-rev style="--d:210ms"><summary><span>Já paguei por uma marca e não deu certo. O que muda?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Aqui a criação só começa depois da estratégia. Primeiro vem a direção do negócio, depois o posicionamento, com estudo de mercado, de concorrentes e do comportamento do consumidor. Quando chega a hora de criar, cada escolha tem um motivo ligado ao negócio, e você sabe explicar qual&nbsp;é.</p></details>
       <div class="grupo">Durante o projeto</div>
       <details data-rev style="--d:0ms"><summary><span>Quanto tempo leva?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Entre 4 e 6 semanas, da primeira etapa aos arquivos finais, dependendo do tamanho do projeto. Tudo acontece online, então atendo empresas de qualquer&nbsp;cidade.</p></details>
+      <details data-rev style="--d:70ms"><summary><span>Como eu acompanho o projeto?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Por uma plataforma própria, que você abre com usuário e senha. Lá estão a etapa atual, as próximas datas e todos os arquivos, então você sabe como o projeto está sem precisar me&nbsp;perguntar.</p></details>
       <details data-rev style="--d:70ms"><summary><span>Vai tomar muito do meu tempo?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Eu preciso de você nos momentos que decidem a marca: a conversa sobre o negócio, no começo, e a apresentação de cada etapa. O resto do trabalho fica&nbsp;comigo.</p></details>
       <details data-rev style="--d:140ms"><summary><span>E se eu não gostar do que for apresentado?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Você aprova cada etapa antes de eu seguir, então nada chega de surpresa no final. Se algo não fizer sentido para o negócio, a gente ajusta ali mesmo. O que guia as escolhas é o que o seu cliente precisa perceber, e o objetivo é você terminar satisfeito com a&nbsp;entrega.</p></details>
       <details data-rev style="--d:210ms"><summary><span>Quem da minha empresa participa?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Você, que é o dono. É com você que eu converso e é você quem aprova cada etapa. Com uma pessoa só decidindo, as escolhas saem rápido e o projeto cabe em poucas&nbsp;semanas.</p></details>
       <div class="grupo">Sobre a sua empresa</div>
       <details data-rev style="--d:0ms"><summary><span>Vou ter que trocar o meu logo?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Nem sempre. O diagnóstico mostra o que já funciona e o que está atrapalhando. Às vezes a empresa precisa de uma marca nova, às vezes de um ajuste e de um jeito mais claro de se&nbsp;apresentar.</p></details>
-      <details data-rev style="--d:70ms"><summary><span>Meu mercado é muito concorrido. Dá para ser diferente?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Dá, e é nesses mercados que a marca mais pesa. Quando os produtos se parecem, o cliente escolhe em quem ele confia mais e quem parece valer o preço. É essa diferença que eu ajudo a deixar&nbsp;clara.</p></details>
+      <details data-rev style="--d:70ms"><summary><span>Meu mercado é muito concorrido. Dá para ser diferente?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Dá, e é nesses mercados que a marca mais pesa. Quando os produtos se parecem, o cliente escolhe em quem ele confia mais e quem parece valer o preço. A estratégia define qual é a sua diferença, e a marca faz o cliente&nbsp;enxergar.</p></details>
       <details data-rev style="--d:140ms"><summary><span>Já tenho agência ou alguém que cuida das redes. Como&nbsp;fica?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">O trabalho deles fica mais fácil. Eles passam a saber o que dizer, para quem e com que cara, e tudo o que a empresa publica começa a contar a mesma&nbsp;história.</p></details>
-      <details data-rev style="--d:210ms"><summary><span>O que eu recebo no final?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Uma marca pronta para usar: o que a empresa diz para mostrar o próprio valor, o logo, as cores e as letras, os exemplos de uso, o manual e todos os arquivos finais, organizados na sua&nbsp;área.</p></details>
+      <details data-rev style="--d:210ms"><summary><span>O que eu recebo no final?</span><span class="mais" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg></span></summary><p class="resp">Uma marca pronta para vender: a direção do negócio e a estratégia por escrito, a identidade verbal, o sistema visual completo, os exemplos de uso, o manual e os arquivos finais. Tudo fica na sua plataforma, com orientação para usar a marca na oferta e atrair&nbsp;clientes.</p></details>
     </div>
   </div>
 </section>

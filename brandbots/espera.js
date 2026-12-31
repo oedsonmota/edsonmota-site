@@ -48,7 +48,7 @@ export const espera=(a,d,cai)=>{
   };
   return{mostra,envia}
 };
-import{diario}from"./diario.js?v=105";
+import{diario}from"./diario.js?v=106";
 // Aparece só na conta do Edson. O servidor recusa qualquer outra, mesmo que a tela seja mexida.
 export const inscritos=(a,d)=>{
   let L=[],vez=0,tudo=!1;const dia_=diario(a("led"),d);

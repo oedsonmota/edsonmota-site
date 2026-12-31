@@ -112,6 +112,9 @@ export function confere(o,T,{cores=[],alta,papel,logo=!0}={}){const{B,er,u,TX,i,
  const S=C.filter(l=>["texto","logo","icone"].includes(l.tipo)&&cx(l));for(let a=0;a<S.length;a++)for(let b=a+1;b<S.length;b++){const p=cx(S[a]),q=cx(S[b]),w=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x),h=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);w>4&&h>4&&E.push({p:4,e:`“${S[a].nome}” e “${S[b].nome}” se cobrem`})}
  // camada opaca que veio depois e esconde texto, logotipo ou ícone
  C.forEach((l,k)=>{if(!["foto","forma"].includes(l.tipo)||l.contorno||(l.opacidade??1)<.3||l.caminho||!cx(l))return;const p=cx(l);for(const t of S)if(C.indexOf(t)<k){const q=cx(t),w=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x),h=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);w*h>q.w*q.h*.06&&w>3&&h>3&&E.push({p:5,duro:1,e:`“${l.nome}” passa por cima de “${t.nome}”`})}});
+ // título partido em pedaços: o olho vê o buraco na linha e o tamanho quase igual como erro
+ for(const c of["titulo","apoio"]){const p=C.filter(l=>l.tipo=="texto"&&l.campo==c&&cx(l));for(let a=0;a<p.length;a++)for(let b=a+1;b<p.length;b++){const x=B[p[a].nome].d.s/u,y=B[p[b].nome].d.s/u,r=x/y;if(Math.abs(r-1)>.02&&r>.72&&r<1.38)E.push({p:4,duro:1,e:`“${p[a].nome}” tem letra ${Math.round(x)} e “${p[b].nome}” tem ${Math.round(y)}: tamanhos quase iguais no mesmo ${nome(c)} parecem erro`});const v=cx(p[a]),w=cx(p[b]);Math.abs(v.y-w.y)<x*.5&&E.push({p:4,duro:1,e:`“${p[a].nome}” e “${p[b].nome}” dividem a mesma linha do ${nome(c)} e o espaço entre as palavras fica errado: junte em uma camada só e deixe a cor para realce`})}}
+ if(lg&&cx(lg))for(const t of S){if(t==lg||t.tipo!="texto")continue;const p=cx(lg),q=cx(t),h=Math.max(p.y,q.y)-Math.min(p.y+p.h,q.y+q.h);Math.min(p.x+p.w,q.x+q.w)>Math.max(p.x,q.x)&&h>=0&&h<26&&E.push({p:3,e:`“${lg.nome}” está a ${Math.round(h)} de “${t.nome}”, sem respiro`})}
  const F=C.filter(l=>l.tipo=="foto"&&cx(l)&&!l.caminho);for(let a=0;a<F.length;a++)for(let b=a+1;b<F.length;b++)if(F[a].foto==F[b].foto)E.push({p:2,e:`A foto ${F[a].foto} aparece duas vezes`});
  const ok=cores.map(hex).filter(Boolean).map(lch);if(ok.length)for(const l of C)for(const k of["cor","realce","fundo"]){const v=l[k]&&lch(l[k]);if(!v||v[1]<.045||l.tipo=="veu")continue;ok.some(c=>{const d=Math.abs(c[2]-v[2])%360;return Math.min(d,360-d)<16})||E.push({p:2,e:`“${l.nome}” usa ${l[k]}, que não é da família de cores da marca`})}
  for(const v of laudo(o))/se sobrepõem|encosta na borda|letra pequena|Letras demais/.test(v.e)||E.push({p:v.p,e:v.e,duro:v.duro});
@@ -119,18 +122,20 @@ export function confere(o,T,{cores=[],alta,papel,logo=!0}={}){const{B,er,u,TX,i,
 export const peso=E=>E.reduce((a,e)=>a+e.p*(e.duro?2:1),0);
 // ---------- gasto ----------
 // o servidor não devolve o preço do texto: a conta é por cima, com o preço do modelo mais caro, e a imagem entra pelo valor cobrado
-export const custa=(p,im,r,leve)=>(p/3.6*5e-6+im*1100*5e-6+(r/3+450)*25e-6)*(leve?.6:1);
+// preço por milhão de letras lidas e escritas: o do GPT forte é o dobro do Claude forte, e os ágeis custam bem menos (tabela de 31/12/2026)
+const PRECO=(leve,motor)=>leve?[2,10]:motor=="gpt"?[8,40]:[4,20];
+export const custa=(p,im,r,leve,motor)=>{const[a,b]=PRECO(leve,motor);return((p/3.6+im*900)*a+(r/3+200)*b)/1e6};
 // as fotos que ele tem na mão, em uma folha só, cada uma com o nome escrito
 export const folha=async(mat,fam="Inter,sans-serif")=>{const k=Object.entries(mat).slice(0,12);if(!k.length)return null;const c=Math.min(k.length<5?2:k.length<7?3:4,k.length),lado=k.length<5?620:460,al=Math.max(...k.map(([,i])=>Math.min(1.5,i.height/i.width))),h=Math.round(lado*al)+44,o=novo(c*(lado+12)-12,Math.ceil(k.length/c)*(h+12)-12,q=>{q.fillStyle="#8b8b90";q.fillRect(0,0,9e3,9e3);k.forEach(([n,im],j)=>{const X=j%c*(lado+12),Y=(j/c|0)*(h+12),s=Math.min(lado/im.width,(h-44)/im.height);q.fillStyle="#111";q.fillRect(X,Y,lado,44);q.fillStyle="#fff";q.font="700 28px "+fam;q.fillText(n+"  "+im.width+"x"+im.height,X+14,Y+32);q.drawImage(im,X,Y+44,im.width*s,im.height*s)})});return new Promise(r=>o.toBlob(r,"image/jpeg",.86))};
 // ---------- o ciclo ----------
 // compor, olhar, corrigir: no máximo VOLTAS correções e nunca acima do teto. Fica a melhor versão, não a última.
 export async function ciclo({telas,gasto,teto=TETO,ve,olha,avisa,salva,k=0,ant=null,visto=null}){
  let at={telas,r:await ve(telas)};if(ant)ant={telas:ant,r:await ve(ant)};let parou="";
- for(;;){const falta=teto-gasto.v;if(falta<gasto.vez){parou="teto";break}
+ for(;;){const falta=teto-gasto.v;if(k&&falta<gasto.vez){parou="teto";break}
   avisa(k?"olhar de novo":"olhar",k);const q=await olha({at,ant,k,ultima:k>=VOLTAS});
   // pior que antes: volta para a anterior e, se ainda pode, corrige a partir dela
   if(ant&&(q.melhor=="anterior"||peso(at.r.erros)>peso(ant.r.erros)+4)){at=ant;if(q.melhor!="anterior")break}else visto={notas:q.notas,falta:t_(q.falta,180),nota:t_(q.nota,120)};
-  if(k>=VOLTAS)break;const n=aplica(at.telas,q);if(!n.m||q.pronta===!0&&!at.r.erros.some(e=>e.duro))break;
+  if(k>=VOLTAS)break;const n=aplica(at.telas,q);if(!n.m||teto-gasto.v<=0||q.pronta===!0&&!at.r.erros.some(e=>e.duro))break;
   // a segunda correção só se paga quando ainda há defeito medido ou nota que não iria ao ar
   if(k&&!at.r.erros.some(e=>e.duro)&&Object.values(q.notas||{}).length&&Object.values(q.notas).every(v=>+v>=7))break;
   avisa("corrigir",k);const r=await ve(n.telas);if(r.vazio)break;ant=at;at={telas:n.telas,r};k++;salva(at.telas,ant.telas,k,visto)}
